@@ -1,0 +1,35 @@
+# Citron
+
+Citron is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. *Citron* is French for lemon, a nod to vitamin C.
+
+**Project stage — design.** This repository holds Citron's product and engineering documentation. The IDE, notebook runner and Academy described here are planned. **Rust is mandatory for most of the software and its dependencies.** Stability, security and professional code quality apply from the first prototype.
+
+## What you will be able to do
+
+| Area | Intended experience |
+| --- | --- |
+| Browser IDE | Open a C or C++ project without a local compiler installation. Choose a supported standard, edit multiple files, run them locally and export a copy. |
+| Desktop IDE | Work in a real project folder with the same editor conventions. Use a sandbox for classroom work or deliberately choose a native toolchain for a trusted project. |
+| Citron notebooks | Open a `.ccnb` file, read a note, then run individual cells in the order you choose. Ordinary statements should work as if written inside `main`. |
+| Academy | Open a short lesson on the website or in the IDE's Academy tab. Practice on runnable examples, then tackle deeper problems, including file challenges with your own input data. |
+
+Local saving is part of the core experience. Optional account sync is a later possibility. Advanced subject tracks and, eventually, Citron certificates belong after the tools and courses have proved themselves.
+
+## Where to start
+
+| If you want to… | Read |
+| --- | --- |
+| Picture your first session, save your work or bring it to class | [User guide](docs/user-guide.md) |
+| Understand the editor and the Academy's ASCII-inspired visual direction | [Interface design](docs/interface.md) |
+| Follow a C or C++ learning path and find the standard for your course | [Academy curriculum](docs/academy/curriculum.md) · [Standards by edition](docs/academy/standards.md) |
+| Write a lesson or see how individual challenge files work | [Authoring and sources](docs/academy/authoring.md) · [Worked file challenge](docs/academy/press-log.md) |
+| Evaluate the Rust stack, compiler profiles or local storage | [Technical architecture](docs/architecture.md) · [Security and engineering quality](docs/security-and-quality.md) |
+| Design or test the notebook | [Notebook proposal](docs/notebooks.md) · [Example .ccnb file](examples/first-session.ccnb) |
+| See the proposed build order and outstanding decisions | [Roadmap and decisions](docs/roadmap.md) |
+| Contribute, brief an AI assistant or ask about commercial reuse | [Contributor guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Source and permissions](docs/source-and-permissions.md) |
+
+Throughout the handbook, **direction** means the founder's stated intent, **proposal** means a design to test, and **open** means a choice still to be made. A roadmap milestone describes the evidence needed to call a feature usable.
+
+The organization also has dedicated repositories for the [desktop IDE](https://github.com/CITRON-net/ide), [browser IDE](https://github.com/CITRON-net/website_ide) and [course website](https://github.com/CITRON-net/website_courses).
+
+Citron intends to publish its first-party source on GitHub. Direct resale and paid extensions are subjects for permission from the project owner. The terms for materially differentiated products remain open. [CITRON-net on GitHub](https://github.com/CITRON-net) · [Permission requests and current status](docs/source-and-permissions.md)

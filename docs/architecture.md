@@ -1,0 +1,72 @@
+# Technical architecture
+
+**Direction.** Rust is mandatory for most Citron software components and dependencies, including the desktop IDE core. Learners write real C and C++. Language versions are a user choice. Opening the website should be enough to compile and run a supported project on the user's own computer.
+
+**Proposal.** Start with a static web client, shared Rust libraries and two host adapters, one for the browser and one for the desktop. An account service can be evaluated independently later. This page outlines a prototype, with no framework or compiler release selected for production.
+
+## What belongs where
+
+| Component | Responsibility and candidate technology |
+| --- | --- |
+| Shared Rust libraries | Represent projects, standard profiles, notebook cells, diagnostics, Academy records and dataset versions. Keep these libraries independent of DOM APIs, native paths and wall-clock time so the same fixtures run on both targets. |
+| Browser workspace | Evaluate a Rust web UI such as Leptos compiled to WebAssembly, with HTML and CSS for accessible controls. Isolate editor integration behind a small adapter. Measure input latency and accessibility before choosing an editor dependency. |
+| Desktop IDE | Evaluate Tauri 2 with the same workspace UI and a Rust host for authorized folder operations and process management. A small, typed set of commands limits what the webview can request. |
+| C/C++ tools | Evaluate Clang, LLD and target-specific C/C++ libraries. Try clangd for desktop completion, navigation and diagnostics. Record non-Rust tools, browser bindings and editor dependencies with their purpose, maintenance costs, licences and update paths. |
+| Academy content | Share versioned lessons, original exercise contracts, generators and reference cases across both clients. Keep the content independent of the UI and learner progress. |
+
+[Tauri's Rust/Leptos integration](https://v2.tauri.app/start/frontend/leptos/) · [Tauri capabilities](https://v2.tauri.app/security/capabilities/) · [clangd features](https://clangd.llvm.org/features)
+
+## Execution targets
+
+```mermaid
+flowchart TD
+    Action["Run from the IDE, notebook or Academy"] --> Snapshot["Capture source, profile and inputs"]
+    Snapshot --> Target{"Execution target"}
+    Target -->|Browser| Web["Browser compiler and Wasm runner"]
+    Target -->|Desktop sandbox| Wasm["Desktop Wasm runner"]
+    Target -->|Trusted desktop project| Native["Native compiler and child process"]
+    Web --> Result["Diagnostics, output and exit reason"]
+    Wasm --> Result
+    Native --> Result
+```
+
+**Browser.** Download a versioned compiler bundle on demand. A worker runs a browser-hosted compiler and linker against a pinned sysroot (headers, libraries and startup files). The resulting WebAssembly program receives a limited WASI interface for streams and a virtual project directory. A native WASI SDK can build Wasm on a development machine. Delivering this experience in a browser also requires a *browser-runnable compiler and linker* and a compatible WASI host. Prove the whole path on both C and C++. [WASI SDK](https://github.com/WebAssembly/wasi-sdk) · [WASI](https://wasi.dev/)
+
+**Desktop sandbox.** Start classroom projects, notebooks and imported exercises in a disposable Wasm workspace. A Rust runtime such as Wasmtime is a candidate. Use the same input fixtures and virtual filenames as the browser. Snapshot selected project files for each run. Present any generated files to the user before writing them back. [Wasmtime security model](https://docs.wasmtime.dev/security.html)
+
+**Desktop native.** Let a user select a trusted project, an installed compiler and its libraries. Identify the selected executable and version before building. Run native output as a child process with the current user's OS permissions. A separate process helps with cancellation and crash recovery. Native build scripts and executables can still access that user's resources. Opening a downloaded project must leave execution under the user's control.
+
+Across targets, attach a run ID and source revision to diagnostics, exit reason, duration and bounded output. Preserve edits made during compilation. A late result belongs to the revision that produced it. A stopped or obsolete run must never mark a newer Academy answer correct.
+
+## Language standards and libraries
+
+A saved profile should identify **language, ISO dialect, compiler build, target, sysroot/standard library and enabled extensions**. The language determines the driver, headers and runtime libraries. Pass an explicit dialect. Never silently substitute the compiler default when reopening a project.
+
+| Prototype profile | Evidence needed before offering it |
+| --- | --- |
+| C17, browser and desktop sandbox | Compile and link multiple `.c` and `.h` files. Run standard input/output, file I/O and negative diagnostic cases on both hosts. |
+| C++17, browser and desktop sandbox | Compile separate translation units and link the selected C++ standard library. Run strings, containers, RAII and I/O. Record the status of exceptions, threads and locale support separately. |
+| Further published dialects, including C23 and C++23 | Add profiles for older and newer standards as tested. Publish compiler feature coverage, library gaps and target restrictions. Distinguish experimental draft modes in the selector. |
+| Native desktop profiles | Probe the user's installed compiler, dialect flags, target and libraries. Explain unsupported combinations and preserve the original selection. |
+
+C23 and C++23 are commonly named for their revision cycles. Their published ISO editions are ISO/IEC 9899:2024 and ISO/IEC 14882:2024. A compiler accepting a flag is only one part of support. Record the test results alongside upstream language and library status in the release matrix. [C standard](https://www.iso.org/standard/82075.html) · [C++ standard](https://www.iso.org/standard/83626.html) · [Clang C status](https://clang.llvm.org/c_status.html) · [Clang C++ status](https://clang.llvm.org/cxx_status.html)
+
+## Persistence and recovery
+
+| Data | Proposed store | Recovery contract |
+| --- | --- | --- |
+| Browser drafts, files and progress | Start with versioned IndexedDB records and transactional writes. Evaluate the origin-private file system (OPFS) for larger binary assets or files. | Confirm “saved in this browser” after commit. On quota failure keep the current edit, free replaceable assets first and offer export. |
+| Compiler downloads | Versioned, digest-checked cache separate from user documents. | Stage and verify the whole bundle before activation. An interrupted update can be retried without losing drafts or mixing compiler and sysroot versions. |
+| A folder chosen in the browser | Feature-detect directory access, request permission on user action and provide import/download everywhere. | On revocation keep the browser draft and offer reconnection. A browser-private store and a user-visible disk folder have different save indicators. |
+| Desktop files | A folder chosen by the user, normal source files and `.ccnb` notebooks. | Write a temporary sibling and replace safely where supported. Detect on-disk changes since opening. Preserve both edits if they conflict. |
+| Optional future account | Opt-in copies of selected projects or progress. Keep local-only operation available. | Version writes, retain both sides of conflicts, and cover export, restore and deletion before enabling sync. |
+
+Keep related files and their revision metadata consistent during a save. Use revision checks for concurrent tabs. Preview an import and preserve the original bytes before migration or recovery. Test export and restore in a fresh browser profile, including the standard selection, active dataset and notebook source. A downloaded backup should work without an account. [Origin-private file system](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system) · [Directory picker compatibility](https://developer.mozilla.org/en-US/docs/Web/API/Window/showDirectoryPicker) · [Storage quotas](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
+
+## The first engineering experiment
+
+Build a two-file C17 project and a C++17 project using `std::vector` in a clean browser profile. Compile, edit, rerun, stop a long run, export, and reopen on desktop. Record browser/OS, compiler and libraries, cold download bytes and time, warm build time, high-water memory where measurable, and behavior on a school laptop. Try disconnecting after the first successful load and record exactly what still works. Use those observations to pick the first supported profiles and publish any limits.
+
+CODEX_C already documents a worker-based C17 pipeline, prepared input, virtual files and a pinned compiler bundle. It gives Citron a control case for these experiments. Its implementation and release claims belong to the separate teaching project. [CODEX_C architecture at the reviewed revision](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/ARCHITECTURE.md)
+
+[Security and engineering quality](security-and-quality.md) · [Notebook design](notebooks.md) · [Roadmap](roadmap.md)

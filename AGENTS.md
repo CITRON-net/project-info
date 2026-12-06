@@ -1,0 +1,23 @@
+# Working on Citron
+
+Citron is a free, source-visible C/C++ platform in design. **Rust is mandatory for most first-party software and its dependencies.** Stability, security and professional-quality engineering apply from the first implementation. In this repository the deliverable is documentation and illustrative examples.
+
+## Before changing anything
+
+1. Read the [public overview](README.md) and [roadmap and decisions](docs/roadmap.md). Identify the audience, target and whether the item is founder direction, a proposal or an open decision.
+2. Read the technical or editorial page for the change. Check the implementation repository and its own instructions when reporting implemented behavior. A plan or a predecessor project's capability is insufficient evidence of a shipped Citron feature.
+3. Preserve the user's stated scope. For a new recommendation, give the reason and a test that could disprove it. Record an owner decision when it actually happens.
+
+## Guidance by task
+
+- **IDE and runtime.** Keep first-party logic in Rust and prefer maintained Rust dependencies. Document exceptions such as compilers and platform components. Preserve local operation, explicit language standards, bounded execution, actionable diagnostics and exportable work. Verify behavior on the actual advertised target. [Architecture](docs/architecture.md) · [Security and quality](docs/security-and-quality.md)
+- **Notebook.** Respect `.ccnb`, selectable cell order and the implicit-`main` use case. Keep session state separate from the document. Treat schema version 0 and the proposed execution semantics as experimental. Maintain the example and its expected run orders together. [Notebook proposal](docs/notebooks.md)
+- **Academy.** Use edition-specific sources, original teaching material, reviewed solutions and versioned generators. Keep one exercise identity and grading contract across the website and IDE. Personal inputs are for practice. [Authoring guide](docs/academy/authoring.md)
+- **Interface.** Keep editing and learning accessible to a keyboard user and readable on a projector. Preserve clear save locations, execution targets and state labels in both themes. [Interface design](docs/interface.md)
+- **Rights.** Describe Citron as source-visible. Keep software, course material, dependencies, extensions and student work distinct. Commercial permissions and final licence text are the owner's decisions. [Source and permissions](docs/source-and-permissions.md)
+
+## Leave a verifiable handoff
+
+Identify the paths changed, the actual checks performed and any remaining open choice. For a documentation-only change, verify links, samples, claims and terminology. For an implementation experiment, record reproducible inputs, target/toolchain versions, output and limitations before updating the roadmap. Keep private user data and credentials out of examples.
+
+This file is the shared briefing for Codex, ChatGPT and Claude. In another repository or a new chat, provide this file or its GitHub URL explicitly along with the local project instructions.

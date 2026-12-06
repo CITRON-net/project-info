@@ -1,0 +1,40 @@
+# Roadmap and decisions
+
+**Current deliverable.** This repository contains the design handbook and illustrative fixtures. The stages below are a proposed build order. They carry no release dates or claims of implementation.
+
+## Proposed milestones
+
+| Stage | What a user can do at the end | How to demonstrate it |
+| --- | --- | --- |
+| 1. Local edit, run and recover | Open a browser workspace without an account, select an initial C or C++ profile, run on the device, save and export. | A C17 multi-file program and a C++17 standard-library program compile and run on the advertised profiles. Show a failed build, Stop, a warm rerun and import into a fresh browser profile. Publish download measurements and target limits. |
+| 2. Desktop IDE | Open the exported project in a Rust-based desktop app, work in a local folder and choose a sandbox or trusted native target. | The same portable project yields the expected output. Show diagnostics, a recoverable save conflict and a useful message for an unavailable standard. Document the tested OS/toolchain matrix. |
+| 3. Notebook prototype | Read a `.ccnb`, run individual cells out of order, inspect state through later runs and restart in a known order. | Demonstrate the [example session](notebooks.md), a failed cell with a correct source line, repeated execution and safe behavior around side effects. Record the engine decision and format limits. |
+| 4. Academy pilot | Complete a reviewed sequence on the website or the IDE's Academy tab, from a short lesson to an exercise with a personal input file. | Give a class the same brief. Verify comparable inputs, reproducibility after export, cross-client checks, accessible feedback and an independent teacher's content review. |
+| 5. Broader IDE and advanced study | Choose more tested dialects, use deeper navigation and debugging, and follow specialized C/C++ tracks. | Publish tested support per target, exercise the debugger with a real project, and publish reviewed prerequisites, examples and rubrics for each added track. |
+| Later, by separate decision | Opt into account sync, install supported extensions or pursue a Citron certificate. Each can advance independently when its prerequisites are met. | Sync needs restore and conflict tests. Extensions need a tested permission model and clear terms. Certification comes after mature courses, credible assessment and credential verification. |
+
+Editorial design and low-cost notebook experiments can proceed while the first runtime is being evaluated. A milestone closes when someone can repeat its demonstration from a documented build.
+
+## Decisions already given
+
+- The core tools should be free, modern, stable and source-visible, with C and C++ standards selectable for a project.
+- Rust is mandatory for most software components and dependencies. Security, maintenance and professional code quality apply from the outset.
+- Local browser execution, local saving, a desktop IDE, `.ccnb` notebooks and a shared Academy are part of the vision.
+- Advanced exercises should be able to give learners personal datasets after file handling has been taught.
+- Direct resale and commercial extensions call for owner permission. The details of the licence and the treatment of substantive added value need a decision.
+- Account storage is optional and long-term. Certificates belong after the platform and courses are established.
+
+## Open decisions
+
+| Decision | Candidate to test or question to answer | Evidence that would settle it |
+| --- | --- | --- |
+| First supported platforms and standards | Browser C17/C++17 and desktop equivalents are a starting experiment. Which browsers, native operating systems and other editions can be supported well? | A real compile/link/run matrix, library coverage, first-run size and behavior on classroom hardware. |
+| Desktop and web UI | Evaluate a shared Rust UI and Tauri host. Select an editor, language services and debugger integration per target. | Keyboard and screen-reader trials, typing responsiveness, multi-file diagnostics, dependency and maintenance review. |
+| Notebook execution and interchange | How should state, declarations, redefinition, side effects, C++ lifetime and older files behave? Is a persistent kernel or restricted reconstruction suitable? | The same cell-order fixtures on candidate engines, a file-write case and an interrupted session. Record limits before assigning a stable format version. |
+| Individual assignments | Should every advanced exercise have a generator? How are revisions and profile recovery presented to a class? | A pilot using two clients, a restored backup, an independent reference solution and teacher review of difficulty. |
+| Rights and extensions | Which commercial uses need approval, what counts as meaningful differentiation, and how should independently written extensions and course material be treated? | An owner-approved written policy, rights inventory and reviewed licence text. [Permissions](source-and-permissions.md) |
+| Accounts and credentials | Is account sync valuable enough to operate? What would a Citron certificate attest to? | Demonstrated demand, a privacy and recovery design for sync, and a separately reviewed assessment and verification model for certificates. |
+
+When a decision is made, record its date, scope, rationale, evidence and consequences in the relevant design page. Update this table and the user-facing guide in the same change.
+
+[Project overview](../README.md) · [Technical architecture](architecture.md)
