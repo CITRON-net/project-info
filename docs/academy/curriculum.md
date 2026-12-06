@@ -6,7 +6,13 @@
 
 A teacher shares a link to a chapter on loops. The learner reads a short explanation, predicts the output of a small program, runs it and changes one line. The first exercise asks them to apply that idea from a brief. A harder extension adds a genuine new constraint. They can come back to their draft after class or take the files to the desktop IDE.
 
-This approach draws on CODEX_C's short runnable lessons, core exercises, optional practice, gold extensions and projects. Citron can carry the teaching sequence forward while writing, reviewing and sourcing its own material. French and English editions with shared exercise IDs are a proposed starting point for classroom use. [CODEX_C teaching specification](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/PRODUCT_SPECIFICATION.md) · [CODEX_C attribution](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/ATTRIBUTION.md)
+This approach draws on CODEX_C's short runnable lessons, core exercises, optional practice, gold extensions and projects. Citron can carry the teaching sequence forward while writing, reviewing and sourcing its own material. French and English editions with shared exercise IDs are a starting direction for classroom use. [CODEX_C teaching specification](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/PRODUCT_SPECIFICATION.md) · [CODEX_C attribution](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/ATTRIBUTION.md)
+
+## Chapter videos
+
+**Direction.** Every chapter should have an integrated video in French and in English, recorded initially by the founder and later by approved contributors. Learners can watch within the chapter on the website or the desktop IDE's Academy tab, then return to the same explanation, example or exercise without leaving their work.
+
+**Proposal.** Keep both recordings tied to the same chapter ID and revision. Offer language selection, playback controls, captions, a transcript and links from relevant video segments to written material. Do not autoplay or make watching a requirement for solving an exercise. The written course and exercises remain usable when a video cannot be loaded or a learner works offline. Video hosting, caching and delivery remain open. [Authoring and sources](authoring.md)
 
 ## Proposed C learning path
 

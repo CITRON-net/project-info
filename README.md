@@ -11,7 +11,7 @@ Citron is a planned, free C and C++ workspace for the browser and desktop. Choos
 | Browser IDE | Open a C or C++ project without a local compiler installation. Choose a supported standard, edit multiple files, run them locally and export a copy. |
 | Desktop IDE | Work in a real project folder with the same editor conventions. Use a sandbox for classroom work or deliberately choose a native toolchain for a trusted project. |
 | Citron notebooks | Open a `.ccnb` file, read a note, then run individual cells in the order you choose. Ordinary statements should work as if written inside `main`. |
-| Academy | Open a short lesson on the website or in the IDE's Academy tab. Practice on runnable examples, then tackle deeper problems, including file challenges with your own input data. |
+| Academy | Open a short lesson on the website or in the IDE's Academy tab. Watch an integrated French or English chapter video, practice on runnable examples, then tackle deeper problems, including file challenges with your own input data. |
 
 Local saving is part of the core experience. Optional account sync is a later possibility. Advanced subject tracks and, eventually, Citron certificates belong after the tools and courses have proved themselves.
 

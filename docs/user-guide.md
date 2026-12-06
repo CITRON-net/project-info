@@ -55,7 +55,7 @@ The proposed **Restart and Run All** action gives teacher and learner the same s
 
 ## Work on an Academy exercise
 
-Open **Academy** on the website or the **Academy** tab on desktop. A lesson introduces one concept, gives you a small example to change, then opens an exercise with sample input and expected output. Use **Run** to experiment and **Check** to compare your result with the exercise contract. A failed check should keep your code and show what differed.
+Open **Academy** on the website or the **Academy** tab on desktop. A lesson introduces one concept, gives you a small example to change, then opens an exercise with sample input and expected output. Watch the chapter's French or English video in the same Academy view if you prefer a spoken explanation. Return to the written material or exercise without losing your draft; the written lesson remains usable without the video. Use **Run** to experiment and **Check** to compare your result with the exercise contract. A failed check should keep your code and show what differed.
 
 After the file-handling lessons, some challenges supply your own input file. Download it or open it in the exercise workspace. A classmate can use the same algorithm with different readings. Back up the exercise with its assigned file so you can resume on another computer. [Try the press-log brief](academy/press-log.md)
 

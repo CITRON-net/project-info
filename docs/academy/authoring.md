@@ -7,12 +7,19 @@ Aim for a learner who knows the listed prerequisites and has ten minutes to get 
 | Record | What the author supplies |
 | --- | --- |
 | Lesson | Stable ID and revision, language and standard, prerequisites, learning outcome, original explanation, a complete runnable example and a suggested change to try. |
+| Chapter video | Chapter ID and revision, French and English recordings, presenter and reviewer, captions/transcripts in the corresponding language, asset or provider identifier, rights and any time-coded links to lesson sections. |
 | Exercise | Stable ID and revision, target/profile, prerequisites, original task, starter files, inputs and bounds, output and comparison rules, error behavior, sample, hints and completion criteria. |
 | Verification | A reference solution or independently derived answer, cases for common mistakes and boundaries, and a check on every advertised runtime. Include a human review prompt for requirements such as algorithm choice, resource ownership or readability. |
 | Source note | Author, title, edition or revision, URL or bibliography, chapter/clause when relevant, access or review date, how it informed the unit, and the licence or written permission for any reused material. |
 | Individual dataset, when used | Generator version, exercise revision, stable assignment key, input constraints, expected-answer calculation, at least one public test vector and the recovery/export behavior. |
 
 Teach a concept before requiring it. Distinguish invalid inputs that students must handle from inputs the generator guarantees. State whether whitespace is significant. Avoid checks that depend on the machine's pointer addresses, undefined behavior or a particular C library's `rand()` sequence. Use a code review or explanation when output alone cannot establish the learning outcome.
+
+## Recording and reviewing chapter videos
+
+The founder produces the first French and English recordings; future contributors can propose their own original recordings for review. Both versions should teach the same learning outcomes and use examples checked against the lesson's language standard and revision. Review the technical explanation, captions, audio, on-screen code legibility and links in both languages before publication. Record permission for third-party footage, audio or other reused material. When a chapter changes, mark outdated recordings and review both versions before claiming they match the new revision.
+
+Keep video metadata separate from learner progress. A missing or unavailable video must not hide the written chapter or prevent practice. Hosting, playback and optional offline downloads are implementation decisions. [Curriculum](curriculum.md#chapter-videos)
 
 ## Individual input files
 
