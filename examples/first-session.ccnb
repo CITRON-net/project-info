@@ -1,0 +1,33 @@
+{
+  "format": "citron-notebook",
+  "formatVersion": 0,
+  "language": "c",
+  "standard": "c17",
+  "cells": [
+    {
+      "id": "intro",
+      "kind": "markdown",
+      "source": "# Counting lemons\nRun Headers and Start, then jump to Show. What changes if you run Add before Show?"
+    },
+    {
+      "id": "headers",
+      "kind": "declarations",
+      "source": "#include <stdio.h>"
+    },
+    {
+      "id": "start",
+      "kind": "code",
+      "source": "int lemons = 3;"
+    },
+    {
+      "id": "add",
+      "kind": "code",
+      "source": "lemons += 2;"
+    },
+    {
+      "id": "show",
+      "kind": "code",
+      "source": "printf(\"%d\\n\", lemons);"
+    }
+  ]
+}
