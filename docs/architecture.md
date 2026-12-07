@@ -44,16 +44,47 @@ Across targets, attach a run ID and source revision to diagnostics, exit reason,
 
 ## Language standards and libraries
 
-A saved profile should identify **language, ISO dialect, compiler build, target, sysroot/standard library and enabled extensions**. The language determines the driver, headers and runtime libraries. Pass an explicit dialect. Never silently substitute the compiler default when reopening a project.
+A saved profile should identify **language, ISO dialect, compiler build, target, sysroot/standard library and enabled extensions**. The language determines the driver, headers and runtime libraries. **Owner decision, 2026-12-07:** a project is either C or C++, never both. A `.c` file belongs to a C project and a `.cpp` file to a C++ project; a header follows the project's language. The browser loads only the C package for a C project and adds the C++ standard library only for a C++ project. Pass an explicit dialect. Never silently substitute the compiler default when reopening a project.
 
 | Prototype profile | Evidence needed before offering it |
 | --- | --- |
 | C17, browser and desktop sandbox | Compile and link multiple `.c` and `.h` files. Run standard input/output, file I/O and negative diagnostic cases on both hosts. |
+| C23, browser and desktop sandbox | Run the C17 cases with `-std=c23`, plus C23 additions such as `bool` and `nullptr` as keywords, `constexpr` objects, `typeof`, `#embed` and `<stdckdint.h>`. Headers such as `<stdbit.h>` come from the C library, not Clang: record any gap separately. |
 | C++17, browser and desktop sandbox | Compile separate translation units and link the selected C++ standard library. Run strings, containers, RAII and I/O. Record the status of exceptions, threads and locale support separately. |
-| Further published dialects, including C23 and C++23 | Add profiles for older and newer standards as tested. Publish compiler feature coverage, library gaps and target restrictions. Distinguish experimental draft modes in the selector. |
+| Further published dialects, including C89, C99, C11, C++20 and C++23 | The owner's goal is every published C edition, chosen per project. Add profiles for older and newer standards as tested. Publish compiler feature coverage, library gaps and target restrictions. Distinguish experimental draft modes in the selector. |
 | Native desktop profiles | Probe the user's installed compiler, dialect flags, target and libraries. Explain unsupported combinations and preserve the original selection. |
 
 C23 and C++23 are commonly named for their revision cycles. Their published ISO editions are ISO/IEC 9899:2024 and ISO/IEC 14882:2024. A compiler accepting a flag is only one part of support. Record the test results alongside upstream language and library status in the release matrix. [C standard](https://www.iso.org/standard/82075.html) · [C++ standard](https://www.iso.org/standard/83626.html) · [Clang C status](https://clang.llvm.org/c_status.html) · [Clang C++ status](https://clang.llvm.org/cxx_status.html)
+
+## First targets
+
+**Owner decision, 2026-12-07 (F-03).** The first version is built and tested against these targets. Each release's test matrix fixes the exact versions.
+
+| Area | Target |
+| --- | --- |
+| Language profiles | C17, C23 and C++17. C23 ships once the browser compile tests pass for its language and library features. |
+| Browsers | The two latest major releases of Chrome, Edge, Firefox and Safari, plus the current Firefox ESR, on Windows, macOS, Linux and ChromeOS. On 2026-12-07 these included Firefox 161, Firefox ESR 153 and Safari 27. [Firefox release calendar](https://whattrainisitnow.com/calendar/) |
+| Phones and tablets | Not supported at first. Monaco does not support mobile browsers. [Monaco FAQ](https://github.com/microsoft/monaco-editor) |
+| Minimum device | A laptop or Chromebook with 4 GB of RAM and an Intel N4500 or N100, or MediaTek Kompanio 520, class processor. The typical device is an 8 GB Windows laptop. [Google education device guide](https://services.google.com/fh/files/misc/find-your-chromebook.pdf) |
+| Desktop operating systems | Decided with the desktop IDE stage. |
+
+The interactive input bridge must not require JavaScript Promise Integration (JSPI) while Safari 26 is in the matrix. JSPI reached every engine only on 2026-09-14, with Safari 27. [JSPI support](https://web-platform-dx.github.io/web-features-explorer/features/wasm-jspi)
+
+**Performance budgets.** Starting limits, to be confirmed by measurement on the minimum device (WEB-13).
+
+| Budget | Limit |
+| --- | --- |
+| First download for a C project: compiler, linker, C library and headers, compressed | 30 MB |
+| C++ standard library, downloaded on the first C++ build, compressed | 5 MB |
+| Warm compile and run, one-file C program | 2 s |
+| Warm compile and run, C++17 program using `iostream` and `vector` | 5 s |
+| Start to first output with the toolchain cached | 10 s |
+| Editor typing latency | 50 ms |
+| Browser tab memory during a C++ compile | 1.5 GB |
+
+WEB-01 measured the whole Clang 21 toolchain at 26.5 MB gzip (17.5 MB Brotli), of which the compiler and linker were 22.1 MB. Splitting by language therefore saves a few megabytes of download; the larger saving for C projects is compile time and memory. Evidence: `experiments/web-01-clang-wasm` in the [browser IDE repository](https://github.com/CITRON-net/website_ide).
+
+If the C++17 `vector` program misses its budget or crashes the tab on the minimum device, raise the C++ minimum to 8 GB or ship C first. If school IT pins an older Safari or Firefox ESR, test it or document the gap.
 
 ## Persistence and recovery
 
