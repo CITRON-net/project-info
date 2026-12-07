@@ -30,7 +30,21 @@ Code licensed under the AGPL must use dependencies whose licences are compatible
 | Reuse or adapt lessons and exercises, including in a paid course | Allowed under CC BY-SA 4.0, with attribution and adaptations shared under the same licence. | Only to request other terms. |
 | Copy code examples | Allowed under MIT-0. | Not needed. |
 
-The owner can grant commercial terms only for material the owner holds the rights to. Until a contributor agreement exists, contributions are made under the licence of the files they change, as [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license) provide for licensed repositories. Learners' private projects, assigned inputs, account records and signing credentials are not published with the source and have separate privacy and security requirements.
+The owner can grant commercial terms only for material the owner holds the rights to, or may license under the [contributor agreement](#contributor-agreement). Learners' private projects, assigned inputs, account records and signing credentials are not published with the source and have separate privacy and security requirements.
+
+## Contributor agreement
+
+**Owner decision, 2026-12-07.** Outside contributors sign a contributor licence agreement (CLA) once, before their first contribution is merged. One agreement covers every CITRON-net repository and every kind of material: code, lessons, hints, datasets and chapter videos.
+
+- Contributors keep the copyright in their work. They grant the project owner a broad, non-exclusive licence that lets the owner also license their contribution on other terms, including a commercial licence. The agreement is not a copyright assignment.
+- In return, the owner promises that each contribution also stays available under the licence of the work it was contributed to: AGPL-3.0-or-later, CC BY-SA 4.0 or MIT-0.
+- The text is generated from the standard [Contributor Agreements](https://contributoragreements.org/faq.html) templates without custom clauses, using the outbound option "any licence, with a promise back" ([outbound options](https://harmonyagreements.org/guide)). There is an individual version and a version for contributions made on behalf of an employer.
+- The rights go to the founder as an individual. The text must let the founder transfer them to an association or company that later maintains the project.
+- A bot asks for the signature on a contributor's first pull request and blocks the merge until the agreement is signed.
+
+**Rationale.** A licence, or a Developer Certificate of Origin sign-off, gives the owner no more rights over a contribution than anyone else has. Without an agreement, a commercial licence could cover only the material the owner wrote. The promise back keeps every contribution available under its open licence, whatever other terms the owner grants. The cost is one extra step for each new contributor. [Linux Foundation on CLAs](https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-cla.html)
+
+Until the agreement is published and the bot is active, contributions are made under the licence of the files they change, as [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license) provide for licensed repositories. Do not merge substantial outside contributions before then.
 
 ## How to ask
 
@@ -38,7 +52,7 @@ Contact a CITRON-net maintainer through the organization or an available reposit
 
 ## Still open
 
-1. A contributor agreement that lets the owner include outside contributions in a commercial licence. Decide before accepting substantial outside code.
+1. Publish the [contributor agreement](#contributor-agreement) text and set up its signature bot. Check that the generated text allows transfer to a later legal entity. Required before merging substantial outside contributions.
 2. A trademark policy for the Citron name and logo, after checking that the name can be registered for software. An unrelated Nintendo Switch emulator has used the name Citron since November 2024. [Android Authority](https://androidauthority.com/citron-nintendo-switch-emulator-3500566)
 3. Terms for chapter videos.
 4. Whether extensions that only call a published extension API receive an exception (LATER-03).
