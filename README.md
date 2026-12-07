@@ -33,7 +33,7 @@ Local saving is part of the core experience. Optional account sync is a later po
 
 Throughout the handbook, **direction** means the founder's stated intent, **proposal** means a design to test, and **open** means a choice still to be made. A roadmap milestone describes the evidence needed to call a feature usable.
 
-The organization also has dedicated repositories for the [desktop IDE](https://github.com/Klisson-net/ide), [browser IDE](https://github.com/Klisson-net/website_ide) and [course website](https://github.com/Klisson-net/website_courses).
+The organization also has dedicated repositories for the [desktop IDE](https://github.com/Klisson-net/desktop-ide) and [browser IDE](https://github.com/Klisson-net/website_ide). A course website repository is planned.
 
 ## Licence
 
