@@ -41,7 +41,8 @@ Start here; applies to every implementation repository.
 - [ ] **F-07 — Establish dependency, attribution and security review.** Done when: Inventory licences and significant dependencies; review advisories and pinned versions.
 - [ ] **F-08 — Confirm first-party licence and commercial permissions with founder.** Done when: Owner-approved terms distinguish code, course material, models and extensions; no unapproved licence claims.
 - [ ] **F-09 — Define release evidence and versioning.** Done when: A release identifies target support, known limits, artifact digests and rollback procedure.
-- [ ] **F-10 — Set up minimal threat model.** Done when: Document untrusted source, compiler, guest program, storage, imports and update boundaries; assign mitigations.
+- [x] **F-10 — Set up minimal threat model.** Done when: Document untrusted source, compiler, guest program, storage, imports and update boundaries; assign mitigations.
+  - Evidence: F-10 — [Minimal threat model](docs/security-and-quality.md#minimal-threat-model) (2026-12-07): assets, untrusted inputs and scope, and ten boundaries (source to compiler, compiler to guest, output to interface, imports, storage, toolchain updates, build and release, web origin, desktop host, extensions), each with mitigations assigned to checklist tasks; limits: design only, nothing implemented yet, and REL-04 provides the hostile fixtures that test it.
 
 - [ ] **F-11 — Agree shared package distribution across existing repositories.** Done when: Versioned core/editor/runtime/UI contracts, ownership and CI consumption are demonstrated without copying implementations; any monorepo migration is separately approved.
 - [x] **F-12 — Establish TypeScript web quality gates.** Done when: Strict typecheck, lint, Vitest fixtures, Playwright smoke tests and production build run on a clean checkout.
