@@ -16,6 +16,8 @@
 
 [Tauri's Rust/Leptos integration](https://v2.tauri.app/start/frontend/leptos/) · [Tauri capabilities](https://v2.tauri.app/security/capabilities/) · [clangd features](https://clangd.llvm.org/features)
 
+**Proposal.** Keep the Academy assistance policy and deterministic hint selection in shared Rust code. An optional model adapter may run locally in a separate bounded worker or process; it receives only authorized evidence and cannot execute commands or grade work. [Learning companion architecture](academy/companion.md#evidence-before-ai)
+
 ## Execution targets
 
 ```mermaid

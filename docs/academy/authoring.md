@@ -10,6 +10,7 @@ Aim for a learner who knows the listed prerequisites and has ten minutes to get 
 | Chapter video | Chapter ID and revision, French and English recordings, presenter and reviewer, captions/transcripts in the corresponding language, asset or provider identifier, rights and any time-coded links to lesson sections. |
 | Exercise | Stable ID and revision, target/profile, prerequisites, original task, starter files, inputs and bounds, output and comparison rules, error behavior, sample, hints and completion criteria. |
 | Verification | A reference solution or independently derived answer, cases for common mistakes and boundaries, and a check on every advertised runtime. Include a human review prompt for requirements such as algorithm choice, resource ownership or readability. |
+| Companion hints | Reviewed French and English guiding questions, misconception and evidence triggers, escalation level, relevant chapter section, permitted source range or localization rule, and cases where the hint must abstain. Keep reference answers out of model context. |
 | Source note | Author, title, edition or revision, URL or bibliography, chapter/clause when relevant, access or review date, how it informed the unit, and the licence or written permission for any reused material. |
 | Individual dataset, when used | Generator version, exercise revision, stable assignment key, input constraints, expected-answer calculation, at least one public test vector and the recovery/export behavior. |
 

@@ -20,6 +20,10 @@ Use monospace accents, text prompts, thin rules and a restrained terminal palett
 
 The spatial display face belongs on short headings and navigation. Use a legible reading face for instructions and a code face that distinguishes `0/O`, `1/l/I` and braces. Design light and dark themes from the start. In light mode, a teacher should be able to project a compiler diagnostic at the back of a classroom. ASCII illustrations that convey information need a text equivalent.
 
+## Settings and the learning companion
+
+**Direction.** Provide a simple settings view for ordinary preferences and an advanced view with VS Code-like customization depth. Keep the optional Academy companion available in a corner without displacing the editor. Its movement, reactions, highlights, hint frequency and complete disable switch should be controllable. Respect keyboard focus, reduced motion and both themes. [Learning companion](academy/companion.md)
+
 ## Checks for a design review
 
 - Complete the edit → run → diagnose → fix loop using the keyboard. Focus remains visible, and the editor provides a way to move focus back to the surrounding controls.

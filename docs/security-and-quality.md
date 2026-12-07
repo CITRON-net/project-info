@@ -35,6 +35,10 @@ A browser worker keeps the UI responsive. The guest's actual authority comes fro
 
 These are checks for implementation repositories as they appear. A documentation change here can be verified by following the links, validating the examples and checking the stated source.
 
+## Optional Academy assistance
+
+Treat model input and output as untrusted. Enforce scope, consent, source revisions, approved hints, resource limits and the no-solution policy outside the model. Keep learner code local by default, avoid exposing answer keys, verify model downloads and disable inference when assistance is off. Require adversarial, bilingual pedagogical, privacy and performance checks before release. [Companion release evidence](academy/companion.md#guardrails-and-release-evidence)
+
 ## If accounts or hosted services are proposed
 
 Map which source files, progress records and identifiers leave the device and for what purpose. Design authorization for each project, private storage, transport security, account recovery, retention, deletion and export before enabling uploads. Keep diagnostics free of source text and personal data by default. Hosted execution would introduce a separate service for running untrusted programs and would need its own isolation, resource and abuse review.

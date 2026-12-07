@@ -14,6 +14,10 @@ This approach draws on CODEX_C's short runnable lessons, core exercises, optiona
 
 **Proposal.** Keep both recordings tied to the same chapter ID and revision. Offer language selection, playback controls, captions, a transcript and links from relevant video segments to written material. Do not autoplay or make watching a requirement for solving an exercise. The written course and exercises remain usable when a video cannot be loaded or a learner works offline. Video hosting, caching and delivery remain open. [Authoring and sources](authoring.md)
 
+## Learning companion
+
+An optional companion should explain compiler diagnostics, guide the learner toward logic errors after unsuccessful attempts and link to relevant material, without solving the exercise for them. The same assistance policy applies in the browser and desktop Academy. [Learning companion](companion.md)
+
 ## Proposed C learning path
 
 The sequence below sets prerequisites. A teacher should also be able to link directly to the topic a class is studying.

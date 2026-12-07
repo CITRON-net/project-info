@@ -11,6 +11,7 @@
 | 3. Notebook prototype | Read a `.ccnb`, run individual cells out of order, inspect state through later runs and restart in a known order. | Demonstrate the [example session](notebooks.md), a failed cell with a correct source line, repeated execution and safe behavior around side effects. Record the engine decision and format limits. |
 | 4. Academy pilot | Complete a reviewed sequence on the website or the IDE's Academy tab, from a short lesson to an exercise with a personal input file. | Give a class the same brief. Verify comparable inputs, reproducibility after export, cross-client checks, accessible feedback, playback of the reviewed French and English chapter videos in both clients, and an independent teacher's content review. |
 | 5. Broader IDE and advanced study | Choose more tested dialects, use deeper navigation and debugging, and follow specialized C/C++ tracks. | Publish tested support per target, exercise the debugger with a real project, and publish reviewed prerequisites, examples and rubrics for each added track. |
+| Optional Academy companion, after the checker is dependable | Receive progressive, bilingual debugging hints without being given the solution. | Compare reviewed rules with optional on-device inference, verify consent, source localization, guardrails and disable behavior. Do not block the ordinary Academy on AI. |
 | Later, by separate decision | Opt into account sync, install supported extensions or pursue a Citron certificate. Each can advance independently when its prerequisites are met. | Sync needs restore and conflict tests. Extensions need a tested permission model and clear terms. Certification comes after mature courses, credible assessment and credential verification. |
 
 Editorial design and low-cost notebook experiments can proceed while the first runtime is being evaluated. A milestone closes when someone can repeat its demonstration from a documented build.
@@ -23,6 +24,7 @@ Editorial design and low-cost notebook experiments can proceed while the first r
 - Every Academy chapter should include an integrated French and English video, initially produced by the founder and later by approved contributors.
 - Advanced exercises should be able to give learners personal datasets after file handling has been taught.
 - Direct resale and commercial extensions call for owner permission. The details of the licence and the treatment of substantive added value need a decision.
+- The optional Academy companion should coach rather than solve, prefer local inference and remain fully disableable. Provide simple and advanced customization.
 - Account storage is optional and long-term. Certificates belong after the platform and courses are established.
 
 ## Open decisions
@@ -34,6 +36,7 @@ Editorial design and low-cost notebook experiments can proceed while the first r
 | Notebook execution and interchange | How should state, declarations, redefinition, side effects, C++ lifetime and older files behave? Is a persistent kernel or restricted reconstruction suitable? | The same cell-order fixtures on candidate engines, a file-write case and an interrupted session. Record limits before assigning a stable format version. |
 | Chapter video delivery | Which hosting, player and optional offline cache fit both clients without making videos a prerequisite? | Play both language versions, check captions and chapter links, and continue written practice after a media failure. Review rights, privacy and delivery cost. |
 | Individual assignments | Should every advanced exercise have a generator? How are revisions and profile recovery presented to a class? | A pilot using two clients, a restored backup, an independent reference solution and teacher review of difficulty. |
+| Academy assistance | Which rule-based hints, local model and runtime, if any, improve learning without giving away solutions? | Held-out bilingual exercise review, adversarial tests, network and hardware measurements, and a comparison with the rule-only baseline. [Companion](academy/companion.md) |
 | Rights and extensions | Which commercial uses need approval, what counts as meaningful differentiation, and how should independently written extensions and course material be treated? | An owner-approved written policy, rights inventory and reviewed licence text. [Permissions](source-and-permissions.md) |
 | Accounts and credentials | Is account sync valuable enough to operate? What would a Citron certificate attest to? | Demonstrated demand, a privacy and recovery design for sync, and a separately reviewed assessment and verification model for certificates. |
 
