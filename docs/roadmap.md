@@ -20,13 +20,13 @@ Editorial design and low-cost notebook experiments can proceed while the first r
 ## Decisions already given
 
 - Development should proceed one reviewable feature or fix per AI task and commit, with explicit scope, verification and founder control. [Incremental development](development-workflow.md)
-- The core tools should be free, modern, stable and source-visible, with C and C++ standards selectable for a project.
+- The core tools should be free, modern, stable and open source, with C and C++ standards selectable for a project.
 - 2026-12-07: the TypeScript-first web architecture with React/Astro, local Clang/Wasm and future Rust/Tauri native integration replaces the earlier mandatory Rust-first policy. Security, maintenance and professional code quality remain mandatory. [Technology stack and decision record](technology-stack.md)
 - Local browser execution, local saving, a desktop IDE, `.ccnb` notebooks and a shared Academy are part of the vision.
 - The Academy should use a distinctive top-down pixel-art world map with a map for each chapter, zoomable matching isometric 3D areas, visible chapter names and exercise locations. [World map](academy/world-map.md)
 - Every Academy chapter should include an integrated French and English video, initially produced by the founder and later by approved contributors.
 - Advanced exercises should be able to give learners personal datasets after file handling has been taught.
-- Direct resale and commercial extensions call for owner permission. The details of the licence and the treatment of substantive added value need a decision.
+- 2026-12-07: Citron is open source. Platform code uses AGPL-3.0-or-later, course material and this handbook use CC BY-SA 4.0, and code examples use MIT-0. A closed commercial use needs a separate commercial licence from the owner. [Licences and permissions](source-and-permissions.md)
 - The optional Academy companion should coach rather than solve, prefer local inference and remain fully disableable. Provide simple and advanced customization.
 - Account-free use is permanent; optional accounts and sync are deferred until demand, sustainable funding and privacy/recovery gates justify them. Certificates belong after the platform and courses are established.
 
@@ -45,7 +45,7 @@ Prioritize the local compiler experiment and shared core, then the minimal brows
 | Chapter video delivery | Which hosting, player and optional offline cache fit both clients without making videos a prerequisite? | Play both language versions, check captions and chapter links, and continue written practice after a media failure. Review rights, privacy and delivery cost. |
 | Individual assignments | Should every advanced exercise have a generator? How are revisions and profile recovery presented to a class? | A pilot using two clients, a restored backup, an independent reference solution and teacher review of difficulty. |
 | Academy assistance | Which rule-based hints, local model and runtime, if any, improve learning without giving away solutions? | Held-out bilingual exercise review, adversarial tests, network and hardware measurements, and a comparison with the rule-only baseline. [Companion](academy/companion.md) |
-| Rights and extensions | Which commercial uses need approval, what counts as meaningful differentiation, and how should independently written extensions and course material be treated? | An owner-approved written policy, rights inventory and reviewed licence text. [Permissions](source-and-permissions.md) |
+| Remaining rights terms | Contributor agreement, trademark policy, chapter video terms, an exception for extensions that only call a published API, and standard commercial licence terms. | Owner approval, a check that the name can be registered, and legal review of any custom terms. [Permissions](source-and-permissions.md#still-open) |
 | Accounts and credentials | Is account sync valuable enough to operate? What would a Citron certificate attest to? | Demonstrated demand, a privacy and recovery design for sync, and a separately reviewed assessment and verification model for certificates. |
 
 When a decision is made, record its date, scope, rationale, evidence and consequences in the relevant design page. Update this table and the user-facing guide in the same change.
