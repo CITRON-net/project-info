@@ -27,6 +27,7 @@ Local saving is part of the core experience. Optional account sync is a later po
 | Evaluate the Rust stack, compiler profiles or local storage | [Technical architecture](docs/architecture.md) · [Security and engineering quality](docs/security-and-quality.md) |
 | Design or test the notebook | [Notebook proposal](docs/notebooks.md) · [Example .ccnb file](examples/first-session.ccnb) |
 | See the proposed build order and outstanding decisions | [Roadmap and decisions](docs/roadmap.md) |
+| Plan one small implementation task and review AI-assisted changes | [Incremental development](docs/development-workflow.md) |
 | Contribute, brief an AI assistant or ask about commercial reuse | [Contributor guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Source and permissions](docs/source-and-permissions.md) |
 
 Throughout the handbook, **direction** means the founder's stated intent, **proposal** means a design to test, and **open** means a choice still to be made. A roadmap milestone describes the evidence needed to call a feature usable.

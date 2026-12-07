@@ -10,6 +10,8 @@ This repository is the public handbook for a project in design. Contributions ca
 | A lesson or exercise | [Curriculum](docs/academy/curriculum.md) and [authoring guide](docs/academy/authoring.md) | Name the learning goal, prerequisite, language edition, original source or inspiration, inputs and independently checked results. |
 | A new project decision | [Roadmap and open decisions](docs/roadmap.md) | Record what was decided, by whom and when, with the evidence and affected documents. |
 
+Keep each change to one independently reviewable feature or fix, with a specific goal, non-goals, verification evidence and a focused commit. AI-assisted work follows the same scope and review policy. [Incremental development](docs/development-workflow.md)
+
 Use a descriptive issue or pull request in this repository for a documentation change. Check relative links, source citations and examples before submitting. Route implementation changes to the corresponding [desktop IDE](https://github.com/CITRON-net/ide), [browser IDE](https://github.com/CITRON-net/website_ide) or [course website](https://github.com/CITRON-net/website_courses) repository. A licence decision belongs to the project owner. [Source and commercial permissions](docs/source-and-permissions.md)
 
 For work with Codex or ChatGPT, share the [agent instructions](AGENTS.md) together with the task and the relevant design page. The [Claude entry point](CLAUDE.md) imports the same instructions.

@@ -18,6 +18,7 @@ Editorial design and low-cost notebook experiments can proceed while the first r
 
 ## Decisions already given
 
+- Development should proceed one reviewable feature or fix per AI task and commit, with explicit scope, verification and founder control. [Incremental development](development-workflow.md)
 - The core tools should be free, modern, stable and source-visible, with C and C++ standards selectable for a project.
 - Rust is mandatory for most software components and dependencies. Security, maintenance and professional code quality apply from the outset.
 - Local browser execution, local saving, a desktop IDE, `.ccnb` notebooks and a shared Academy are part of the vision.
