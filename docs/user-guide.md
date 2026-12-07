@@ -1,6 +1,6 @@
 # A first session with Citron
 
-This is a walkthrough of the planned experience. Students should be able to finish the browser walkthrough on a classroom computer without installing a compiler or creating an account. The first version is planned for the two latest versions of Chrome, Edge, Firefox and Safari, and Firefox ESR, on a computer with at least 4 GB of RAM. Phones and tablets are not supported at first.
+This is a walkthrough of the planned experience. Students should be able to finish the browser walkthrough on a classroom computer without installing a compiler or creating an account. The first version is planned for the two latest versions of Chrome, Edge, Firefox and Safari, and Firefox ESR, on a computer with at least 4 GB of RAM. Phones and tablets are not supported at first. The desktop IDE is planned for Windows 11 and 10, recent macOS on Apple silicon, and Ubuntu LTS and Debian.
 
 ## Write and run a program
 
