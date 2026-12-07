@@ -16,7 +16,7 @@ Keep the source editor central. A collapsible file tree sits to one side. The ru
 
 ## The Academy
 
-Use monospace accents, text prompts, thin rules and a restrained terminal palette for the learning path. A small layered, 2.5D chapter tile or a brief glow on a completed challenge can mark progress. Long lessons, reading text and the code editor need calm, flat backgrounds. Keep core exercises, optional practice and advanced extensions distinguishable by labels and shapes.
+Use monospace accents, text prompts, thin rules and a restrained terminal palette for the learning path. The learning path is an explorable top-down pixel-art world, with selectable chapter regions that zoom into matching isometric 3D areas and individual exercise locations. A brief glow on a completed challenge can mark progress. Keep the world original and spatially consistent across both views; retain a conventional accessible curriculum list. [World map and chapter exploration](academy/world-map.md) Long lessons, reading text and the code editor need calm, flat backgrounds. Keep core exercises, optional practice and advanced extensions distinguishable by labels and shapes.
 
 The spatial display face belongs on short headings and navigation. Use a legible reading face for instructions and a code face that distinguishes `0/O`, `1/l/I` and braces. Design light and dark themes from the start. In light mode, a teacher should be able to project a compiler diagnostic at the back of a classroom. ASCII illustrations that convey information need a text equivalent.
 

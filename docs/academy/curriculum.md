@@ -8,6 +8,10 @@ A teacher shares a link to a chapter on loops. The learner reads a short explana
 
 This approach draws on CODEX_C's short runnable lessons, core exercises, optional practice, gold extensions and projects. Citron can carry the teaching sequence forward while writing, reviewing and sourcing its own material. French and English editions with shared exercise IDs are a starting direction for classroom use. [CODEX_C teaching specification](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/PRODUCT_SPECIFICATION.md) · [CODEX_C attribution](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/ATTRIBUTION.md)
 
+## Explore the Academy world
+
+**Direction.** Each chapter occupies a distinctive region in a global, top-down pixel-art map. Select a chapter to zoom into its matching isometric 3D area, see the chapter title and navigate individual exercises. The map follows the curriculum and the learner's checked progress in both Academy clients. Direct lesson links and a conventional curriculum list remain available. [World map and chapter exploration](world-map.md)
+
 ## Chapter videos
 
 **Direction.** Every chapter should have an integrated video in French and in English, recorded initially by the founder and later by approved contributors. Learners can watch within the chapter on the website or the desktop IDE's Academy tab, then return to the same explanation, example or exercise without leaving their work.

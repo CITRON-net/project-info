@@ -171,6 +171,25 @@ Editorial tasks can run in parallel; publish only reviewed content and supported
 - [ ] **EDU-18 — Produce and review English video for each chapter.** Done when: Repeat per chapter ID; outcomes and revision match French recording and written course.
 - [ ] **EDU-19 — Add contributor recording and revision review workflow.** Done when: Presenter, rights, reviewer and stale recordings are documented; publish only approved versions.
 
+## 7A. Academy world map and chapter exploration
+
+Requires AC-01, AC-03 and AC-09–AC-10 for content/progress integration; art and renderer experiments may start earlier. Prototype one region before expanding. See the [map specification](docs/academy/world-map.md). The accessible curriculum list remains usable throughout development.
+
+- [ ] **MAP-01 — Define original Academy world art direction.** Done when: Founder reviews top-down pixel art, isometric block-like geometry, chapter silhouettes, palettes, labels and asset rights.
+- [ ] **MAP-02 — Define shared world, region and exercise-anchor schema.** Done when: Two test regions and their landmarks validate; stable curriculum IDs and map revisions are independent of progress.
+- [ ] **MAP-03 — Build top-down global map prototype.** Done when: At least two identifiable chapter regions have legible labels, terrain and selectable targets.
+- [ ] **MAP-04 — Implement global map pan, zoom and recenter.** Done when: Mouse, touch and keyboard controls reach chapters without losing focus or clipping essential labels.
+- [ ] **MAP-05 — Implement chapter selection and focused 2D zoom.** Done when: Select a chapter and reveal its title, exercise anchors and entry to lesson/video; Back restores global context.
+- [ ] **MAP-06 — Prototype isometric rendering for one chapter.** Done when: Original block-like 3D terrain and landmarks match the overhead region; chapter title is readable beside it.
+- [ ] **MAP-07 — Validate shared geography across views.** Done when: Compare terrain boundaries, waterways, roads, landmarks and exercise positions against one world layout; mismatches are caught.
+- [ ] **MAP-08 — Implement transition between overview and isometric view.** Done when: Zoom/selection transitions preserve the target and geography; reduced motion uses an immediate switch.
+- [ ] **MAP-09 — Connect chapter exercise markers to the Academy.** Done when: Core, optional and advanced activities link to correct exercise IDs and checked progress; no extra map-only gates.
+- [ ] **MAP-10 — Implement return navigation and camera state.** Done when: Return from an exercise to the selected region without losing drafts or changing completion; direct links also work.
+- [ ] **MAP-11 — Add bilingual labels and accessible map alternative.** Done when: French/English, keyboard, screen reader, both themes, narrow view and text/list fallback work without graphics acceleration.
+- [ ] **MAP-12 — Benchmark and bound map rendering.** Done when: Measure loading, memory and interaction on named classroom devices; lazy-load close-up assets and suspend unnecessary rendering while coding.
+- [ ] **MAP-13 — Expand world chapter by chapter after prototype approval.** Done when: Each new chapter has reviewed original art, matching overhead/isometric geography, exercise links and recorded asset rights; repeat per chapter.
+- [ ] **MAP-14 — Verify browser and desktop map parity.** Done when: Both Academy clients show the same chapter identities, exercise progress and coherent map views; fallback works when 3D fails.
+
 ## 8. Academy learning companion (optional, deferred)
 
 Requires reliable AC checker and reviewed content; release ordinary Academy independently.
@@ -223,6 +242,6 @@ Do not make these prerequisites for the initial local platform.
 
 ## Handbook references
 
-[Architecture](docs/architecture.md) · [Interface](docs/interface.md) · [Security and quality](docs/security-and-quality.md) · [Notebooks](docs/notebooks.md) · [Academy curriculum](docs/academy/curriculum.md) · [Authoring](docs/academy/authoring.md) · [Companion](docs/academy/companion.md) · [Source and permissions](docs/source-and-permissions.md)
+[Architecture](docs/architecture.md) · [Interface](docs/interface.md) · [Security and quality](docs/security-and-quality.md) · [Notebooks](docs/notebooks.md) · [Academy curriculum](docs/academy/curriculum.md) · [Authoring](docs/academy/authoring.md) · [World map](docs/academy/world-map.md) · [Companion](docs/academy/companion.md) · [Source and permissions](docs/source-and-permissions.md)
 
 [Project overview](README.md) · [Roadmap](docs/roadmap.md) · [Agent instructions](AGENTS.md)

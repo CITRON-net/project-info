@@ -13,6 +13,7 @@
 | Desktop IDE | Evaluate Tauri 2 with the same workspace UI and a Rust host for authorized folder operations and process management. A small, typed set of commands limits what the webview can request. |
 | C/C++ tools | Evaluate Clang, LLD and target-specific C/C++ libraries. Try clangd for desktop completion, navigation and diagnostics. Record non-Rust tools, browser bindings and editor dependencies with their purpose, maintenance costs, licences and update paths. |
 | Academy content | Share versioned lessons, original exercise contracts, generators and reference cases across both clients. Keep the content independent of the UI and learner progress. |
+| Academy world map | Share versioned region layouts, terrain/landmark coordinates and stable chapter/exercise anchors. Evaluate separate 2D and isometric 3D presentation adapters over the same world data. Keep learner progress independent of rendering and bound map asset/resource costs. [Map proposal](academy/world-map.md) |
 
 [Tauri's Rust/Leptos integration](https://v2.tauri.app/start/frontend/leptos/) · [Tauri capabilities](https://v2.tauri.app/security/capabilities/) · [clangd features](https://clangd.llvm.org/features)
 

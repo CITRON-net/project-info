@@ -11,7 +11,7 @@ Citron is a planned, free C and C++ workspace for the browser and desktop. Choos
 | Browser IDE | Open a C or C++ project without a local compiler installation. Choose a supported standard, edit multiple files, run them locally and export a copy. |
 | Desktop IDE | Work in a real project folder with the same editor conventions. Use a sandbox for classroom work or deliberately choose a native toolchain for a trusted project. |
 | Citron notebooks | Open a `.ccnb` file, read a note, then run individual cells in the order you choose. Ordinary statements should work as if written inside `main`. |
-| Academy | Open a short lesson on the website or in the IDE's Academy tab. Watch an integrated French or English chapter video, practice on runnable examples, then tackle deeper problems, including file challenges with your own input data. An optional learning companion should guide debugging without giving away solutions. |
+| Academy | Explore a top-down pixel-art world, zoom into matching isometric chapter areas and choose an exercise. Open a short lesson on the website or in the IDE's Academy tab. Watch an integrated French or English chapter video, practice on runnable examples, then tackle deeper problems, including file challenges with your own input data. An optional learning companion should guide debugging without giving away solutions. |
 
 Local saving is part of the core experience. Optional account sync is a later possibility. Advanced subject tracks and, eventually, Citron certificates belong after the tools and courses have proved themselves.
 
@@ -21,6 +21,7 @@ Local saving is part of the core experience. Optional account sync is a later po
 | --- | --- |
 | Picture your first session, save your work or bring it to class | [User guide](docs/user-guide.md) |
 | Understand the editor and the Academy's ASCII-inspired visual direction | [Interface design](docs/interface.md) |
+| Explore the Academy's world and chapter maps | [World map and chapter exploration](docs/academy/world-map.md) |
 | Follow a C or C++ learning path and find the standard for your course | [Academy curriculum](docs/academy/curriculum.md) · [Standards by edition](docs/academy/standards.md) |
 | Write a lesson or see how individual challenge files work | [Authoring and sources](docs/academy/authoring.md) · [Worked file challenge](docs/academy/press-log.md) |
 | Understand the planned AI tutor, local inference and guardrails | [Academy learning companion](docs/academy/companion.md) |
