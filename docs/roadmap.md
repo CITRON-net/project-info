@@ -23,6 +23,7 @@ Editorial design and low-cost notebook experiments can proceed while the first r
 - The core tools should be free, modern, stable and open source, with C and C++ standards selectable for a project.
 - 2026-12-07: the TypeScript-first web architecture with React/Astro, local Clang/Wasm and future Rust/Tauri native integration replaces the earlier mandatory Rust-first policy. Security, maintenance and professional code quality remain mandatory. [Technology stack and decision record](technology-stack.md)
 - 2026-12-07: the first targets are C17, C23 and C++17; the two latest Chrome, Edge, Firefox and Safari releases plus Firefox ESR; and a 4 GB RAM laptop or Chromebook as the minimum device. A project is either C or C++. The goal is every C edition, chosen per project. [First targets](architecture.md#first-targets)
+- 2026-12-07: the desktop IDE targets Windows 11 and 10, the three latest macOS releases on Apple silicon, and current Ubuntu LTS and Debian stable releases. [First targets](architecture.md#first-targets)
 - Local browser execution, local saving, a desktop IDE, `.ccnb` notebooks and a shared Academy are part of the vision.
 - The Academy should use a distinctive top-down pixel-art world map with a map for each chapter, zoomable matching isometric 3D areas, visible chapter names and exercise locations. [World map](academy/world-map.md)
 - Every Academy chapter should include an integrated French and English video, initially produced by the founder and later by approved contributors.
@@ -41,7 +42,7 @@ Prioritize the local compiler experiment and shared core, then the minimal brows
 
 | Decision | Candidate to test or question to answer | Evidence that would settle it |
 | --- | --- | --- |
-| Desktop platforms and further editions | Browser targets are decided. Which native operating systems, and which further C and C++ editions, can be supported well? | A desktop compile/link/run matrix and per-edition language and library coverage. [First targets](architecture.md#first-targets) |
+| Further editions | Browser and desktop targets are decided. Which further C and C++ editions can be supported well on them? | Per-edition language and library coverage on each target, and a desktop compile/link/run matrix. [First targets](architecture.md#first-targets) |
 | Desktop and web UI | Prototype shared React/TypeScript UI with Monaco, xterm.js and a future Rust/Tauri host. Validate language services and debugger integration per target. | Keyboard and screen-reader trials, typing responsiveness, multi-file diagnostics, dependency and maintenance review. |
 | Notebook execution and interchange | How should state, declarations, redefinition, side effects, C++ lifetime and older files behave? Is a persistent kernel or restricted reconstruction suitable? | The same cell-order fixtures on candidate engines, a file-write case and an interrupted session. Record limits before assigning a stable format version. |
 | Academy world map | Prototype PixiJS and Three.js over shared map data. Which art direction, zoom transition and rendering budgets produce a coherent overhead and isometric world? | Founder-reviewed art prototype, matching landmarks and exercise anchors, accessible fallback, and measured browser/desktop classroom performance. |
