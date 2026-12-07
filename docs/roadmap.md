@@ -26,7 +26,7 @@ Editorial design and low-cost notebook experiments can proceed while the first r
 - The Academy should use a distinctive top-down pixel-art world map with a map for each chapter, zoomable matching isometric 3D areas, visible chapter names and exercise locations. [World map](academy/world-map.md)
 - Every Academy chapter should include an integrated French and English video, initially produced by the founder and later by approved contributors.
 - Advanced exercises should be able to give learners personal datasets after file handling has been taught.
-- 2026-12-07: Citron is open source. Platform code uses AGPL-3.0-or-later, course material and this handbook use CC BY-SA 4.0, and code examples use MIT-0. A closed commercial use needs a separate commercial licence from the owner. [Licences and permissions](source-and-permissions.md)
+- 2026-12-07: Citron is open source. Platform code uses AGPL-3.0-or-later, course material and this handbook use CC BY-SA 4.0, and code examples use MIT-0. Distributing Citron, or offering a modified version over a network, without providing its source needs a separate commercial licence from the owner. [Licences and permissions](source-and-permissions.md)
 - The optional Academy companion should coach rather than solve, prefer local inference and remain fully disableable. Provide simple and advanced customization.
 - Account-free use is permanent; optional accounts and sync are deferred until demand, sustainable funding and privacy/recovery gates justify them. Certificates belong after the platform and courses are established.
 

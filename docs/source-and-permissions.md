@@ -2,7 +2,7 @@
 
 **Owner decision, 2026-12-07.** Citron is open source. First-party platform code is licensed under the GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). Course material and this handbook are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Code examples are licensed under MIT No Attribution (MIT-0). The project owner can also grant a separate commercial licence for a use the AGPL does not allow.
 
-**Rationale.** The AGPL requires anyone who distributes a modified version, or offers one to users over a network, to publish its complete source under the same licence. A closed commercial product built on Citron therefore needs the owner's agreement, while Citron still meets the [Open Source Definition](https://opensource.org/osd) and stays eligible for programmes that require an open source licence. The accepted trade-off: anyone may sell or host Citron, changed or unchanged, provided they meet those source obligations. [AGPL-3.0 summary](https://choosealicense.com/licenses/agpl-3.0/)
+**Rationale.** The AGPL requires anyone who distributes Citron, or offers a modified version to users over a network, to provide the complete corresponding source to those recipients or users under the same licence. It does not require a public release. Distributing a closed product built on Citron, or running a closed modified version as a network service, therefore needs the owner's agreement, while Citron still meets the [Open Source Definition](https://opensource.org/osd) and stays eligible for programmes that require an open source licence. The accepted trade-off: anyone may sell or host Citron, changed or unchanged, provided they meet those source obligations. [AGPL-3.0 summary](https://choosealicense.com/licenses/agpl-3.0/)
 
 ## What each licence covers
 
@@ -23,9 +23,10 @@ Code licensed under the AGPL must use dependencies whose licences are compatible
 | Situation | What the licences allow | When to ask the owner |
 | --- | --- | --- |
 | Use Citron to learn, teach or write your own programs, including in paid teaching | Allowed. | Not needed. |
-| Sell, bundle or host Citron, unchanged or modified | Allowed if every recipient and network user can get the complete corresponding source under AGPL-3.0-or-later, with notices kept. | To keep your changes closed, request a commercial licence. The licences grant no right to use the Citron name or logo. |
-| Build a closed or proprietary product from Citron code | Not allowed by the AGPL. | Request a commercial licence. |
-| Distribute an extension | An extension that includes or is based on Citron code must follow the AGPL. Whether extensions that only call a published extension API get an explicit exception is open (LATER-03). | Ask before distributing a closed extension. |
+| Sell or bundle Citron, unchanged or modified | Allowed if each recipient can get the complete corresponding source under AGPL-3.0-or-later, with notices kept. Source goes to recipients; a private sale needs no public release. | To distribute without providing source, request a commercial licence. The licences grant no right to use the Citron name or logo. |
+| Host Citron as a network service | Unchanged: allowed. Modified: users who interact with it over the network must be offered its complete corresponding source. | To run a modified version without offering source, request a commercial licence. |
+| Build a closed product from Citron code | Private changes that are neither distributed nor offered to users over a network are allowed. Distributing the product, or offering it over a network, without its source is not. | Request a commercial licence before distributing it or offering it over a network. |
+| Distribute an extension | A distributed extension that includes or is based on Citron code must follow the AGPL. Whether extensions that only call a published extension API get an explicit exception is open (LATER-03). | Ask before distributing a closed extension. |
 | Reuse or adapt lessons and exercises, including in a paid course | Allowed under CC BY-SA 4.0, with attribution and adaptations shared under the same licence. | Only to request other terms. |
 | Copy code examples | Allowed under MIT-0. | Not needed. |
 
