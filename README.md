@@ -2,7 +2,7 @@
 
 Citron is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. *Citron* is French for lemon, a nod to vitamin C.
 
-**Project stage — design.** This repository holds Citron's product and engineering documentation. The IDE, notebook runner and Academy described here are planned. **Rust is mandatory for most of the software and its dependencies.** Stability, security and professional code quality apply from the first prototype.
+**Project stage — design.** This repository holds Citron's product and engineering documentation. The IDE, notebook runner and Academy described here are planned. **TypeScript is the primary web language; Rust is reserved for native integration and justified performance-critical components.** Stability, security and professional code quality apply from the first prototype.
 
 ## What you will be able to do
 
@@ -25,7 +25,7 @@ Local saving is part of the core experience. Optional account sync is a later po
 | Follow a C or C++ learning path and find the standard for your course | [Academy curriculum](docs/academy/curriculum.md) · [Standards by edition](docs/academy/standards.md) |
 | Write a lesson or see how individual challenge files work | [Authoring and sources](docs/academy/authoring.md) · [Worked file challenge](docs/academy/press-log.md) |
 | Understand the planned AI tutor, local inference and guardrails | [Academy learning companion](docs/academy/companion.md) |
-| Evaluate the Rust stack, compiler profiles or local storage | [Technical architecture](docs/architecture.md) · [Security and engineering quality](docs/security-and-quality.md) |
+| Understand the chosen web stack, hosting, compiler profiles or local storage | [Technology stack](docs/technology-stack.md) · [Technical architecture](docs/architecture.md) · [Security and engineering quality](docs/security-and-quality.md) |
 | Design or test the notebook | [Notebook proposal](docs/notebooks.md) · [Example .ccnb file](examples/first-session.ccnb) |
 | See the proposed build order and outstanding decisions | [Roadmap and decisions](docs/roadmap.md) · [Implementation checklist](TODO.md) |
 | Plan one small implementation task and review AI-assisted changes | [Incremental development](docs/development-workflow.md) |

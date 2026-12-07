@@ -28,7 +28,7 @@ For ambiguous mistakes, say what is known, ask a guiding question or suggest a s
 
 ## Evidence before AI
 
-**Proposal.** Use a shared Rust assistance core in both clients, with optional model adapters. Do not make a hosted API, account or model download a prerequisite for the Academy.
+**Proposal.** Use a shared TypeScript assistance core in both clients, or a separately justified Rust module, with optional model adapters. Do not make a hosted API, account or model download a prerequisite for the Academy.
 
 | Layer | Responsibility |
 | --- | --- |
@@ -46,9 +46,9 @@ A hint belongs to a run ID and source revision. Discard stale suggestions after 
 
 | Candidate | Why test it | What needs evidence |
 | --- | --- | --- |
-| Reviewed hints and rules only | Small, predictable and compatible with the Rust-first requirement; can work without a generative model. | Coverage of common mistakes, useful bilingual feedback and honest abstention on unknown patterns. |
+| Reviewed hints and rules only | Small, predictable and compatible with the local-first requirement; can work without a generative model. | Coverage of common mistakes, useful bilingual feedback and honest abstention on unknown patterns. |
 | [Candle](https://github.com/huggingface/candle) | Rust ML framework with CPU/GPU inference and Wasm examples; a natural desktop candidate. | Model support, memory, latency, browser compatibility, model and dependency rights. |
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Local inference with downloaded models and quantized weights; useful desktop comparison. | Non-Rust dependency justification, packaging, offline behavior, isolation and updates. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Local inference with downloaded models and quantized weights; useful desktop comparison. | Dependency justification, packaging, offline behavior, isolation and updates. |
 | [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) | Browser inference with Wasm CPU and optional GPU backends, including WebGPU. | Model conversion/operator support, browsers and school device policies, download, memory, responsiveness and dependency review. |
 
 Start with a small, licensed existing model and a fixed teacher-reviewed hint bank rather than training a general model from scratch. A specialized error classifier or hint selector may be sufficient. Only investigate fine-tuning if the baseline is inadequate, using original or explicitly permitted labeled examples of correct and incorrect C/C++ solutions, French and English hints and independently held-out exercises. Learner code is not training data by default; any future opt-in collection needs separate consent, privacy and rights review. Review model weights, runtime, tokenizer and training-data rights separately.

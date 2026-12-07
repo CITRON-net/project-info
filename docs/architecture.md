@@ -1,23 +1,24 @@
 # Technical architecture
 
-**Direction.** Rust is mandatory for most Citron software components and dependencies, including the desktop IDE core. Learners write real C and C++. Language versions are a user choice. Opening the website should be enough to compile and run a supported project on the user's own computer.
+**Direction (updated 2026-12-07).** TypeScript is the default for web applications and shared web contracts; WebAssembly is the browser execution target; Rust is reserved for the native desktop host and justified modules. Learners write real C and C++. Language versions are a user choice. Opening the website should be enough to compile and run a supported project on the user's own computer.
 
-**Proposal.** Start with a static web client, shared Rust libraries and two host adapters, one for the browser and one for the desktop. An account service can be evaluated independently later. This page outlines a prototype, with no framework or compiler release selected for production.
+**Direction and proposal.** Start with an Astro public site, React workspace UI, shared TypeScript core and browser/native host adapters. Account-free use is permanent; account services are deferred. The [technology stack decision](technology-stack.md) records the approved direction, preferred dependencies and proof gates. No exact dependency versions or compiler release have been validated.
 
 ## What belongs where
 
 | Component | Responsibility and candidate technology |
 | --- | --- |
-| Shared Rust libraries | Represent projects, standard profiles, notebook cells, diagnostics, Academy records and dataset versions. Keep these libraries independent of DOM APIs, native paths and wall-clock time so the same fixtures run on both targets. |
-| Browser workspace | Evaluate a Rust web UI such as Leptos compiled to WebAssembly, with HTML and CSS for accessible controls. Isolate editor integration behind a small adapter. Measure input latency and accessibility before choosing an editor dependency. |
+| Shared TypeScript core | Represent projects, standard profiles, notebook cells, diagnostics, Academy records and dataset versions. Keep contracts independent of DOM APIs, native paths and wall-clock time; share fixtures with Rust host adapters. |
+| Public website | Astro static pages with React islands only where useful; lazy-load the IDE, Academy map and compiler. |
+| Browser workspace | React + TypeScript with Vite, Monaco Editor and xterm.js candidates behind adapters. Measure input latency, accessibility and classroom performance. |
 | Desktop IDE | Evaluate Tauri 2 with the same workspace UI and a Rust host for authorized folder operations and process management. A small, typed set of commands limits what the webview can request. |
-| C/C++ tools | Evaluate Clang, LLD and target-specific C/C++ libraries. Try clangd for desktop completion, navigation and diagnostics. Record non-Rust tools, browser bindings and editor dependencies with their purpose, maintenance costs, licences and update paths. |
+| C/C++ tools | Evaluate Clang, LLD and target-specific C/C++ libraries. Try clangd for desktop completion, navigation and diagnostics. Record toolchain components, browser bindings and editor dependencies with their purpose, maintenance costs, licences and update paths. |
 | Academy content | Share versioned lessons, original exercise contracts, generators and reference cases across both clients. Keep the content independent of the UI and learner progress. |
-| Academy world map | Share versioned region layouts, terrain/landmark coordinates and stable chapter/exercise anchors. Evaluate separate 2D and isometric 3D presentation adapters over the same world data. Keep learner progress independent of rendering and bound map asset/resource costs. [Map proposal](academy/world-map.md) |
+| Academy world map | Share versioned region layouts, terrain/landmark coordinates and stable chapter/exercise anchors. Evaluate PixiJS for 2D and Three.js for isometric 3D presentation adapters over the same world data. Keep learner progress independent of rendering and bound map asset/resource costs. [Map proposal](academy/world-map.md) |
 
-[Tauri's Rust/Leptos integration](https://v2.tauri.app/start/frontend/leptos/) · [Tauri capabilities](https://v2.tauri.app/security/capabilities/) · [clangd features](https://clangd.llvm.org/features)
+[Tauri frontend guidance](https://v2.tauri.app/start/frontend/) · [Tauri capabilities](https://v2.tauri.app/security/capabilities/) · [clangd features](https://clangd.llvm.org/features)
 
-**Proposal.** Keep the Academy assistance policy and deterministic hint selection in shared Rust code. An optional model adapter may run locally in a separate bounded worker or process; it receives only authorized evidence and cannot execute commands or grade work. [Learning companion architecture](academy/companion.md#evidence-before-ai)
+**Proposal.** Keep the Academy assistance policy and deterministic hint selection in shared TypeScript code or a separately justified Rust module. An optional model adapter may run locally in a separate bounded worker or process; it receives only authorized evidence and cannot execute commands or grade work. [Learning companion architecture](academy/companion.md#evidence-before-ai)
 
 ## Execution targets
 
@@ -58,7 +59,7 @@ C23 and C++23 are commonly named for their revision cycles. Their published ISO 
 
 | Data | Proposed store | Recovery contract |
 | --- | --- | --- |
-| Browser drafts, files and progress | Start with versioned IndexedDB records and transactional writes. Evaluate the origin-private file system (OPFS) for larger binary assets or files. | Confirm “saved in this browser” after commit. On quota failure keep the current edit, free replaceable assets first and offer export. |
+| Browser drafts, files and progress | Prefer OPFS for project/notebook bytes and IndexedDB (Dexie candidate) for versioned metadata, progress and settings. Provide an IndexedDB fallback where appropriate; prototype consistency across stores. | Confirm “saved in this browser” after commit. On quota failure keep the current edit, free replaceable assets first and offer export. |
 | Compiler downloads | Versioned, digest-checked cache separate from user documents. | Stage and verify the whole bundle before activation. An interrupted update can be retried without losing drafts or mixing compiler and sysroot versions. |
 | A folder chosen in the browser | Feature-detect directory access, request permission on user action and provide import/download everywhere. | On revocation keep the browser draft and offer reconnection. A browser-private store and a user-visible disk folder have different save indicators. |
 | Desktop files | A folder chosen by the user, normal source files and `.ccnb` notebooks. | Write a temporary sibling and replace safely where supported. Detect on-disk changes since opening. Preserve both edits if they conflict. |
@@ -72,4 +73,4 @@ Build a two-file C17 project and a C++17 project using `std::vector` in a clean 
 
 CODEX_C already documents a worker-based C17 pipeline, prepared input, virtual files and a pinned compiler bundle. It gives Citron a control case for these experiments. Its implementation and release claims belong to the separate teaching project. [CODEX_C architecture at the reviewed revision](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/ARCHITECTURE.md)
 
-[Security and engineering quality](security-and-quality.md) · [Notebook design](notebooks.md) · [Roadmap](roadmap.md)
+[Technology stack](technology-stack.md) · [Security and engineering quality](security-and-quality.md) · [Notebook design](notebooks.md) · [Roadmap](roadmap.md)

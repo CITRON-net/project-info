@@ -8,7 +8,7 @@
 - Give the assistant the task ID, repository, relevant handbook page, scope, non-goals and acceptance check. Do not combine independent tasks in one commit.
 - Leave a box unchecked until the actual target is tested, the complete diff reviewed and the founder accepts the result. A prototype may pass an experiment without qualifying as a shipped feature.
 - Record evidence alongside completed items (commit or PR, test/build command, target versions, manual result, known limits). Use a separate linked evidence record for lengthy results; never put credentials or student data in it.
-- Re-run relevant regression and release checks when behavior changes. Checklist order is proposed, not a deadline or fixed architecture. Decisions about licences, frameworks, models and hardware thresholds remain with the founder.
+- Re-run relevant regression and release checks when behavior changes. Checklist order is proposed, not a deadline or fixed architecture. Follow the [technology stack decision](docs/technology-stack.md); exact versions, deviations, licences, models and hardware thresholds remain subject to founder review.
 
 ## Definition of done for every brick
 
@@ -23,22 +23,25 @@ Evidence example (fill in actual results, not placeholders): `CORE-01 — commit
 
 ## Start here
 
-The first practical engineering goal is a small C17 multi-file program compiling and running locally in a clean browser, with diagnostics, cancellation, save/export and reproducible evidence. Establish foundations first, then CORE and WEB, and build just enough IDE to exercise the runtime. C++17, desktop parity, notebooks and Academy build on that foundation. The companion is independent and deferred until checking and course content are reliable.
+The first practical engineering goal is a small C17 multi-file program compiling and running locally in a clean browser, with diagnostics, cancellation, save/export and reproducible evidence. Establish foundations first, then CORE and WEB, and build just enough IDE to exercise the runtime. C++17, the public website, Academy, notebooks and later desktop parity build on that foundation. The companion is independent and deferred until checking and course content are reliable.
 
 ## 0. Project foundations and engineering gates
 
 Start here; applies to every implementation repository.
 
-- [ ] **F-01 — Map the repositories and shared Rust crate boundaries.** Done when: Each component has an owner, purpose and documented dependency direction.
+- [ ] **F-01 — Map the repositories and shared TypeScript package / native host boundaries.** Done when: Each component has an owner, purpose and documented dependency direction.
 - [ ] **F-02 — Copy or link the shared AGENTS.md policy into each implementation repository.** Done when: A new assistant session can find the central instructions and local build commands.
 - [ ] **F-03 — Confirm first target matrix and minimum classroom hardware.** Done when: Record named OS/browser versions, RAM, CPU and compiler profiles; agree performance budgets.
-- [ ] **F-04 — Select initial Rust toolchain and workspace layout.** Done when: Pinned stable toolchain and lockfile build on a fresh machine.
+- [ ] **F-04 — Select initial TypeScript/pnpm toolchain and workspace layout.** Done when: Pinned Node/pnpm versions and lockfile build on a fresh machine; pin Rust separately when native work starts.
 - [ ] **F-05 — Create formatting, lint and unit-test CI.** Done when: A failing format/lint/test blocks the configured quality gate; clean code passes.
 - [ ] **F-06 — Add native and Wasm build checks where applicable.** Done when: CI produces reproducible target builds and records failures.
-- [ ] **F-07 — Establish dependency, attribution and security review.** Done when: Inventory licences and non-Rust exceptions; review advisories and pinned versions.
+- [ ] **F-07 — Establish dependency, attribution and security review.** Done when: Inventory licences and significant dependencies; review advisories and pinned versions.
 - [ ] **F-08 — Confirm first-party licence and commercial permissions with founder.** Done when: Owner-approved terms distinguish code, course material, models and extensions; no unapproved licence claims.
 - [ ] **F-09 — Define release evidence and versioning.** Done when: A release identifies target support, known limits, artifact digests and rollback procedure.
 - [ ] **F-10 — Set up minimal threat model.** Done when: Document untrusted source, compiler, guest program, storage, imports and update boundaries; assign mitigations.
+
+- [ ] **F-11 — Agree shared package distribution across existing repositories.** Done when: Versioned core/editor/runtime/UI contracts, ownership and CI consumption are demonstrated without copying implementations; any monorepo migration is separately approved.
+- [ ] **F-12 — Establish TypeScript web quality gates.** Done when: Strict typecheck, lint, Vitest fixtures, Playwright smoke tests and production build run on a clean checkout.
 
 ## 1. Shared project and execution contracts
 
@@ -71,6 +74,9 @@ Requires CORE contracts; prove the smallest C17 pipeline first.
 - [ ] **WEB-12 — Validate sandbox isolation and host resource usage.** Done when: Measure compiler, worker, guest memory, buffers and virtual files; adversarial fixtures cannot escape intended authority.
 - [ ] **WEB-13 — Measure cold/warm runs and offline behavior.** Done when: Publish actual download, startup, memory and compilation timings on classroom hardware; disconnect and document limits.
 
+- [ ] **WEB-14 — Prove interactive stdin in a real terminal.** Done when: Multiple sequential scanf calls block and resume correctly, Stop interrupts waiting input, and unsupported cross-origin isolation has a clearly labelled prepared-input fallback.
+- [ ] **WEB-15 — Verify toolchain hosting and offline updates.** Done when: Versioned assets load from the selected host, correct MIME/CORS/COOP/COEP headers are verified, an interrupted update cannot replace the last usable bundle, and a warm offline session works within documented limits.
+
 ## 3. Core IDE and persistence
 
 Build incrementally alongside WEB; use mock run results until pipeline is ready.
@@ -94,6 +100,20 @@ Build incrementally alongside WEB; use mock run results until pipeline is ready.
 - [ ] **IDE-17 — Implement basic settings and search-friendly advanced settings.** Done when: Settings persist; defaults can be restored; invalid values are rejected.
 - [ ] **IDE-18 — Implement light/dark themes and accessible editor controls.** Done when: Check contrast, keyboard focus, 200% zoom, projector legibility and screen reader behavior.
 - [ ] **IDE-19 — Add language-service adapter for completion and navigation.** Done when: Test with selected profile and multiple files; stale suggestions are discarded.
+
+- [ ] **IDE-20 — Validate reusable Monaco and xterm.js adapters.** Done when: Same editor/runtime components work in IDE and exercise contexts; keyboard, diagnostics, streams and cancellation pass tests.
+- [ ] **IDE-21 — Validate OPFS and IndexedDB storage adapter.** Done when: Crash/reload, cross-store metadata consistency, quota failure and backup import work; feature-detect fallback and keep user data separate from caches.
+
+## 3A. Public website and deployment
+
+Start with a lightweight public site; no account or toolchain download required to browse it.
+
+- [ ] **SITE-01 — Initialize Astro landing and documentation pages.** Done when: Static routes build, keyboard navigation works, and compiler/IDE/map bundles are not fetched by the landing page.
+- [ ] **SITE-02 — Define navigation and route deployment.** Done when: IDE, Academy, notebooks, docs, download, community and support routes resolve or explicitly indicate planned availability; deep links and reloads work.
+- [ ] **SITE-03 — Establish shared UI tokens and bilingual navigation.** Done when: Both themes and FR/EN labels are consistent across public and interactive pages.
+- [ ] **SITE-04 — Prototype Cloudflare Pages/R2 or equivalent static hosting.** Done when: Actual size limits, CORS/isolation, asset caching, HTTPS and rollback are tested; record costs and provider portability.
+- [ ] **SITE-05 — Publish donation/support information and cost controls.** Done when: Founder approves transparent funding information, spending alerts and a no-account launch; no payment credentials enter client code.
+- [ ] **SITE-06 — Verify privacy, offline and third-party media integration.** Done when: Ordinary navigation and local compile do not upload source; video consent/fallback, offline routes and service-worker update behavior pass.
 
 ## 4. Desktop IDE
 
@@ -177,10 +197,10 @@ Requires AC-01, AC-03 and AC-09–AC-10 for content/progress integration; art an
 
 - [ ] **MAP-01 — Define original Academy world art direction.** Done when: Founder reviews top-down pixel art, isometric block-like geometry, chapter silhouettes, palettes, labels and asset rights.
 - [ ] **MAP-02 — Define shared world, region and exercise-anchor schema.** Done when: Two test regions and their landmarks validate; stable curriculum IDs and map revisions are independent of progress.
-- [ ] **MAP-03 — Build top-down global map prototype.** Done when: At least two identifiable chapter regions have legible labels, terrain and selectable targets.
+- [ ] **MAP-03 — Build top-down global map prototype (PixiJS candidate).** Done when: At least two identifiable chapter regions have legible labels, terrain and selectable targets.
 - [ ] **MAP-04 — Implement global map pan, zoom and recenter.** Done when: Mouse, touch and keyboard controls reach chapters without losing focus or clipping essential labels.
 - [ ] **MAP-05 — Implement chapter selection and focused 2D zoom.** Done when: Select a chapter and reveal its title, exercise anchors and entry to lesson/video; Back restores global context.
-- [ ] **MAP-06 — Prototype isometric rendering for one chapter.** Done when: Original block-like 3D terrain and landmarks match the overhead region; chapter title is readable beside it.
+- [ ] **MAP-06 — Prototype isometric rendering for one chapter (Three.js candidate).** Done when: Original block-like 3D terrain and landmarks match the overhead region; chapter title is readable beside it.
 - [ ] **MAP-07 — Validate shared geography across views.** Done when: Compare terrain boundaries, waterways, roads, landmarks and exercise positions against one world layout; mismatches are caught.
 - [ ] **MAP-08 — Implement transition between overview and isometric view.** Done when: Zoom/selection transitions preserve the target and geography; reduced motion uses an immediate switch.
 - [ ] **MAP-09 — Connect chapter exercise markers to the Academy.** Done when: Core, optional and advanced activities link to correct exercise IDs and checked progress; no extra map-only gates.
@@ -235,13 +255,13 @@ Apply applicable gates before each public release; expand support separately.
 
 Do not make these prerequisites for the initial local platform.
 
-- [ ] **LATER-01 — Evaluate account sync demand and privacy design.** Done when: Founder approves scope, costs, data map and local-only fallback.
+- [ ] **LATER-01 — Evaluate account sync demand and privacy design.** Done when: Founder approves sustainable funding, scope, costs, data map and permanent local-only fallback; compare Supabase/PostgreSQL with alternatives.
 - [ ] **LATER-02 — Prototype account authorization and conflict-safe sync if approved.** Done when: Per-project authorization, export, deletion, recovery and conflict tests pass.
 - [ ] **LATER-03 — Evaluate extension interface and permission model.** Done when: Untrusted extension cannot read unauthorized files; commercial policy approved.
 - [ ] **LATER-04 — Evaluate credible certification scheme.** Done when: Separate assessment, identity, accessibility and verification design reviewed; practice hints not assessment evidence.
 
 ## Handbook references
 
-[Architecture](docs/architecture.md) · [Interface](docs/interface.md) · [Security and quality](docs/security-and-quality.md) · [Notebooks](docs/notebooks.md) · [Academy curriculum](docs/academy/curriculum.md) · [Authoring](docs/academy/authoring.md) · [World map](docs/academy/world-map.md) · [Companion](docs/academy/companion.md) · [Source and permissions](docs/source-and-permissions.md)
+[Technology stack](docs/technology-stack.md) · [Architecture](docs/architecture.md) · [Interface](docs/interface.md) · [Security and quality](docs/security-and-quality.md) · [Notebooks](docs/notebooks.md) · [Academy curriculum](docs/academy/curriculum.md) · [Authoring](docs/academy/authoring.md) · [World map](docs/academy/world-map.md) · [Companion](docs/academy/companion.md) · [Source and permissions](docs/source-and-permissions.md)
 
 [Project overview](README.md) · [Roadmap](docs/roadmap.md) · [Agent instructions](AGENTS.md)

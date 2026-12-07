@@ -1,6 +1,6 @@
 # Security and engineering quality
 
-**Direction.** Professional Rust engineering and a maintained toolchain are requirements from the first implementation. **Proposal.** The controls below are acceptance criteria for future releases. Security claims should identify the exact build, host, capabilities and tests that support them.
+**Direction.** Professional TypeScript and Rust engineering and maintained toolchains are requirements from the first implementation. **Proposal.** The controls below are acceptance criteria for future releases. Security claims should identify the exact build, host, capabilities and tests that support them.
 
 ## Protect the user's machine and work
 
@@ -16,9 +16,11 @@ Citron handles untrusted source programs, notebook documents, exercise packs and
 
 A browser worker keeps the UI responsive. The guest's actual authority comes from its host imports and the browser origin's privileges. A Wasm linear-memory cap covers guest memory only. Measure and bound the compiler, host buffers and virtual files separately. Assess stricter origin separation before the runner shares a site with any authenticated service. [WebAssembly security](https://webassembly.org/docs/security/) · [Tauri capabilities](https://v2.tauri.app/security/capabilities/) · [OWASP web frontend guidance](https://cheatsheetseries.owasp.org/cheatsheets/Web_Frontend_Security_Cheat_Sheet.html)
 
-## Rust implementation and maintenance
+## Web and Rust implementation and maintenance
 
-- Prefer maintained Rust crates. For a substantial non-Rust dependency, record what it provides, the alternatives considered, its licence, update source and test coverage. Compilers, platform webviews and accessibility-capable editors are sensible places to evaluate that trade-off.
+- Use TypeScript strict mode, checked runtime schemas for untrusted inputs and worker/IPC boundaries, pinned pnpm dependencies and a committed lockfile. Run type checking, formatting/linting, unit tests (Vitest candidate) and browser end-to-end tests (Playwright candidate), including actual production builds. Keep browser secrets out of client bundles and review dependencies and advisories.
+
+- Prefer maintained dependencies in each applicable ecosystem. For a substantial dependency, record what it provides, the alternatives considered, its licence, update source and test coverage. Compilers, platform webviews and accessibility-capable editors are sensible places to evaluate that trade-off.
 - Pin a supported stable Rust release in `rust-toolchain.toml`, declare the minimum supported Rust version where relevant and commit the application `Cargo.lock`. Update through reviewed changes that run the target matrix. Track LLVM, sysroots and web dependencies as well as Cargo packages. [Rust toolchain overrides](https://rust-lang.github.io/rustup/overrides.html) · [Cargo lockfiles](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html)
 - Use safe Rust by default. Keep necessary `unsafe` or FFI in small modules with documented safety invariants and focused tests. Bound parsing and allocations. Handle recoverable errors explicitly and give users a way to export an unsaved edit.
 - Watch upstream security advisories, including RustSec. Triage affected targets, test a fix and publish the affected and fixed versions. If a pinned runtime becomes unsafe to offer, retain access to project source and explain how to choose a supported profile. [RustSec Advisory Database](https://rustsec.org/)
@@ -27,7 +29,8 @@ A browser worker keeps the UI responsive. The guest's actual authority comes fro
 
 | Area | Acceptance evidence |
 | --- | --- |
-| Rust and integration | Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings` and `cargo test --workspace --locked` in the applicable implementation workspace. Build the actual Wasm and native targets with their supported features. |
+| Web and integration | Run the documented pnpm typecheck, lint, test, production build and browser end-to-end checks; record browser versions and results. |
+| Rust and integration (when present) | Run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings` and `cargo test --workspace --locked` in the applicable implementation workspace. Build the actual Wasm and native targets with their supported features. |
 | C/C++ profiles | Compile, link and execute programs on each advertised profile. Include a multi-file case, standard-library use and a diagnostic tied to the correct editor line. Document gaps with the compiler version. |
 | Persistence | Round-trip an export, load the previous supported format, simulate an interrupted write and keep both copies of concurrent edits. Check a fresh browser profile and a desktop project folder. |
 | Notebook and Academy | Check out-of-order cells, failure recovery and a clean run in page order. Reproduce the same assigned exercise bytes and reference answer on both clients. |

@@ -1,6 +1,6 @@
 # Working on Citron
 
-Citron is a free, source-visible C/C++ platform in design. **Rust is mandatory for most first-party software and its dependencies.** Stability, security and professional-quality engineering apply from the first implementation. In this repository the deliverable is documentation and illustrative examples.
+Citron is a free, source-visible C/C++ platform in design. **Use TypeScript for web UI and shared web contracts, WebAssembly for local C/C++ execution, and Rust for the future native host and justified modules.** Follow the [technology stack decision](docs/technology-stack.md). Stability, security and professional-quality engineering apply from the first implementation. In this repository the deliverable is documentation and illustrative examples.
 
 ## Before changing anything
 
@@ -14,7 +14,7 @@ Citron is a free, source-visible C/C++ platform in design. **Rust is mandatory f
 
 ## Guidance by task
 
-- **IDE and runtime.** Keep first-party logic in Rust and prefer maintained Rust dependencies. Document exceptions such as compilers and platform components. Preserve local operation, explicit language standards, bounded execution, actionable diagnostics and exportable work. Verify behavior on the actual advertised target. [Architecture](docs/architecture.md) · [Security and quality](docs/security-and-quality.md)
+- **IDE and runtime.** Share typed contracts and reusable components across clients. Use Rust for native integration or benchmark-justified modules; review new dependencies and deviations from the agreed stack. Preserve local operation, explicit language standards, bounded execution, actionable diagnostics and exportable work. Verify behavior on the actual advertised target. [Architecture](docs/architecture.md) · [Security and quality](docs/security-and-quality.md)
 - **Notebook.** Respect `.ccnb`, selectable cell order and the implicit-`main` use case. Keep session state separate from the document. Treat schema version 0 and the proposed execution semantics as experimental. Maintain the example and its expected run orders together. [Notebook proposal](docs/notebooks.md)
 - **Academy.** Use edition-specific sources, original teaching material, reviewed solutions and versioned generators. Keep one exercise identity and grading contract across the website and IDE. Personal inputs are for practice. Preserve the optional companion's learning-only scope, progressive hints, local preference and no-solution policy; no model may grade, edit learner code or bypass the checker. [Companion](docs/academy/companion.md) [Authoring guide](docs/academy/authoring.md)
 - **Academy map.** Preserve the top-down pixel-art world and matching isometric chapter views, stable content IDs, original assets, accessible list navigation and measured classroom performance. Keep map presentation separate from grading. [World map](docs/academy/world-map.md)

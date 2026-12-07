@@ -21,23 +21,27 @@ Editorial design and low-cost notebook experiments can proceed while the first r
 
 - Development should proceed one reviewable feature or fix per AI task and commit, with explicit scope, verification and founder control. [Incremental development](development-workflow.md)
 - The core tools should be free, modern, stable and source-visible, with C and C++ standards selectable for a project.
-- Rust is mandatory for most software components and dependencies. Security, maintenance and professional code quality apply from the outset.
+- 2026-12-07: the TypeScript-first web architecture with React/Astro, local Clang/Wasm and future Rust/Tauri native integration replaces the earlier mandatory Rust-first policy. Security, maintenance and professional code quality remain mandatory. [Technology stack and decision record](technology-stack.md)
 - Local browser execution, local saving, a desktop IDE, `.ccnb` notebooks and a shared Academy are part of the vision.
 - The Academy should use a distinctive top-down pixel-art world map with a map for each chapter, zoomable matching isometric 3D areas, visible chapter names and exercise locations. [World map](academy/world-map.md)
 - Every Academy chapter should include an integrated French and English video, initially produced by the founder and later by approved contributors.
 - Advanced exercises should be able to give learners personal datasets after file handling has been taught.
 - Direct resale and commercial extensions call for owner permission. The details of the licence and the treatment of substantive added value need a decision.
 - The optional Academy companion should coach rather than solve, prefer local inference and remain fully disableable. Provide simple and advanced customization.
-- Account storage is optional and long-term. Certificates belong after the platform and courses are established.
+- Account-free use is permanent; optional accounts and sync are deferred until demand, sustainable funding and privacy/recovery gates justify them. Certificates belong after the platform and courses are established.
+
+## Web-first implementation sequencing
+
+Prioritize the local compiler experiment and shared core, then the minimal browser IDE, public website and Academy pilot. Notebooks and language intelligence can advance in parallel after the core is stable; native desktop integration follows shared UI validation and is not required for the website launch. Accounts, extensions and certification remain independently gated. The detailed sequence and acceptance checks are in [Technology stack](technology-stack.md#implementation-sequence). Existing milestone numbers remain identifiers rather than a strict dependency chain.
 
 ## Open decisions
 
 | Decision | Candidate to test or question to answer | Evidence that would settle it |
 | --- | --- | --- |
 | First supported platforms and standards | Browser C17/C++17 and desktop equivalents are a starting experiment. Which browsers, native operating systems and other editions can be supported well? | A real compile/link/run matrix, library coverage, first-run size and behavior on classroom hardware. |
-| Desktop and web UI | Evaluate a shared Rust UI and Tauri host. Select an editor, language services and debugger integration per target. | Keyboard and screen-reader trials, typing responsiveness, multi-file diagnostics, dependency and maintenance review. |
+| Desktop and web UI | Prototype shared React/TypeScript UI with Monaco, xterm.js and a future Rust/Tauri host. Validate language services and debugger integration per target. | Keyboard and screen-reader trials, typing responsiveness, multi-file diagnostics, dependency and maintenance review. |
 | Notebook execution and interchange | How should state, declarations, redefinition, side effects, C++ lifetime and older files behave? Is a persistent kernel or restricted reconstruction suitable? | The same cell-order fixtures on candidate engines, a file-write case and an interrupted session. Record limits before assigning a stable format version. |
-| Academy world map | Which original art direction, shared map representation, renderer and zoom transition produce a coherent overhead and isometric world? | Founder-reviewed art prototype, matching landmarks and exercise anchors, accessible fallback, and measured browser/desktop classroom performance. |
+| Academy world map | Prototype PixiJS and Three.js over shared map data. Which art direction, zoom transition and rendering budgets produce a coherent overhead and isometric world? | Founder-reviewed art prototype, matching landmarks and exercise anchors, accessible fallback, and measured browser/desktop classroom performance. |
 | Chapter video delivery | Which hosting, player and optional offline cache fit both clients without making videos a prerequisite? | Play both language versions, check captions and chapter links, and continue written practice after a media failure. Review rights, privacy and delivery cost. |
 | Individual assignments | Should every advanced exercise have a generator? How are revisions and profile recovery presented to a class? | A pilot using two clients, a restored backup, an independent reference solution and teacher review of difficulty. |
 | Academy assistance | Which rule-based hints, local model and runtime, if any, improve learning without giving away solutions? | Held-out bilingual exercise review, adversarial tests, network and hardware measurements, and a comparison with the rule-only baseline. [Companion](academy/companion.md) |
