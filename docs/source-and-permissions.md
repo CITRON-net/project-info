@@ -13,7 +13,7 @@
 | Code examples: code blocks in lessons and in this handbook, starter code and the files in [`examples/`](../examples/) | MIT-0. Copy them into any work without attribution or conditions. | [MIT-0](../LICENSES/MIT-0.txt) |
 | Programs that learners and other users write | Belong to their authors. Citron's licences cover Citron, not the user's work. Runtime libraries linked into a compiled program keep their own licences. | — |
 | Third-party dependencies, compilers, libraries, AI models and reused teaching material | Keep their own licences and notices. Record each one with its licence (F-07, AI-13). Material adapted into a lesson must be compatible with CC BY-SA 4.0; non-commercial material, such as Project Euler's CC BY-NC-SA archive, is not. [Authoring and sources](academy/authoring.md) | — |
-| Chapter videos | Not yet licensed. Ask before reusing a video. | — |
+| Chapter videos, with their captions and transcripts | CC BY-SA 4.0, like the lessons. The licence does not license the presenter's image or voice for any other use, and a reuse must not suggest that the presenter endorses it. Third-party music, footage or other material in a video keeps its own terms and is credited. | [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt) |
 | The Citron name and logo | Not covered by these licences. | — |
 
 Code licensed under the AGPL must use dependencies whose licences are compatible with it. Check compatibility as part of each dependency review. [Security and quality](security-and-quality.md)
@@ -27,7 +27,7 @@ Code licensed under the AGPL must use dependencies whose licences are compatible
 | Host Citron as a network service | Unchanged: allowed. Modified: users who interact with it over the network must be offered its complete corresponding source. | To run a modified version without offering source, request a commercial licence. |
 | Build a closed product from Citron code | Private changes that are neither distributed nor offered to users over a network are allowed. Distributing the product, or offering it over a network, without its source is not. | Request a commercial licence before distributing it or offering it over a network. |
 | Distribute an extension | A distributed extension that includes or is based on Citron code must follow the AGPL. Whether extensions that only call a published extension API get an explicit exception is open (LATER-03). | Ask before distributing a closed extension. |
-| Reuse or adapt lessons and exercises, including in a paid course | Allowed under CC BY-SA 4.0, with attribution and adaptations shared under the same licence. | Only to request other terms. |
+| Reuse or adapt lessons, exercises and chapter videos, including in a paid course | Allowed under CC BY-SA 4.0, with attribution and adaptations shared under the same licence. | Only to request other terms. |
 | Copy code examples | Allowed under MIT-0. | Not needed. |
 
 The owner can grant commercial terms only for material the owner holds the rights to, or may license under the [contributor agreement](#contributor-agreement). Learners' private projects, assigned inputs, account records and signing credentials are not published with the source and have separate privacy and security requirements.
@@ -54,9 +54,8 @@ Contact a CITRON-net maintainer through the organization or an available reposit
 
 1. Publish the [contributor agreement](#contributor-agreement) text and set up its signature bot. Check that the generated text allows transfer to a later legal entity. Required before merging substantial outside contributions.
 2. A trademark policy for the Citron name and logo, after checking that the name can be registered for software. An unrelated Nintendo Switch emulator has used the name Citron since November 2024. [Android Authority](https://androidauthority.com/citron-nintendo-switch-emulator-3500566)
-3. Terms for chapter videos.
-4. Whether extensions that only call a published extension API receive an exception (LATER-03).
-5. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
-6. A `LICENSE` file in each software repository as it publishes code.
+3. Whether extensions that only call a published extension API receive an exception (LATER-03).
+4. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
+5. A `LICENSE` file in each software repository as it publishes code.
 
 [Contributor guide](../CONTRIBUTING.md) · [Academy source policy](academy/authoring.md)

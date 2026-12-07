@@ -18,7 +18,7 @@ Teach a concept before requiring it. Distinguish invalid inputs that students mu
 
 ## Recording and reviewing chapter videos
 
-The founder produces the first French and English recordings; future contributors can propose their own original recordings for review. Both versions should teach the same learning outcomes and use examples checked against the lesson's language standard and revision. Review the technical explanation, captions, audio, on-screen code legibility and links in both languages before publication. Record permission for third-party footage, audio or other reused material. When a chapter changes, mark outdated recordings and review both versions before claiming they match the new revision.
+The founder produces the first French and English recordings; future contributors can propose their own original recordings for review. Both versions should teach the same learning outcomes and use examples checked against the lesson's language standard and revision. Review the technical explanation, captions, audio, on-screen code legibility and links in both languages before publication. Publish each recording, with its captions and transcript, under CC BY-SA 4.0, like the written lesson. Record permission for third-party footage, audio or other reused material, and credit it with its own terms. [Licences](../source-and-permissions.md#what-each-licence-covers) When a chapter changes, mark outdated recordings and review both versions before claiming they match the new revision.
 
 Keep video metadata separate from learner progress. A missing or unavailable video must not hide the written chapter or prevent practice. Hosting, playback and optional offline downloads are implementation decisions. [Curriculum](curriculum.md#chapter-videos)
 
