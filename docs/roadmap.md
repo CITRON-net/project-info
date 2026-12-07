@@ -1,6 +1,6 @@
 # Roadmap and decisions
 
-**Current deliverable.** This repository contains the design handbook and illustrative fixtures. The stages below are a proposed build order. They carry no release dates or claims of implementation.
+**Current deliverable.** This repository contains the design handbook and illustrative fixtures. The stages below are a proposed build order. They carry no release dates or claims of implementation. Use the [implementation checklist](../TODO.md) for individual tasks and acceptance checks.
 
 ## Proposed milestones
 

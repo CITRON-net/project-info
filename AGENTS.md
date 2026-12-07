@@ -10,7 +10,7 @@ Citron is a free, source-visible C/C++ platform in design. **Rust is mandatory f
 
 ## One brick at a time
 
-**Mandatory workflow for AI-assisted changes.** Implement only one explicitly requested, independently reviewable feature or fix per task and commit, including necessary focused tests and documentation. Inspect existing edits and the relevant design first; state scope, non-goals and acceptance checks. Do not refactor, reformat, rename, upgrade dependencies or change unrelated behavior without a task-specific reason. If expanding scope is necessary, explain why and obtain approval before doing so. Review the entire diff, report actual verification and limitations, and commit/push only as authorized by the founder. Never overwrite unrelated edits. [Incremental development policy](docs/development-workflow.md)
+**Mandatory workflow for AI-assisted changes.** Implement only one explicitly requested, independently reviewable feature or fix per task and commit, including necessary focused tests and documentation. Use a task ID from the [implementation checklist](TODO.md) where applicable. Inspect existing edits and the relevant design first; state scope, non-goals and acceptance checks. Do not refactor, reformat, rename, upgrade dependencies or change unrelated behavior without a task-specific reason. If expanding scope is necessary, explain why and obtain approval before doing so. Review the entire diff, report actual verification and limitations, and commit/push only as authorized by the founder. Never overwrite unrelated edits. [Incremental development policy](docs/development-workflow.md)
 
 ## Guidance by task
 

@@ -1,0 +1,228 @@
+# Citron implementation checklist
+
+**Current status.** This is a proposed working backlog, not a report of shipped features. All tasks start unchecked; inspect implementation repositories and record evidence before marking them done. The [roadmap](docs/roadmap.md) defines milestones and open decisions; this checklist decomposes them into small, reviewable bricks. The [development workflow](docs/development-workflow.md) is mandatory for AI-assisted work.
+
+## How to use this list
+
+- Choose one task ID at a time, respecting prerequisites. If it is still too large, split it into smaller tasks with stable suffixes (for example CORE-01a) before implementation.
+- Give the assistant the task ID, repository, relevant handbook page, scope, non-goals and acceptance check. Do not combine independent tasks in one commit.
+- Leave a box unchecked until the actual target is tested, the complete diff reviewed and the founder accepts the result. A prototype may pass an experiment without qualifying as a shipped feature.
+- Record evidence alongside completed items (commit or PR, test/build command, target versions, manual result, known limits). Use a separate linked evidence record for lengthy results; never put credentials or student data in it.
+- Re-run relevant regression and release checks when behavior changes. Checklist order is proposed, not a deadline or fixed architecture. Decisions about licences, frameworks, models and hardware thresholds remain with the founder.
+
+## Definition of done for every brick
+
+- [ ] Scope and non-goals reviewed before edits.
+- [ ] Minimal implementation and focused positive/negative tests match the task.
+- [ ] Relevant format, lint, test and actual target build checks run; manual UX check when applicable.
+- [ ] Whole diff reviewed for unrelated behavior, dependency churn, accidental formatting, security, accessibility and data loss.
+- [ ] Documentation and known limitations updated only where necessary.
+- [ ] Founder reviewed evidence and authorized the focused commit; record commit and result here or in a linked issue.
+
+Evidence example (fill in actual results, not placeholders): `CORE-01 — commit/PR: …; target: …; checks: …; result: …; limits: …; reviewed: …`.
+
+## Start here
+
+The first practical engineering goal is a small C17 multi-file program compiling and running locally in a clean browser, with diagnostics, cancellation, save/export and reproducible evidence. Establish foundations first, then CORE and WEB, and build just enough IDE to exercise the runtime. C++17, desktop parity, notebooks and Academy build on that foundation. The companion is independent and deferred until checking and course content are reliable.
+
+## 0. Project foundations and engineering gates
+
+Start here; applies to every implementation repository.
+
+- [ ] **F-01 — Map the repositories and shared Rust crate boundaries.** Done when: Each component has an owner, purpose and documented dependency direction.
+- [ ] **F-02 — Copy or link the shared AGENTS.md policy into each implementation repository.** Done when: A new assistant session can find the central instructions and local build commands.
+- [ ] **F-03 — Confirm first target matrix and minimum classroom hardware.** Done when: Record named OS/browser versions, RAM, CPU and compiler profiles; agree performance budgets.
+- [ ] **F-04 — Select initial Rust toolchain and workspace layout.** Done when: Pinned stable toolchain and lockfile build on a fresh machine.
+- [ ] **F-05 — Create formatting, lint and unit-test CI.** Done when: A failing format/lint/test blocks the configured quality gate; clean code passes.
+- [ ] **F-06 — Add native and Wasm build checks where applicable.** Done when: CI produces reproducible target builds and records failures.
+- [ ] **F-07 — Establish dependency, attribution and security review.** Done when: Inventory licences and non-Rust exceptions; review advisories and pinned versions.
+- [ ] **F-08 — Confirm first-party licence and commercial permissions with founder.** Done when: Owner-approved terms distinguish code, course material, models and extensions; no unapproved licence claims.
+- [ ] **F-09 — Define release evidence and versioning.** Done when: A release identifies target support, known limits, artifact digests and rollback procedure.
+- [ ] **F-10 — Set up minimal threat model.** Done when: Document untrusted source, compiler, guest program, storage, imports and update boundaries; assign mitigations.
+
+## 1. Shared project and execution contracts
+
+After F-01–F-05; implement before coupling the UI to any compiler.
+
+- [ ] **CORE-01 — Define project file model and stable IDs.** Done when: Multi-file C/C++ fixture round-trips without changing paths or bytes.
+- [ ] **CORE-02 — Define language-standard and toolchain profile model.** Done when: Unsupported dialects are reported explicitly; no silent substitution.
+- [ ] **CORE-03 — Define versioned run request and source snapshot.** Done when: Edits during compilation do not mutate the captured source.
+- [ ] **CORE-04 — Define structured diagnostics and source range mapping.** Done when: Known error maps to the correct file, line and column, including UTF-8 and multi-file cases.
+- [ ] **CORE-05 — Define bounded stdin, stdout, stderr and exit result.** Done when: Success, build failure, runtime failure, timeout and cancellation are distinguishable.
+- [ ] **CORE-06 — Implement run identity and stale-result handling.** Done when: Late result from an old revision cannot change current output or exercise status.
+- [ ] **CORE-07 — Create portable C17 and C++17 fixtures.** Done when: Expected results and negative cases are independently reviewed and reproducible.
+- [ ] **CORE-08 — Define virtual filesystem and path normalization.** Done when: Traversal, malformed paths and over-limit inputs are rejected.
+
+## 2. Browser compiler and local sandbox
+
+Requires CORE contracts; prove the smallest C17 pipeline first.
+
+- [ ] **WEB-01 — Evaluate browser-runnable compiler and linker.** Done when: Record working C17 compile/link/run experiment, licensing, versions and limitations.
+- [ ] **WEB-02 — Package pinned compiler, linker and sysroot.** Done when: A clean browser downloads a compatible bundle and verifies its manifest.
+- [ ] **WEB-03 — Add download progress, cancellation and retry.** Done when: Interrupted download never destroys drafts or activates an incomplete bundle.
+- [ ] **WEB-04 — Cache compiler assets separately from source.** Done when: Warm load avoids re-download; corrupted assets are rejected.
+- [ ] **WEB-05 — Implement C17 single-file build and execution.** Done when: Hello-world fixture compiles and runs on each initial browser.
+- [ ] **WEB-06 — Add worker execution and responsive run state.** Done when: Editor remains usable during compile/run; stopped workers release resources.
+- [ ] **WEB-07 — Add stdin and stream capture.** Done when: A sample program consumes input and emits separated, bounded streams.
+- [ ] **WEB-08 — Add timeout, Stop and resource limits.** Done when: Infinite loops and excessive output terminate without loss of source.
+- [ ] **WEB-09 — Enforce WASI capability limits and virtual files.** Done when: Guest cannot access arbitrary host resources; unauthorized paths and imports fail.
+- [ ] **WEB-10 — Support multiple C files and headers.** Done when: Two translation units compile and link; missing header points to useful diagnostic.
+- [ ] **WEB-11 — Prototype C++17 and standard library.** Done when: Vector, strings, multi-file and RAII fixtures run; unsupported features documented.
+- [ ] **WEB-12 — Validate sandbox isolation and host resource usage.** Done when: Measure compiler, worker, guest memory, buffers and virtual files; adversarial fixtures cannot escape intended authority.
+- [ ] **WEB-13 — Measure cold/warm runs and offline behavior.** Done when: Publish actual download, startup, memory and compilation timings on classroom hardware; disconnect and document limits.
+
+## 3. Core IDE and persistence
+
+Build incrementally alongside WEB; use mock run results until pipeline is ready.
+
+- [ ] **IDE-01 — Create workspace layout with editor, tree, toolbar and output.** Done when: Essential actions fit desktop and narrow browser viewports.
+- [ ] **IDE-02 — Add new/open/close file and tab handling.** Done when: Active file and unsaved state remain correct after navigation.
+- [ ] **IDE-03 — Add multi-file creation, rename and deletion.** Done when: Confirm destructive actions and preserve project consistency.
+- [ ] **IDE-04 — Add syntax highlighting for C and C++.** Done when: Comments, strings, keywords and preprocessor tokens render in both themes.
+- [ ] **IDE-05 — Implement auto-indent and paired delimiters.** Done when: Enter, backspace, selection and typing through closing delimiters behave predictably.
+- [ ] **IDE-06 — Add undo/redo and normal keyboard editing.** Done when: Edit history is correct and shortcuts do not trap focus.
+- [ ] **IDE-07 — Add search, replace and file navigation.** Done when: Search matches and replacements work with UTF-8 and multiple files.
+- [ ] **IDE-08 — Add language/profile selector and availability details.** Done when: Choice persists and unsupported profiles are never silently selected.
+- [ ] **IDE-09 — Wire Run to snapshot and run state.** Done when: Run compiles current revision; repeated runs and Stop produce correct status.
+- [ ] **IDE-10 — Add output and diagnostic panel.** Done when: Compiler messages and program streams are visually distinct; errors navigate to source.
+- [ ] **IDE-11 — Add versioned local draft persistence.** Done when: Reload restores files, active profile and edits; save indicator reflects actual write.
+- [ ] **IDE-12 — Add transactional save and recovery copy.** Done when: Simulated interrupted save preserves recoverable edits.
+- [ ] **IDE-13 — Handle concurrent tabs and external edits.** Done when: Both conflicting versions remain accessible; no silent overwrite.
+- [ ] **IDE-14 — Implement project import/export.** Done when: Round-trip on a clean browser retains sources, profile and selected inputs.
+- [ ] **IDE-15 — Implement optional browser directory access.** Done when: Permission denial or revocation falls back to local draft/export.
+- [ ] **IDE-16 — Handle quota failures and browser data loss messaging.** Done when: Unsaved edits remain exportable and storage boundaries are clear.
+- [ ] **IDE-17 — Implement basic settings and search-friendly advanced settings.** Done when: Settings persist; defaults can be restored; invalid values are rejected.
+- [ ] **IDE-18 — Implement light/dark themes and accessible editor controls.** Done when: Check contrast, keyboard focus, 200% zoom, projector legibility and screen reader behavior.
+- [ ] **IDE-19 — Add language-service adapter for completion and navigation.** Done when: Test with selected profile and multiple files; stale suggestions are discarded.
+
+## 4. Desktop IDE
+
+Requires CORE and a portable project; shared UI behavior must match the browser.
+
+- [ ] **DESK-01 — Evaluate and initialize Rust desktop host (Tauri candidate).** Done when: Small app launches on selected OS; document permissions and dependency review.
+- [ ] **DESK-02 — Connect shared workspace UI through typed host commands.** Done when: Malformed or unauthorized host commands are rejected.
+- [ ] **DESK-03 — Implement user-authorized folder opening.** Done when: Unselected directories are not exposed through the editor bridge.
+- [ ] **DESK-04 — Implement safe disk writes and conflict recovery.** Done when: Simulated interrupted write and external edit preserve original or recovery copy.
+- [ ] **DESK-05 — Integrate desktop sandbox runtime.** Done when: Portable browser fixture gives matching result with bounded host capabilities.
+- [ ] **DESK-06 — Detect and select installed native toolchains.** Done when: Report executable, version, target and supported standards.
+- [ ] **DESK-07 — Add explicit trusted native execution mode.** Done when: Opening imported projects does not auto-run code or scripts; native authority is explained.
+- [ ] **DESK-08 — Add native process cancellation and output bounds.** Done when: Long-running program is stoppable; child process behavior and OS limits tested.
+- [ ] **DESK-09 — Add browser-to-desktop project interchange.** Done when: Export/import preserves sources, standard and datasets in both directions.
+- [ ] **DESK-10 — Add platform-specific packaging and authenticated update path.** Done when: Clean install, verified package and interrupted update recovery tested on advertised OS.
+- [ ] **DESK-11 — Prototype debugger connection.** Done when: Breakpoints, stepping, variable inspection and unsupported target feedback are demonstrated.
+
+## 5. Citron notebooks
+
+Requires CORE, reliable execution and persistence; see notebook proposal.
+
+- [ ] **NB-01 — Review draft .ccnb schema and version rules.** Done when: Fixture validates; unsupported versions preserve original bytes and report a useful error.
+- [ ] **NB-02 — Implement parser and serializer.** Done when: Text/code cells, metadata and stable IDs round-trip deterministically.
+- [ ] **NB-03 — Implement notebook editor and per-cell output.** Done when: Cells can be edited, reordered and executed with accessible controls.
+- [ ] **NB-04 — Prototype implicit-main snippets and headers.** Done when: Example cells compile without requiring a full main per cell; errors map back to source.
+- [ ] **NB-05 — Compare stateful execution approaches.** Done when: Run example out of order; record behavior for redeclaration, side effects, lifetime and failed cells.
+- [ ] **NB-06 — Choose and document execution semantics.** Done when: Founder reviews measured limitations before a stable format is declared.
+- [ ] **NB-07 — Implement selected cell execution engine.** Done when: Expected run orders, repeated execution and dependency failures are tested.
+- [ ] **NB-08 — Implement Restart and Run All.** Done when: Fresh state and page order reproduce expected fixture output.
+- [ ] **NB-09 — Track execution counts and stale output.** Done when: Editing a cell or restarting cannot imply obsolete output is current.
+- [ ] **NB-10 — Handle notebook file I/O and side effects safely.** Done when: Repeated and failed cells do not silently overwrite unauthorized data.
+- [ ] **NB-11 — Add notebook import/export and recovery.** Done when: Old supported revisions migrate safely; browser and desktop agree on supported semantics.
+
+## 6. Academy platform and checking
+
+Requires stable CORE, runtime and saving; a pilot may start with a small reviewed course.
+
+- [ ] **AC-01 — Define versioned lesson, exercise and translation schema.** Done when: Stable IDs, revisions, standards and shared FR/EN checks validate.
+- [ ] **AC-02 — Build content validation and preview tooling.** Done when: Missing source notes, broken links, invalid starter files and mismatched translations are flagged.
+- [ ] **AC-03 — Implement curriculum navigation and chapter links.** Done when: Direct links open the correct chapter in both clients.
+- [ ] **AC-04 — Implement chapter reading and runnable example workspace.** Done when: Run a reviewed example then edit it without altering published content.
+- [ ] **AC-05 — Implement exercise starter files and local drafts.** Done when: Resume after reload and distinguish a draft from a completed check.
+- [ ] **AC-06 — Implement independent deterministic Check action.** Done when: Sample and boundary cases compare according to stated contract; AI cannot assign credit.
+- [ ] **AC-07 — Add bounded test execution and cancellation.** Done when: Invalid, infinite and oversized submissions return useful status.
+- [ ] **AC-08 — Implement permitted expected/actual feedback.** Done when: Formatting and mismatch rules are explicit; hidden answers are not passed to assistance.
+- [ ] **AC-09 — Implement core, optional and advanced exercise types.** Done when: Prerequisites and outcomes remain distinguishable without requiring optional practice.
+- [ ] **AC-10 — Implement local progress and attempt tracking.** Done when: Attempts and completion refer to stable exercise revision; stale runs do not mark progress.
+- [ ] **AC-11 — Implement progress import/export.** Done when: Restore a learner's assignments and drafts on a fresh profile.
+- [ ] **AC-12 — Implement reproducible personal dataset generation.** Done when: Same assignment key and generator revision produce identical bytes in both clients.
+- [ ] **AC-13 — Verify independent dataset reference checks.** Done when: Known public test vectors, boundaries, fairness and restored assignment match.
+- [ ] **AC-14 — Implement accessible Academy layout on both clients.** Done when: Keyboard navigation, FR/EN switching, contrast and reduced motion pass review.
+- [ ] **AC-15 — Review classroom pilot.** Done when: Independent teacher and learners complete same reviewed exercises; document friction and fix blockers.
+
+## 7. Academy curriculum and bilingual chapter media
+
+Editorial tasks can run in parallel; publish only reviewed content and supported profiles.
+
+- [ ] **EDU-01 — Define course style and lesson review template.** Done when: Learning outcome, prerequisite, standard, original sources, runnable example and tests are required.
+- [ ] **EDU-02 — Draft C first-programs chapters.** Done when: Variables, types, expressions, I/O and main have reviewed FR/EN examples and exercises.
+- [ ] **EDU-03 — Draft C decisions and loops chapters.** Done when: If/switch/for/while cases include boundaries, common errors and reviewed tests.
+- [ ] **EDU-04 — Draft C functions and multi-file chapters.** Done when: Scope, parameters, headers and project structure have runnable cross-client fixtures.
+- [ ] **EDU-05 — Draft C arrays, strings, pointers and structures chapters.** Done when: Bounds, value/address and representation are reviewed; no accidental undefined behavior.
+- [ ] **EDU-06 — Draft C file handling chapters.** Done when: Read/write/parse/close/error cases and personal input challenge are reproducible.
+- [ ] **EDU-07 — Draft C allocation, data structures and algorithm chapters.** Done when: Ownership, sorting/searching and complexity outcomes have independent review.
+- [ ] **EDU-08 — Draft C++ first-programs and collections chapters.** Done when: Idiomatic streams, values, strings, vector and algorithms use verified C++ profiles.
+- [ ] **EDU-09 — Draft C++ classes, ownership and RAII chapters.** Done when: Lifetime and resource behavior reviewed using runnable examples.
+- [ ] **EDU-10 — Draft C++ generic and advanced chapters.** Done when: Templates, iterators and specialized topics have clear prerequisites and supported tools.
+- [ ] **EDU-11 — Review edition-specific differences and source rights.** Done when: Each normative claim names edition; original material and permitted assets recorded.
+- [ ] **EDU-12 — Define bilingual video metadata and revision association.** Done when: Each chapter can link two approved videos and their captions/transcripts.
+- [ ] **EDU-13 — Evaluate video host and delivery policy.** Done when: Review cost, privacy, rights, playback compatibility and offline limits before selection.
+- [ ] **EDU-14 — Implement embedded chapter video player on both clients.** Done when: Pause, seek, language selection and returning to code preserve draft.
+- [ ] **EDU-15 — Implement captions, transcript and relevant section links.** Done when: Both languages work with keyboard, screen reader and accessible playback controls.
+- [ ] **EDU-16 — Implement missing-media and offline fallback.** Done when: Failed or unavailable video never blocks text, examples or exercises.
+- [ ] **EDU-17 — Produce and review French video for each chapter.** Done when: Repeat this task per chapter ID; verify technical accuracy, audio, code legibility and captions.
+- [ ] **EDU-18 — Produce and review English video for each chapter.** Done when: Repeat per chapter ID; outcomes and revision match French recording and written course.
+- [ ] **EDU-19 — Add contributor recording and revision review workflow.** Done when: Presenter, rights, reviewer and stale recordings are documented; publish only approved versions.
+
+## 8. Academy learning companion (optional, deferred)
+
+Requires reliable AC checker and reviewed content; release ordinary Academy independently.
+
+- [ ] **AI-01 — Define assistance scope and allowed evidence contract.** Done when: Only current exercise, permitted diagnostic/test evidence and authorized source are available.
+- [ ] **AI-02 — Create reviewed FR/EN hint bank for a pilot chapter.** Done when: Hints include triggers, escalation, misconception, course link, and abstention cases.
+- [ ] **AI-03 — Implement deterministic hint selection.** Done when: Known compiler and logic errors map to approved hint IDs; unknown cases abstain.
+- [ ] **AI-04 — Add source-range highlights tied to run revision.** Done when: Wrong or stale ranges are rejected; text feedback remains accessible.
+- [ ] **AI-05 — Implement assistance consent and retry state.** Done when: No unsolicited answer; on-demand help works, later hints become more precise after failed attempts.
+- [ ] **AI-06 — Prototype original companion visual and motion.** Done when: Corner presence, brief reactions and celebrations never obscure code or steal focus.
+- [ ] **AI-07 — Implement basic and advanced assistance settings.** Done when: Off stops all inference and assistance; ordinary diagnostics and Check remain intact.
+- [ ] **AI-08 — Implement reduced motion, quiet and on-demand behavior.** Done when: Test accessibility and absence of intrusive notifications.
+- [ ] **AI-09 — Add reviewed course section retrieval.** Done when: Links match current language, chapter revision and prerequisite.
+- [ ] **AI-10 — Build bilingual misconception and adversarial evaluation corpus.** Done when: Include valid alternatives, off-by-one, early exits, injections and answer-seeking; hold out exercises.
+- [ ] **AI-11 — Define measurable acceptance thresholds before model trials.** Done when: Set limits for leakage, harmful/misleading hints, localization, abstention, latency, memory and download.
+- [ ] **AI-12 — Benchmark rule-only baseline.** Done when: Record teacher review and classroom device measurements without requiring a model.
+- [ ] **AI-13 — Evaluate local Rust model runtime candidates.** Done when: Measure Candle or alternatives on named desktop devices; document licence and dependency tradeoffs.
+- [ ] **AI-14 — Evaluate browser inference candidates.** Done when: Measure Wasm/WebGPU availability, memory, first load and CPU-only fallback on school browsers.
+- [ ] **AI-15 — Decide whether optional model is justified.** Done when: Founder compares results with rules; if no benefit, keep deterministic assistance.
+- [ ] **AI-16 — Prototype constrained model adapter if approved.** Done when: Model selects approved hints/ranges; schema validation rejects malformed output.
+- [ ] **AI-17 — Implement independent guardrails and no-answer policy.** Done when: Block unrelated prompts, solution leakage, prompt injection, hidden answer extraction and unauthorized actions.
+- [ ] **AI-18 — Implement verified optional model download and removable cache.** Done when: Consent, digests, cancellation, failure recovery and offline use are tested; no silent remote fallback.
+- [ ] **AI-19 — Verify learner privacy and resource isolation.** Done when: Inspect network traffic and model context; no learner code upload by default; cancellation frees resources.
+- [ ] **AI-20 — Investigate specialized fine-tuning only if justified.** Done when: Founder-approved rights-reviewed dataset, held-out tests and comparison with baseline; no default training on learner code.
+- [ ] **AI-21 — Run final bilingual teacher and security review.** Done when: Document all outcomes, residual risk and disable unsupported modes before release.
+
+## 9. Broader support, release and maintenance
+
+Apply applicable gates before each public release; expand support separately.
+
+- [ ] **REL-01 — Expand ISO C profiles one edition at a time.** Done when: Compile/link/run and library coverage published for each target; unsupported cases labeled.
+- [ ] **REL-02 — Expand ISO C++ profiles one edition at a time.** Done when: Same evidence, including edition-specific standard library facilities.
+- [ ] **REL-03 — Run complete end-to-end browser and desktop workflows.** Done when: Fresh install/load, edit, run, error, Stop, save, import and Academy exercise pass on advertised targets.
+- [ ] **REL-04 — Run sandbox, hostile import and update security regression suite.** Done when: Known capability, resource and input-validation cases pass; unresolved blockers recorded.
+- [ ] **REL-05 — Run accessibility and localization release audit.** Done when: Both themes, FR/EN, reduced motion, screen reader, keyboard and zoom checked.
+- [ ] **REL-06 — Run classroom performance and reliability checks.** Done when: Compare against approved budgets; record cold/warm behavior, offline limits and memory.
+- [ ] **REL-07 — Publish supported profile matrix and known limits.** Done when: Documentation matches exact tested builds, not merely compiler flags.
+- [ ] **REL-08 — Publish release artifacts, notes and recovery instructions.** Done when: Verify install/download digests, change list, upgrade and rollback.
+- [ ] **REL-09 — Establish bug reporting and maintenance cadence.** Done when: Issue template captures versions, reproduction and severity without private source by default.
+- [ ] **REL-10 — Repeat dependency/advisory and release regression checks.** Done when: Track upstream fixes and publish affected/fixed versions.
+
+## 10. Later independent decisions
+
+Do not make these prerequisites for the initial local platform.
+
+- [ ] **LATER-01 — Evaluate account sync demand and privacy design.** Done when: Founder approves scope, costs, data map and local-only fallback.
+- [ ] **LATER-02 — Prototype account authorization and conflict-safe sync if approved.** Done when: Per-project authorization, export, deletion, recovery and conflict tests pass.
+- [ ] **LATER-03 — Evaluate extension interface and permission model.** Done when: Untrusted extension cannot read unauthorized files; commercial policy approved.
+- [ ] **LATER-04 — Evaluate credible certification scheme.** Done when: Separate assessment, identity, accessibility and verification design reviewed; practice hints not assessment evidence.
+
+## Handbook references
+
+[Architecture](docs/architecture.md) · [Interface](docs/interface.md) · [Security and quality](docs/security-and-quality.md) · [Notebooks](docs/notebooks.md) · [Academy curriculum](docs/academy/curriculum.md) · [Authoring](docs/academy/authoring.md) · [Companion](docs/academy/companion.md) · [Source and permissions](docs/source-and-permissions.md)
+
+[Project overview](README.md) · [Roadmap](docs/roadmap.md) · [Agent instructions](AGENTS.md)

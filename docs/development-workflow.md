@@ -4,7 +4,7 @@
 
 ## A single development brick
 
-1. Choose one task with an observable outcome. State the affected repository, allowed files or modules, prerequisites, expected behavior, non-goals and acceptance checks.
+1. Choose one task with an observable outcome, preferably from the [implementation checklist](../TODO.md). State the affected repository, allowed files or modules, prerequisites, expected behavior, non-goals and acceptance checks.
 2. Before editing, read the local instructions and relevant handbook section, inspect the current branch and working diff, and identify the smallest implementation and test plan. Ask for clarification if the task needs a product decision.
 3. Implement only the requested change and its necessary tests or documentation. Preserve unrelated behavior, interfaces and existing user edits. Avoid opportunistic refactoring, restyling, dependency updates, broad formatting, renames or speculative features.
 4. If a necessary change outside the agreed scope is discovered, explain the reason, alternatives and affected behavior before proceeding; seek founder approval for an expanded scope. Separate independent fixes into separate tasks.

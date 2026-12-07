@@ -26,7 +26,7 @@ Local saving is part of the core experience. Optional account sync is a later po
 | Understand the planned AI tutor, local inference and guardrails | [Academy learning companion](docs/academy/companion.md) |
 | Evaluate the Rust stack, compiler profiles or local storage | [Technical architecture](docs/architecture.md) · [Security and engineering quality](docs/security-and-quality.md) |
 | Design or test the notebook | [Notebook proposal](docs/notebooks.md) · [Example .ccnb file](examples/first-session.ccnb) |
-| See the proposed build order and outstanding decisions | [Roadmap and decisions](docs/roadmap.md) |
+| See the proposed build order and outstanding decisions | [Roadmap and decisions](docs/roadmap.md) · [Implementation checklist](TODO.md) |
 | Plan one small implementation task and review AI-assisted changes | [Incremental development](docs/development-workflow.md) |
 | Contribute, brief an AI assistant or ask about commercial reuse | [Contributor guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Source and permissions](docs/source-and-permissions.md) |
 
