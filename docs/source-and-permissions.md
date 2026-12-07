@@ -1,33 +1,47 @@
-# Source visibility and commercial permissions
+# Licences and commercial permissions
 
-**Founder direction.** Citron should be free to use and its first-party platform source should be publicly inspectable on GitHub. The owner wants anyone proposing direct resale, a commercial derivative or a paid extension to ask permission and explain the specific value they add.
+**Owner decision, 2026-12-07.** Citron is open source. First-party platform code is licensed under the GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). Course material and this handbook are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Code examples are licensed under MIT No Attribution (MIT-0). The project owner can also grant a separate commercial licence for a use the AGPL does not allow.
 
-**Current status.** This foundation repository has no adopted project-wide software or documentation licence. This page records intent and a way to ask. It grants no additional licence. Public GitHub repositories can be viewed and forked through the service under GitHub's terms. Additional copying, modification or redistribution rights depend on applicable law and any licence or permission from the relevant rights holder. [GitHub licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) · [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+**Rationale.** The AGPL requires anyone who distributes a modified version, or offers one to users over a network, to publish its complete source under the same licence. A closed commercial product built on Citron therefore needs the owner's agreement, while Citron still meets the [Open Source Definition](https://opensource.org/osd) and stays eligible for programmes that require an open source licence. The accepted trade-off: anyone may sell or host Citron, changed or unchanged, provided they meet those source obligations. [AGPL-3.0 summary](https://choosealicense.com/licenses/agpl-3.0/)
 
-Use **source-visible** in project descriptions. Requiring permission for resale is a commercial restriction, and the Open Source Definition includes free redistribution. The owner can revisit the terminology if a future licence changes the model. [Open Source Definition](https://opensource.org/osd)
+## What each licence covers
 
-## What the intended policy covers
+| Material | Terms | Licence text |
+| --- | --- | --- |
+| Platform source code: the browser IDE, desktop IDE, course website software, shared packages and build scripts in CITRON-net software repositories | AGPL-3.0-or-later. Each software repository carries its own copy as `LICENSE` when it publishes code. | [AGPL-3.0-or-later](../LICENSES/AGPL-3.0-or-later.txt) |
+| This handbook, lesson and exercise text, hints written for the Academy and its companion, and original datasets | CC BY-SA 4.0. Adaptations must credit the source and use the same licence. | [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt) |
+| Code examples: code blocks in lessons and in this handbook, starter code and the files in [`examples/`](../examples/) | MIT-0. Copy them into any work without attribution or conditions. | [MIT-0](../LICENSES/MIT-0.txt) |
+| Programs that learners and other users write | Belong to their authors. Citron's licences cover Citron, not the user's work. Runtime libraries linked into a compiled program keep their own licences. | — |
+| Third-party dependencies, compilers, libraries, AI models and reused teaching material | Keep their own licences and notices. Record each one with its licence (F-07, AI-13). Material adapted into a lesson must be compatible with CC BY-SA 4.0; non-commercial material, such as Project Euler's CC BY-NC-SA archive, is not. [Authoring and sources](academy/authoring.md) | — |
+| Chapter videos | Not yet licensed. Ask before reusing a video. | — |
+| The Citron name and logo | Not covered by these licences. | — |
 
-| Situation | Intended treatment or question to settle |
-| --- | --- |
-| A student, teacher or developer uses Citron to write an original program | Free use of the tools is central to the project. Commercial resale review concerns Citron software and extensions. An author's own program is a separate work. Any third-party material the author bundles has its own terms. |
-| Someone sells Citron unchanged or with a new name, theme or packaging | Seek written permission from the project owner before sale. Describe what is being distributed, who will pay and where it will be offered. |
-| Someone builds a materially different product using Citron code | Explain the reused components and substantive new functionality in a permission request. The threshold for an exception and any standing terms are open. A percentage of changed lines cannot decide this for the project. |
-| Someone wants to sell a Citron extension or bundle it with a paid product | The owner's request for prior discussion extends to paid extensions. Identify bundled Citron code, SDK material, branding and what the extension contributes. The scope of terms for an independently written extension that only calls a public API is an explicit decision for the owner. |
-| Someone wants to learn from the source, make a personal fork or share a modified build | Public inspection and GitHub's on-platform fork facility are available. The final licence should spell out permissions for building, modification and distribution, including non-commercial forks. Check the actual terms for the component involved. |
-| Someone reuses an Academy lesson, a logo, or a third-party library | Identify the asset and rights holder. Course material, datasets, marks, dependencies and the editor may need different terms. Preserve third-party grants and notices. |
+Code licensed under the AGPL must use dependencies whose licences are compatible with it. Check compatibility as part of each dependency review. [Security and quality](security-and-quality.md)
 
-Source visibility applies to project source and public teaching material. Learners' private projects, assigned inputs, account records and signing credentials have separate privacy and security requirements.
+## Commercial use
+
+| Situation | What the licences allow | When to ask the owner |
+| --- | --- | --- |
+| Use Citron to learn, teach or write your own programs, including in paid teaching | Allowed. | Not needed. |
+| Sell, bundle or host Citron, unchanged or modified | Allowed if every recipient and network user can get the complete corresponding source under AGPL-3.0-or-later, with notices kept. | To keep your changes closed, request a commercial licence. The licences grant no right to use the Citron name or logo. |
+| Build a closed or proprietary product from Citron code | Not allowed by the AGPL. | Request a commercial licence. |
+| Distribute an extension | An extension that includes or is based on Citron code must follow the AGPL. Whether extensions that only call a published extension API get an explicit exception is open (LATER-03). | Ask before distributing a closed extension. |
+| Reuse or adapt lessons and exercises, including in a paid course | Allowed under CC BY-SA 4.0, with attribution and adaptations shared under the same licence. | Only to request other terms. |
+| Copy code examples | Allowed under MIT-0. | Not needed. |
+
+The owner can grant commercial terms only for material the owner holds the rights to. Until a contributor agreement exists, contributions are made under the licence of the files they change, as [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license) provide for licensed repositories. Learners' private projects, assigned inputs, account records and signing credentials are not published with the source and have separate privacy and security requirements.
 
 ## How to ask
 
 Contact a CITRON-net maintainer through the organization or an available repository contact. Identify the repository and revision, the part you plan to use, what you added, whether you will charge, the distribution channel and any requested brand use. Ask for the scope of any approval in writing and keep it with the revision it covers. An unanswered request is not permission. [CITRON-net organization](https://github.com/CITRON-net)
 
-## Decisions before adopting terms
+## Still open
 
-1. Define the rights ordinary users and non-commercial contributors receive for source, binaries, builds, modifications and redistribution.
-2. Set an administrable commercial rule. Decide how to treat direct resale, hosting, support, substantial modifications and paid extensions, including independent interoperable work.
-3. Decide which terms cover documentation, course text, snippets, original datasets, extension APIs and Citron's name and artwork. Inventory dependencies and external contributions whose rights the owner cannot relicense unilaterally.
-4. Have the chosen text reviewed for the intended uses, then publish the owner-approved licence and its scope in each affected repository and distribution.
+1. A contributor agreement that lets the owner include outside contributions in a commercial licence. Decide before accepting substantial outside code.
+2. A trademark policy for the Citron name and logo, after checking that the name can be registered for software. An unrelated Nintendo Switch emulator has used the name Citron since November 2024. [Android Authority](https://androidauthority.com/citron-nintendo-switch-emulator-3500566)
+3. Terms for chapter videos.
+4. Whether extensions that only call a published extension API receive an exception (LATER-03).
+5. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
+6. A `LICENSE` file in each software repository as it publishes code.
 
 [Contributor guide](../CONTRIBUTING.md) · [Academy source policy](academy/authoring.md)

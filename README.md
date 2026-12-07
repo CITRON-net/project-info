@@ -29,10 +29,12 @@ Local saving is part of the core experience. Optional account sync is a later po
 | Design or test the notebook | [Notebook proposal](docs/notebooks.md) · [Example .ccnb file](examples/first-session.ccnb) |
 | See the proposed build order and outstanding decisions | [Roadmap and decisions](docs/roadmap.md) · [Implementation checklist](TODO.md) |
 | Plan one small implementation task and review AI-assisted changes | [Incremental development](docs/development-workflow.md) |
-| Contribute, brief an AI assistant or ask about commercial reuse | [Contributor guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Source and permissions](docs/source-and-permissions.md) |
+| Contribute, brief an AI assistant or ask about commercial reuse | [Contributor guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Licences and permissions](docs/source-and-permissions.md) |
 
 Throughout the handbook, **direction** means the founder's stated intent, **proposal** means a design to test, and **open** means a choice still to be made. A roadmap milestone describes the evidence needed to call a feature usable.
 
 The organization also has dedicated repositories for the [desktop IDE](https://github.com/CITRON-net/ide), [browser IDE](https://github.com/CITRON-net/website_ide) and [course website](https://github.com/CITRON-net/website_courses).
 
-Citron intends to publish its first-party source on GitHub. Direct resale and paid extensions are subjects for permission from the project owner. The terms for materially differentiated products remain open. [CITRON-net on GitHub](https://github.com/CITRON-net) · [Permission requests and current status](docs/source-and-permissions.md)
+## Licence
+
+Citron is open source. Platform code is licensed under [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt). Course material and this handbook are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Code examples, including the files in `examples/`, are licensed under [MIT-0](LICENSES/MIT-0.txt). The Citron name and logo are not covered by these licences. For a closed commercial use, ask the project owner for a commercial licence. [CITRON-net on GitHub](https://github.com/CITRON-net) · [What each licence covers and how to ask](docs/source-and-permissions.md)

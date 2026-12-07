@@ -47,6 +47,8 @@ The browser target runs on your computer inside the browser's sandbox. A desktop
 
 On a shared school computer, export before logging out. A different browser profile, private session, cleared site data or storage eviction can make a browser draft unavailable. To resume on another machine, import your export and check the project standard and input files before running. A future sync option would ask which projects to upload. [Browser storage and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
 
+The programs you write are yours. Citron's licences cover Citron, not your work, and lesson examples you copy into your programs are MIT-0, so they add no conditions. [Licences and permissions](source-and-permissions.md)
+
 ## Try a notebook
 
 Imagine a teacher hands you a `.ccnb` with four runnable cells. One includes `<stdio.h>`, one sets `int lemons = 3;`, one adds two, and one prints the count. Run the header and the starting value, then jump to the print cell. It should print `3`. Run the addition and print again to see `5`. The print cell's position on the page never moved.
