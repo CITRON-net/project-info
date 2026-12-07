@@ -50,6 +50,8 @@ Until the agreement is published and the bot is active, contributions are made u
 
 **Owner decision, 2026-12-07.** The project is named Klisson, and no longer Citron. A search of the [TMview](https://www.tmdn.org/tmview/) trademark database found CITRON already registered for software (classes 9 and 42) by several companies in Germany, France and the UK and through an international registration, plus a pending EU application. An unrelated Nintendo Switch emulator has also used the name Citron since November 2024 ([Android Authority](https://androidauthority.com/citron-nintendo-switch-emulator-3500566)). Klisson, the Breton name of the town of Clisson, returned no results in the [WIPO Global Brand Database](https://branddb.wipo.int/). Before filing, check marks for the sound-alike CLISSON in classes 9, 41 and 42.
 
+**Owner decision, 2026-12-07.** Klisson is not registered as a trademark for now, which avoids filing fees before launch. The owner accepts the risk that a conflict found later could force another rename. If registration is revisited, a first filing in one country gives six months of priority to file the same mark in other countries under the Paris Convention. Registration does not protect a name against earlier rights that already exist.
+
 The CITRON-net GitHub organization and its repositories keep their old names until they are renamed, so links in this handbook still use them.
 
 ## How to ask
@@ -59,7 +61,7 @@ Contact a CITRON-net maintainer through the organization or an available reposit
 ## Still open
 
 1. Publish the [contributor agreement](#contributor-agreement) text and set up its signature bot. Check that the generated text allows transfer to a later legal entity. Required before merging substantial outside contributions.
-2. A trademark usage policy for the Klisson name and logo, and a decision on whether and where to register the name.
+2. A trademark usage policy for the Klisson name and logo, saying how others may refer to the project and when they need permission.
 3. Whether extensions that only call a published extension API receive an exception (LATER-03).
 4. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
 5. A `LICENSE` file in each software repository as it publishes code.
