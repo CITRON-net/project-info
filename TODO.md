@@ -30,10 +30,13 @@ The first practical engineering goal is a small C17 multi-file program compiling
 Start here; applies to every implementation repository.
 
 - [ ] **F-01 — Map the repositories and shared TypeScript package / native host boundaries.** Done when: Each component has an owner, purpose and documented dependency direction.
-- [ ] **F-02 — Copy or link the shared AGENTS.md policy into each implementation repository.** Done when: A new assistant session can find the central instructions and local build commands.
+- [x] **F-02 — Copy or link the shared AGENTS.md policy into each implementation repository.** Done when: A new assistant session can find the central instructions and local build commands.
+  - Evidence: F-02 — website_ide [PR #8](https://github.com/Klisson-net/website_ide/pull/8), desktop-ide [PR #2](https://github.com/Klisson-net/desktop-ide/pull/2), project-info [PR #7](https://github.com/Klisson-net/project-info/pull/7), all merged 2026-12-07; each repository has `AGENTS.md` imported by `CLAUDE.md` and linking back here.
 - [ ] **F-03 — Confirm first target matrix and minimum classroom hardware.** Done when: Record named OS/browser versions, RAM, CPU and compiler profiles; agree performance budgets.
-- [ ] **F-04 — Select initial TypeScript/pnpm toolchain and workspace layout.** Done when: Pinned Node/pnpm versions and lockfile build on a fresh machine; pin Rust separately when native work starts.
-- [ ] **F-05 — Create formatting, lint and unit-test CI.** Done when: A failing format/lint/test blocks the configured quality gate; clean code passes.
+- [x] **F-04 — Select initial TypeScript/pnpm toolchain and workspace layout.** Done when: Pinned Node/pnpm versions and lockfile build on a fresh machine; pin Rust separately when native work starts.
+  - Evidence: F-04 — website_ide pins `pnpm@12.26.0` and Node 26.14.0 (`.nvmrc`); `pnpm install --frozen-lockfile` runs from a clean checkout in CI on main green at [`35f02bd`](https://github.com/Klisson-net/website_ide/commit/35f02bd) (2026-12-07).
+- [x] **F-05 — Create formatting, lint and unit-test CI.** Done when: A failing format/lint/test blocks the configured quality gate; clean code passes.
+  - Evidence: F-05 — website_ide `.github/workflows/ci.yml` runs `format:check`, `lint` and `test` as blocking steps; CI on main green at [`35f02bd`](https://github.com/Klisson-net/website_ide/commit/35f02bd) (2026-12-07).
 - [ ] **F-06 — Add native and Wasm build checks where applicable.** Done when: CI produces reproducible target builds and records failures.
 - [ ] **F-07 — Establish dependency, attribution and security review.** Done when: Inventory licences and significant dependencies; review advisories and pinned versions.
 - [ ] **F-08 — Confirm first-party licence and commercial permissions with founder.** Done when: Owner-approved terms distinguish code, course material, models and extensions; no unapproved licence claims.
@@ -41,13 +44,15 @@ Start here; applies to every implementation repository.
 - [ ] **F-10 — Set up minimal threat model.** Done when: Document untrusted source, compiler, guest program, storage, imports and update boundaries; assign mitigations.
 
 - [ ] **F-11 — Agree shared package distribution across existing repositories.** Done when: Versioned core/editor/runtime/UI contracts, ownership and CI consumption are demonstrated without copying implementations; any monorepo migration is separately approved.
-- [ ] **F-12 — Establish TypeScript web quality gates.** Done when: Strict typecheck, lint, Vitest fixtures, Playwright smoke tests and production build run on a clean checkout.
+- [x] **F-12 — Establish TypeScript web quality gates.** Done when: Strict typecheck, lint, Vitest fixtures, Playwright smoke tests and production build run on a clean checkout.
+  - Evidence: F-12 — website_ide CI runs strict `typecheck`, `lint`, Vitest, `build` and Playwright `test:e2e` on a clean checkout; CI on main green at [`35f02bd`](https://github.com/Klisson-net/website_ide/commit/35f02bd) (2026-12-07).
 
 ## 1. Shared project and execution contracts
 
 After F-01–F-05; implement before coupling the UI to any compiler.
 
-- [ ] **CORE-01 — Define project file model and stable IDs.** Done when: Multi-file C/C++ fixture round-trips without changing paths or bytes.
+- [x] **CORE-01 — Define project file model and stable IDs.** Done when: Multi-file C/C++ fixture round-trips without changing paths or bytes.
+  - Evidence: CORE-01 — website_ide `packages/core` (`fixtures/projects`, `test/fixtures.test.ts`, `ids.test.ts`, `manifest.test.ts`); CI on main green at [`35f02bd`](https://github.com/Klisson-net/website_ide/commit/35f02bd) (2026-12-07).
 - [ ] **CORE-02 — Define language-standard and toolchain profile model.** Done when: Unsupported dialects are reported explicitly; no silent substitution.
 - [ ] **CORE-03 — Define versioned run request and source snapshot.** Done when: Edits during compilation do not mutate the captured source.
 - [ ] **CORE-04 — Define structured diagnostics and source range mapping.** Done when: Known error maps to the correct file, line and column, including UTF-8 and multi-file cases.
@@ -242,7 +247,8 @@ Requires reliable AC checker and reviewed content; release ordinary Academy inde
 Apply applicable gates before each public release; expand support separately.
 
 - [ ] **REL-01 — Expand ISO C profiles one edition at a time.** Done when: Compile/link/run and library coverage published for each target; unsupported cases labeled.
-- [ ] **REL-01a — Add a removable C23 library compatibility module for the browser target.** Done when: Each wasi-libc gap it fills is a separate unit with its own test in C23 and C2y; a check against the pinned toolchain reports every item the C library starts to provide; C17 programs are unaffected; adding, updating and removing a unit, and the whole module, are documented.
+- [x] **REL-01a — Add a removable C23 library compatibility module for the browser target.** Done when: Each wasi-libc gap it fills is a separate unit with its own test in C23 and C2y; a check against the pinned toolchain reports every item the C library starts to provide; C17 programs are unaffected; adding, updating and removing a unit, and the whole module, are documented.
+  - Evidence: REL-01a — website_ide `packages/c23-compat` (10 units, `INVENTORY.md`, `CONFORMANCE.md`, `UPSTREAM.md`, `check` and `crosscheck` in CI); CI on main green at [`35f02bd`](https://github.com/Klisson-net/website_ide/commit/35f02bd) (2026-12-07).
 - [ ] **REL-01b — Add C23 binary and exact-width formatted I/O and `0b` parsing.** Done when: `printf`/`scanf` `%b` and `%wN`/`%wfN`, `0b` prefixes in the `strtol` and `wcstol` families and the `PRIb`/`SCNb` macros pass the REL-01a probes for C23 profiles, while C17 programs keep the C17 behaviour.
 - [ ] **REL-01c — Add the C23 `<math.h>` functions.** Done when: Each new function family passes accuracy tests against an independent reference, the licence of any adopted implementation is reviewed, and the `<float.h>` signalling-NaN and IEC 60559 macros are defined.
 - [ ] **REL-01d — Complete the remaining C23 header changes.** Done when: `char8_t` conversions, `const`-preserving search functions, `assert` with commas, the new `<fenv.h>` functions and the `__STDC_VERSION_*_H__` macros of complete headers pass the REL-01a probes.
