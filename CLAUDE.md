@@ -1,4 +1,4 @@
-# Citron project instructions
+# Klisson project instructions
 
 @AGENTS.md
 

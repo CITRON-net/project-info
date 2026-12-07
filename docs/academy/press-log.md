@@ -43,15 +43,15 @@ The two consecutive qualifying strokes are 150 and 120. The final 140 starts a n
 
 Use a 32-character lowercase hexadecimal profile key generated locally. Keys shown below are public fixtures. The version-1 personal file always has 64 readings, giving every learner the same amount of input.
 
-1. For each block number `0` and `1`, take six strings in order — `citron-academy`, `press-log`, `1` (exercise revision), `1` (generator version), the profile key and the decimal block number. Join them with one LF character between strings and no trailing LF.
+1. For each block number `0` and `1`, take six strings in order — `klisson-academy`, `press-log`, `1` (exercise revision), `1` (generator version), the profile key and the decimal block number. Join them with one LF character between strings and no trailing LF.
 2. Hash each UTF-8 string with SHA-256. Concatenate the two **raw 32-byte digests** in block order. Each byte, interpreted as an unsigned integer, is one reading.
 3. Replace readings at zero-based indices `0` and `1` with `119` and `120` respectively. Every file now exercises the threshold.
 4. Write `64` on its own line, then each reading as an unsigned decimal integer on its own line. Encode as UTF-8 without a byte-order mark and use LF after every line, including the last.
 
 | Public profile key | SHA-256 of exact file bytes | Expected output |
 | --- | --- | --- |
-| `00000000000000000000000000000000` | `2a90056d70e0c34a580559603154381570178c926336106cadfe16d8661341d0` | `8260 6` |
-| `00000000000000000000000000000001` | `2e4ee99c144f570e48ee7c624e9d6b50ed7d05a50b9b72d16b87821982c4925d` | `7745 4` |
+| `00000000000000000000000000000000` | `0fa6dc167a6a74b6ac729807cb1df1a257980099952e30334ac0d880f538d195` | `8706 6` |
+| `00000000000000000000000000000001` | `940ed79e0893958080ab0c1bd8306caeb7b2e47e8b6af7d1e0c0453635d03838` | `8806 4` |
 
 A teacher can use either public vector to check a port without handling student identifiers. Reopening an assignment uses its stored revision and key. Exporting the assigned `press.txt` alongside the source also lets a learner run it with an ordinary desktop compiler.
 

@@ -1,11 +1,11 @@
-# Working on Citron
+# Working on Klisson
 
-Citron is a free, open source C/C++ platform in design. **Use TypeScript for web UI and shared web contracts, WebAssembly for local C/C++ execution, and Rust for the future native host and justified modules.** Follow the [technology stack decision](docs/technology-stack.md). Stability, security and professional-quality engineering apply from the first implementation. In this repository the deliverable is documentation and illustrative examples.
+Klisson is a free, open source C/C++ platform in design. **Use TypeScript for web UI and shared web contracts, WebAssembly for local C/C++ execution, and Rust for the future native host and justified modules.** Follow the [technology stack decision](docs/technology-stack.md). Stability, security and professional-quality engineering apply from the first implementation. In this repository the deliverable is documentation and illustrative examples.
 
 ## Before changing anything
 
 1. Read the [public overview](README.md) and [roadmap and decisions](docs/roadmap.md). Identify the audience, target and whether the item is founder direction, a proposal or an open decision.
-2. Read the technical or editorial page for the change. Check the implementation repository and its own instructions when reporting implemented behavior. A plan or a predecessor project's capability is insufficient evidence of a shipped Citron feature.
+2. Read the technical or editorial page for the change. Check the implementation repository and its own instructions when reporting implemented behavior. A plan or a predecessor project's capability is insufficient evidence of a shipped Klisson feature.
 3. Preserve the user's stated scope. For a new recommendation, give the reason and a test that could disprove it. Record an owner decision when it actually happens.
 
 ## One brick at a time
@@ -19,7 +19,7 @@ Citron is a free, open source C/C++ platform in design. **Use TypeScript for web
 - **Academy.** Use edition-specific sources, original teaching material, reviewed solutions and versioned generators. Keep one exercise identity and grading contract across the website and IDE. Personal inputs are for practice. Preserve the optional companion's learning-only scope, progressive hints, local preference and no-solution policy; no model may grade, edit learner code or bypass the checker. [Companion](docs/academy/companion.md) [Authoring guide](docs/academy/authoring.md)
 - **Academy map.** Preserve the top-down pixel-art world and matching isometric chapter views, stable content IDs, original assets, accessible list navigation and measured classroom performance. Keep map presentation separate from grading. [World map](docs/academy/world-map.md)
 - **Interface.** Keep editing and learning accessible to a keyboard user and readable on a projector. Preserve clear save locations, execution targets and state labels in both themes. [Interface design](docs/interface.md)
-- **Rights.** Describe Citron as open source. Platform code is AGPL-3.0-or-later, course material and this handbook are CC BY-SA 4.0, and code examples are MIT-0. Keep software, course material, dependencies, extensions and student work distinct. Commercial licences and the terms still open are the owner's decisions. [Licences and permissions](docs/source-and-permissions.md)
+- **Rights.** Describe Klisson as open source. Platform code is AGPL-3.0-or-later, course material and this handbook are CC BY-SA 4.0, and code examples are MIT-0. Keep software, course material, dependencies, extensions and student work distinct. Commercial licences and the terms still open are the owner's decisions. [Licences and permissions](docs/source-and-permissions.md)
 
 ## Leave a verifiable handoff
 

@@ -1,4 +1,4 @@
-# A first session with Citron
+# A first session with Klisson
 
 This is a walkthrough of the planned experience. Students should be able to finish the browser walkthrough on a classroom computer without installing a compiler or creating an account. The first version is planned for the two latest versions of Chrome, Edge, Firefox and Safari, and Firefox ESR, on a computer with at least 4 GB of RAM. Phones and tablets are not supported at first. The desktop IDE is planned for Windows 11 and 10, recent macOS on Apple silicon, and Ubuntu LTS and Debian.
 
@@ -35,19 +35,19 @@ int main()
 }
 ```
 
-The browser target runs on your computer inside the browser's sandbox. A desktop native project can use the compiler and libraries installed on that computer. The target and standard should always be visible beside Run. When a project needs a desktop-only library, Citron should identify it and offer to export the project. [Execution targets and compatibility](architecture.md#execution-targets)
+The browser target runs on your computer inside the browser's sandbox. A desktop native project can use the compiler and libraries installed on that computer. The target and standard should always be visible beside Run. When a project needs a desktop-only library, Klisson should identify it and offer to export the project. [Execution targets and compatibility](architecture.md#execution-targets)
 
 ## Know where the work is saved
 
 | Where you work | What “saved” should mean | How to take it elsewhere |
 | --- | --- | --- |
-| Browser draft | Citron has written this revision into this browser profile on this device. | Export the project or download the `.ccnb`. Keep the downloaded file on a drive you control. |
-| Browser with a chosen folder | Where supported, you grant access to one folder. Citron confirms after the write succeeds. | Open that folder in the desktop IDE or copy it normally. If access expires, reconnect it or export the draft. |
+| Browser draft | Klisson has written this revision into this browser profile on this device. | Export the project or download the `.ccnb`. Keep the downloaded file on a drive you control. |
+| Browser with a chosen folder | Where supported, you grant access to one folder. Klisson confirms after the write succeeds. | Open that folder in the desktop IDE or copy it normally. If access expires, reconnect it or export the draft. |
 | Desktop project | Source and notebook files are in the folder you chose. A recovery draft can also hold edits after a failed write. | Copy the folder, use version control or open the source in another editor. |
 
 On a shared school computer, export before logging out. A different browser profile, private session, cleared site data or storage eviction can make a browser draft unavailable. To resume on another machine, import your export and check the project standard and input files before running. A future sync option would ask which projects to upload. [Browser storage and eviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
 
-The programs you write are yours. Citron's licences cover Citron, not your work, and lesson examples you copy into your programs are MIT-0, so they add no conditions. [Licences and permissions](source-and-permissions.md)
+The programs you write are yours. Klisson's licences cover Klisson, not your work, and lesson examples you copy into your programs are MIT-0, so they add no conditions. [Licences and permissions](source-and-permissions.md)
 
 ## Try a notebook
 

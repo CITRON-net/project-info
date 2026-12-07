@@ -4,7 +4,7 @@
 
 ## Protect the user's machine and work
 
-Citron handles untrusted source programs, notebook documents, exercise packs and extension packages. The editor decides which files, inputs and runtime capabilities to provide. A normal browser run should keep source and program input on the device.
+Klisson handles untrusted source programs, notebook documents, exercise packs and extension packages. The editor decides which files, inputs and runtime capabilities to provide. A normal browser run should keep source and program input on the device.
 
 | Boundary | Design to implement | Evidence to collect |
 | --- | --- | --- |

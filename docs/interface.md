@@ -1,6 +1,6 @@
 # Interface design
 
-**Direction.** Citron should feel familiar to someone who uses a JetBrains IDE or VS Code, and approachable to a learner running one line for the first time. Kerbal Space Program 2 is a reference for spatial typography, instrument panels and clear icon shapes. The Academy draws on the terminal feel of Claude's CLI. Citron needs its own typography, artwork, icons and sounds wherever used.
+**Direction.** Klisson should feel familiar to someone who uses a JetBrains IDE or VS Code, and approachable to a learner running one line for the first time. Kerbal Space Program 2 is a reference for spatial typography, instrument panels and clear icon shapes. The Academy draws on the terminal feel of Claude's CLI. Klisson needs its own typography, artwork, icons and sounds wherever used.
 
 ## The coding workspace
 

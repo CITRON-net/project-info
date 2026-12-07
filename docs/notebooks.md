@@ -1,6 +1,6 @@
-# Citron C Notebook (`.ccnb`)
+# Klisson C Notebook (`.ccnb`)
 
-**Direction.** A learner should be able to read a notebook like a Colab document, run a particular cell, and use the resulting state in a later run. A statement such as `lemons += 2;` should work without requiring the learner to write a `main` function. `.ccnb` is the intended extension. “Citron C Notebook” is a working expansion.
+**Direction.** A learner should be able to read a notebook like a Colab document, run a particular cell, and use the resulting state in a later run. A statement such as `lemons += 2;` should work without requiring the learner to write a `main` function. `.ccnb` is the intended extension. “Klisson C Notebook” is a working expansion.
 
 **Proposal.** The following example, file layout and execution rules give the first prototype something concrete to test. The on-disk format and the rules for combining C or C++ cells are still open.
 
@@ -28,7 +28,7 @@ The execution counter records when a cell last ran. Its page position only deter
 
 | Field | Draft meaning |
 | --- | --- |
-| `format` | Exact string `citron-notebook` identifies this document family. |
+| `format` | Exact string `klisson-notebook` identifies this document family. |
 | `formatVersion` | Integer `0` marks this experimental layout. A future stable version needs a documented reader and migration plan. |
 | `language` and `standard` | The example requests `c` and `c17`. A future C++ profile must name the dialect and record its tested support. Preserve an unavailable selection when opening. |
 | `cells` | Ordered list. Each cell has a unique, stable string `id`, a `kind` and a UTF-8 `source` string. Moving a cell keeps its ID. |

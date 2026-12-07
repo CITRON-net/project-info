@@ -1,4 +1,4 @@
-# Citron implementation checklist
+# Klisson implementation checklist
 
 **Current status.** This is a proposed working backlog, not a report of shipped features. All tasks start unchecked; inspect implementation repositories and record evidence before marking them done. The [roadmap](docs/roadmap.md) defines milestones and open decisions; this checklist decomposes them into small, reviewable bricks. The [development workflow](docs/development-workflow.md) is mandatory for AI-assisted work.
 
@@ -132,7 +132,7 @@ Requires CORE and a portable project; shared UI behavior must match the browser.
 - [ ] **DESK-10 — Add platform-specific packaging and authenticated update path.** Done when: Clean install, verified package and interrupted update recovery tested on advertised OS.
 - [ ] **DESK-11 — Prototype debugger connection.** Done when: Breakpoints, stepping, variable inspection and unsupported target feedback are demonstrated.
 
-## 5. Citron notebooks
+## 5. Klisson notebooks
 
 Requires CORE, reliable execution and persistence; see notebook proposal.
 

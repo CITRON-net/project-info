@@ -1,6 +1,6 @@
 # The Academy learning companion
 
-**Direction.** Citron should offer an optional AI learning companion in the browser Academy and desktop IDE's Academy tab. It helps learners reason about their own C and C++ programs, rather than writing answers for them. Brilliant's Koji is an interaction reference: a visible, guiding tutor. Citron's name, character, artwork and animation remain its own decisions. This is a future capability.
+**Direction.** Klisson should offer an optional AI learning companion in the browser Academy and desktop IDE's Academy tab. It helps learners reason about their own C and C++ programs, rather than writing answers for them. Brilliant's Koji is an interaction reference: a visible, guiding tutor. Klisson's name, character, artwork and animation remain its own decisions. This is a future capability.
 
 ## What the learner experiences
 

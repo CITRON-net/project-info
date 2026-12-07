@@ -1,8 +1,8 @@
-# Citron
+# Klisson
 
-Citron is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. *Citron* is French for lemon, a nod to vitamin C.
+Klisson is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. *Klisson* is the Breton name of Clisson, a town near Nantes in western France.
 
-**Project stage — design.** This repository holds Citron's product and engineering documentation. The IDE, notebook runner and Academy described here are planned. **TypeScript is the primary web language; Rust is reserved for native integration and justified performance-critical components.** Stability, security and professional code quality apply from the first prototype.
+**Project stage — design.** This repository holds Klisson's product and engineering documentation. The IDE, notebook runner and Academy described here are planned. **TypeScript is the primary web language; Rust is reserved for native integration and justified performance-critical components.** Stability, security and professional code quality apply from the first prototype.
 
 ## What you will be able to do
 
@@ -10,10 +10,10 @@ Citron is a planned, free C and C++ workspace for the browser and desktop. Choos
 | --- | --- |
 | Browser IDE | Open a C or C++ project without a local compiler installation. Choose a supported standard, edit multiple files, run them locally and export a copy. |
 | Desktop IDE | Work in a real project folder with the same editor conventions. Use a sandbox for classroom work or deliberately choose a native toolchain for a trusted project. |
-| Citron notebooks | Open a `.ccnb` file, read a note, then run individual cells in the order you choose. Ordinary statements should work as if written inside `main`. |
+| Klisson notebooks | Open a `.ccnb` file, read a note, then run individual cells in the order you choose. Ordinary statements should work as if written inside `main`. |
 | Academy | Explore a top-down pixel-art world, zoom into matching isometric chapter areas and choose an exercise. Open a short lesson on the website or in the IDE's Academy tab. Watch an integrated French or English chapter video, practice on runnable examples, then tackle deeper problems, including file challenges with your own input data. An optional learning companion should guide debugging without giving away solutions. |
 
-Local saving is part of the core experience. Optional account sync is a later possibility. Advanced subject tracks and, eventually, Citron certificates belong after the tools and courses have proved themselves.
+Local saving is part of the core experience. Optional account sync is a later possibility. Advanced subject tracks and, eventually, Klisson certificates belong after the tools and courses have proved themselves.
 
 ## Where to start
 
@@ -37,4 +37,4 @@ The organization also has dedicated repositories for the [desktop IDE](https://g
 
 ## Licence
 
-Citron is open source. Platform code is licensed under [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt). Course material and this handbook are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Code examples, including the files in `examples/`, are licensed under [MIT-0](LICENSES/MIT-0.txt). The Citron name and logo are not covered by these licences. To distribute Citron, or offer a modified version over a network, without providing its source, ask the project owner for a commercial licence. [CITRON-net on GitHub](https://github.com/CITRON-net) · [What each licence covers and how to ask](docs/source-and-permissions.md)
+Klisson is open source. Platform code is licensed under [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt). Course material and this handbook are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Code examples, including the files in `examples/`, are licensed under [MIT-0](LICENSES/MIT-0.txt). The Klisson name and logo are not covered by these licences. To distribute Klisson, or offer a modified version over a network, without providing its source, ask the project owner for a commercial licence. [CITRON-net on GitHub](https://github.com/CITRON-net) · [What each licence covers and how to ask](docs/source-and-permissions.md)
