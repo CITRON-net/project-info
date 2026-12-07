@@ -73,7 +73,7 @@ Replace unknown with a versioned validated progress schema before release. Defin
 
 Load the compiler on first use, show progress, verify an authenticated manifest and cache by version/digest. Compile with a pinned Clang/LLD and sysroot, producing a Wasm guest, then run with a restricted WASI host in a separate worker. Never expose live filesystem handles, arbitrary network or account tokens to the guest. Apply compile/run timeouts, memory/output/file quotas and independent cancellation; terminate/recreate workers as necessary. Render output as text. WebAssembly alone does not provide a complete OS or sufficient security without careful host imports.
 
-Start with C17 and C++17 fixtures. Add C89/C99/C11/C23 and C++98/11/14/20/23 or later profiles only after real language and library coverage checks. Explicitly identify compiler version, standard, optimization/warnings, target and libraries; never silently downgrade. A compiler accepting a flag does not imply full ISO or library support.
+Start with C17, C23 and C++17 fixtures. Add C89/C99/C11 and C++98/11/14/20/23 or later profiles only after real language and library coverage checks. [First targets](architecture.md#first-targets) Explicitly identify compiler version, standard, optimization/warnings, target and libraries; never silently downgrade. A compiler accepting a flag does not imply full ISO or library support.
 
 ```sh
 # Illustrative command for a configured toolchain, not a browser shell:
@@ -133,7 +133,7 @@ Each stage is a collection of separate checklist bricks, not a single commit. Us
 
 | Order | Work | Evidence gate |
 | --- | --- | --- |
-| 1 | Local runtime proof | C17 multi-file, C++17 vector fixture, interactive input, cancellation, bounded guest, cold/warm timing and cached/offline rerun. |
+| 1 | Local runtime proof | C17 multi-file and C23 fixtures, C++17 vector fixture, interactive input, cancellation, bounded guest, cold/warm timing and cached/offline rerun. |
 | 2 | Shared core | Versioned project/run/storage interfaces and fixtures; export/import and failure recovery. |
 | 3 | Browser IDE MVP | Monaco/terminal, file tree, Run/Stop, diagnostics, profile selector, save and export on advertised browsers. |
 | 4 | Public website | Astro routes, responsive bilingual navigation, documentation, donation information and static deployment without compiler download on homepage. |

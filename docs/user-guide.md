@@ -1,10 +1,10 @@
 # A first session with Citron
 
-This is a walkthrough of the planned experience. Students should be able to finish the browser walkthrough on a classroom computer without installing a compiler or creating an account.
+This is a walkthrough of the planned experience. Students should be able to finish the browser walkthrough on a classroom computer without installing a compiler or creating an account. The first version is planned for the two latest versions of Chrome, Edge, Firefox and Safari, and Firefox ESR, on a computer with at least 4 GB of RAM. Phones and tablets are not supported at first.
 
 ## Write and run a program
 
-1. Open the browser IDE, create a project and choose **C** or **C++**. Select a language standard offered for the current target. A class using C17 should be able to keep that choice when reopening a project.
+1. Open the browser IDE, create a project and choose **C** or **C++**. A project uses one language, and a C project downloads only what C needs. Select a language standard offered for the current target. A class using C17 should be able to keep that choice when reopening a project.
 2. Open `main.c` for C or `main.cpp` for C++. In a normal project, write a complete program with a `main` function. A notebook has a different way to enter short snippets.
 3. Choose **Run**. On the first browser run, the editor should explain the compiler download, show its progress and let you cancel. Subsequent runs should reuse a verified local copy when available.
 4. Read the output below the editor. If a build fails, selecting a diagnostic should take you to the corresponding file and line. **Stop** should end a long run while keeping your edits.
