@@ -1,4 +1,9 @@
-# Klisson
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/klisson-logo-title-dark.png">
+    <img src="assets/klisson-logo-title.png" alt="Klisson" width="480">
+  </picture>
+</h1>
 
 Klisson (pronounced "K-Li-SSON") is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. *Klisson* is the Breton name of Clisson, a town near Nantes in western France.
 
