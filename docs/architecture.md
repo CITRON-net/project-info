@@ -104,6 +104,6 @@ Keep related files and their revision metadata consistent during a save. Use rev
 
 Build a two-file C17 project and a C++17 project using `std::vector` in a clean browser profile. Compile, edit, rerun, stop a long run, export, and reopen on desktop. Record browser/OS, compiler and libraries, cold download bytes and time, warm build time, high-water memory where measurable, and behavior on a school laptop. Try disconnecting after the first successful load and record exactly what still works. Use those observations to pick the first supported profiles and publish any limits.
 
-CODEX_C already documents a worker-based C17 pipeline, prepared input, virtual files and a pinned compiler bundle. It gives Citron a control case for these experiments. Its implementation and release claims belong to the separate teaching project. [CODEX_C architecture at the reviewed revision](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/ARCHITECTURE.md)
+CODEX_C already documents a worker-based C17 pipeline, prepared input, virtual files and a pinned compiler bundle. It gives Klisson a control case for these experiments. Its implementation and release claims belong to the separate teaching project. [CODEX_C architecture at the reviewed revision](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/ARCHITECTURE.md)
 
 [Technology stack](technology-stack.md) · [Security and engineering quality](security-and-quality.md) · [Notebook design](notebooks.md) · [Roadmap](roadmap.md)

@@ -1,4 +1,4 @@
-# Citron technology stack and architecture decision
+# Klisson technology stack and architecture decision
 
 **Decision date:** 2026-12-07. **Status:** founder-approved architectural direction; candidate libraries, versions, deployment providers and performance claims require implementation evidence. This supersedes the earlier requirement to use Rust for most software and dependencies. It does not change the local-execution, open source, security, accessibility or incremental development commitments.
 
@@ -142,7 +142,7 @@ Each stage is a collection of separate checklist bricks, not a single commit. Us
 | 7 | Desktop | Shared UI in Tauri, Rust permissions, real folders, portable sandbox and explicitly trusted native toolchain. |
 | 8 | Connected ecosystem | Optional accounts and sync only when sustainable; extensions, classrooms and certificates separately reviewed. |
 
-Publish measured results on named school hardware, browser/OS versions, exact tools, memory, input latency, download bytes, compile time, storage recovery, accessibility and security tests. Do not mark checklist items complete based on this design decision alone. Dependency licence and attribution review is mandatory, including compatibility with Citron's AGPL-3.0-or-later code licence. [Licences and permissions](source-and-permissions.md)
+Publish measured results on named school hardware, browser/OS versions, exact tools, memory, input latency, download bytes, compile time, storage recovery, accessibility and security tests. Do not mark checklist items complete based on this design decision alone. Dependency licence and attribution review is mandatory, including compatibility with Klisson's AGPL-3.0-or-later code licence. [Licences and permissions](source-and-permissions.md)
 
 ## Primary references
 

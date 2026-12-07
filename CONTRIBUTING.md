@@ -1,4 +1,4 @@
-# Contributing to Citron's foundations
+# Contributing to Klisson's foundations
 
 This repository is the public handbook for a project in design. Contributions can clarify a user workflow, document an engineering experiment, improve an exercise, or turn a proposal into a decision with supporting evidence.
 

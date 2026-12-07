@@ -1,12 +1,12 @@
-# Citron Academy
+# Klisson Academy
 
-**Direction.** The Academy should become a dependable place to learn C and C++, from a first program through advanced subjects. A learner can open the same lesson on the website or in the desktop IDE's **Academy** tab. Citron publishes and maintains its own curriculum. Language specifications and their working groups remain the authorities for language rules.
+**Direction.** The Academy should become a dependable place to learn C and C++, from a first program through advanced subjects. A learner can open the same lesson on the website or in the desktop IDE's **Academy** tab. Klisson publishes and maintains its own curriculum. Language specifications and their working groups remain the authorities for language rules.
 
 ## What a lesson feels like
 
 A teacher shares a link to a chapter on loops. The learner reads a short explanation, predicts the output of a small program, runs it and changes one line. The first exercise asks them to apply that idea from a brief. A harder extension adds a genuine new constraint. They can come back to their draft after class or take the files to the desktop IDE.
 
-This approach draws on CODEX_C's short runnable lessons, core exercises, optional practice, gold extensions and projects. Citron can carry the teaching sequence forward while writing, reviewing and sourcing its own material. French and English editions with shared exercise IDs are a starting direction for classroom use. [CODEX_C teaching specification](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/PRODUCT_SPECIFICATION.md) · [CODEX_C attribution](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/ATTRIBUTION.md)
+This approach draws on CODEX_C's short runnable lessons, core exercises, optional practice, gold extensions and projects. Klisson can carry the teaching sequence forward while writing, reviewing and sourcing its own material. French and English editions with shared exercise IDs are a starting direction for classroom use. [CODEX_C teaching specification](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/docs/PRODUCT_SPECIFICATION.md) · [CODEX_C attribution](https://github.com/S-L-A-K-E-R/CODEX_C/blob/46aaf1ed8f66a2007e23a585c27ad47dbd2645d1/ATTRIBUTION.md)
 
 ## Explore the Academy world
 
@@ -56,6 +56,6 @@ Core tasks establish an outcome, optional tasks provide another route to practic
 
 Track lesson completion, exercise attempts and drafts against stable IDs. A translated prompt should keep the same checks. A changed input contract needs a new revision so an old solution can still be understood. Restore a learner's local progress from an export before considering account-based progress.
 
-Certificates are a long-term possibility after the IDE, course coverage and exercise review process are established. A future Citron credential would need a published scope, standard/profile, assessment rubric, verification and an accessibility plan. It should identify the issuer and explain how the assessment established the learner's own work.
+Certificates are a long-term possibility after the IDE, course coverage and exercise review process are established. A future Klisson credential would need a published scope, standard/profile, assessment rubric, verification and an accessibility plan. It should identify the issuer and explain how the assessment established the learner's own work.
 
 [Authoring and sources](authoring.md) · [Roadmap](../roadmap.md)

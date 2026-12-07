@@ -1,6 +1,6 @@
 # Incremental development and AI-assisted contributions
 
-**Direction.** The founder remains in control of Citron's implementation. AI accelerates individual development tasks, one small, reviewable feature or fix at a time. A slower series of understandable commits is preferable to a large, opaque implementation. This applies across all Citron repositories and to every AI coding tool.
+**Direction.** The founder remains in control of Klisson's implementation. AI accelerates individual development tasks, one small, reviewable feature or fix at a time. A slower series of understandable commits is preferable to a large, opaque implementation. This applies across all Klisson repositories and to every AI coding tool.
 
 ## A single development brick
 

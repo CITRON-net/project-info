@@ -2,7 +2,7 @@
 
 **Direction — 7 December 2026.** The Academy should present its curriculum as an explorable world, in both the course website and desktop IDE's Academy tab. Each chapter has its own recognizable area and exercise map within a global, top-down pixel-art map. Selecting a chapter zooms into its area and reveals the lessons and exercises. At close range, the area should have a stylized isometric 3D view, with the chapter name clearly displayed alongside it. The overhead map and isometric landscape must depict the same place. This visual identity is an important product requirement, not merely decorative artwork.
 
-The founder's first visual reference is a Minecraft Dungeons-style overhead game map: a legible arrangement of distinct regions, small landmarks, terrain, paths and markers. The second reference is an isometric landscape with block-like cliffs, forests, waterfalls, desert and mountain areas, and distinctive architecture. Use those references for spatial composition, texture, clarity and camera perspective. Create an original Citron world, not a reproduction of existing maps, characters, icons, UI or assets. The supplied reference images are not redistributed in this repository.
+The founder's first visual reference is a Minecraft Dungeons-style overhead game map: a legible arrangement of distinct regions, small landmarks, terrain, paths and markers. The second reference is an isometric landscape with block-like cliffs, forests, waterfalls, desert and mountain areas, and distinctive architecture. Use those references for spatial composition, texture, clarity and camera perspective. Create an original Klisson world, not a reproduction of existing maps, characters, icons, UI or assets. The supplied reference images are not redistributed in this repository.
 
 ## From the world to an exercise
 
@@ -35,7 +35,7 @@ A consistency review should compare the overhead and isometric views side by sid
 
 ## Art direction and learning identity
 
-Give each chapter a distinctive silhouette, terrain vocabulary, palette and landmark. A region can convey its subject through subtle visual metaphors rather than literal diagrams. Keep pixel edges crisp at appropriate overview scales and use clean block-like geometry, restrained textures and clear lighting at close range. Avoid clutter and over-detailed markers. The world can be playful while the exercise interface retains Citron's professional IDE and terminal-inspired style.
+Give each chapter a distinctive silhouette, terrain vocabulary, palette and landmark. A region can convey its subject through subtle visual metaphors rather than literal diagrams. Keep pixel edges crisp at appropriate overview scales and use clean block-like geometry, restrained textures and clear lighting at close range. Avoid clutter and over-detailed markers. The world can be playful while the exercise interface retains Klisson's professional IDE and terminal-inspired style.
 
 Illustrative themes to explore, not approved geography or chapter names:
 

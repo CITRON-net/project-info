@@ -1,6 +1,6 @@
 # Finding the right C or C++ standard
 
-Start with the edition named in the course or project. The tables identify published editions a teacher might need, including historical ones. Availability in Citron will depend on a tested compiler, standard library and target. [Proposed compatibility matrix](../architecture.md#language-standards-and-libraries)
+Start with the edition named in the course or project. The tables identify published editions a teacher might need, including historical ones. Availability in Klisson will depend on a tested compiler, standard library and target. [Proposed compatibility matrix](../architecture.md#language-standards-and-libraries)
 
 ## C publications
 
