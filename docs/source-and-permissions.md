@@ -14,7 +14,7 @@
 | Programs that learners and other users write | Belong to their authors. Klisson's licences cover Klisson, not the user's work. Runtime libraries linked into a compiled program keep their own licences. | — |
 | Third-party dependencies, compilers, libraries, AI models and reused teaching material | Keep their own licences and notices. Record each one with its licence (F-07, AI-13). Material adapted into a lesson must be compatible with CC BY-SA 4.0; non-commercial material, such as Project Euler's CC BY-NC-SA archive, is not. [Authoring and sources](academy/authoring.md) | — |
 | Chapter videos, with their captions and transcripts | CC BY-SA 4.0, like the lessons. The licence does not license the presenter's image or voice for any other use, and a reuse must not suggest that the presenter endorses it. Third-party music, footage or other material in a video keeps its own terms and is credited. | [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt) |
-| The Klisson name and logo | Not covered by these licences. | — |
+| The Klisson name and logo | Not covered by these licences. Their use is set out in the [trademark policy](trademark-policy.md). | — |
 
 Code licensed under the AGPL must use dependencies whose licences are compatible with it. Check compatibility as part of each dependency review. [Security and quality](security-and-quality.md)
 
@@ -61,9 +61,8 @@ Contact a Klisson-net maintainer through the organization or an available reposi
 ## Still open
 
 1. Publish the [contributor agreement](#contributor-agreement) text and set up its signature bot. Check that the generated text allows transfer to a later legal entity. Required before merging substantial outside contributions.
-2. A trademark usage policy for the Klisson name and logo, saying how others may refer to the project and when they need permission.
-3. Whether extensions that only call a published extension API receive an exception (LATER-03).
-4. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
-5. A `LICENSE` file in each software repository as it publishes code.
+2. Whether extensions that only call a published extension API receive an exception (LATER-03).
+3. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
+4. A `LICENSE` file in each software repository as it publishes code.
 
 [Contributor guide](../CONTRIBUTING.md) · [Academy source policy](academy/authoring.md)
