@@ -33,8 +33,8 @@ Local saving is part of the core experience. Optional account sync is a later po
 
 Throughout the handbook, **direction** means the founder's stated intent, **proposal** means a design to test, and **open** means a choice still to be made. A roadmap milestone describes the evidence needed to call a feature usable.
 
-The organization also has dedicated repositories for the [desktop IDE](https://github.com/CITRON-net/ide), [browser IDE](https://github.com/CITRON-net/website_ide) and [course website](https://github.com/CITRON-net/website_courses).
+The organization also has dedicated repositories for the [desktop IDE](https://github.com/Klisson-net/ide), [browser IDE](https://github.com/Klisson-net/website_ide) and [course website](https://github.com/Klisson-net/website_courses).
 
 ## Licence
 
-Klisson is open source. Platform code is licensed under [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt). Course material and this handbook are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Code examples, including the files in `examples/`, are licensed under [MIT-0](LICENSES/MIT-0.txt). The Klisson name and logo are not covered by these licences. To distribute Klisson, or offer a modified version over a network, without providing its source, ask the project owner for a commercial licence. [CITRON-net on GitHub](https://github.com/CITRON-net) · [What each licence covers and how to ask](docs/source-and-permissions.md)
+Klisson is open source. Platform code is licensed under [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt). Course material and this handbook are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). Code examples, including the files in `examples/`, are licensed under [MIT-0](LICENSES/MIT-0.txt). The Klisson name and logo are not covered by these licences. To distribute Klisson, or offer a modified version over a network, without providing its source, ask the project owner for a commercial licence. [Klisson-net on GitHub](https://github.com/Klisson-net) · [What each licence covers and how to ask](docs/source-and-permissions.md)
