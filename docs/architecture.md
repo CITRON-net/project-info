@@ -84,7 +84,7 @@ The interactive input bridge must not require JavaScript Promise Integration (JS
 | Editor typing latency | 50 ms |
 | Browser tab memory during a C++ compile | 1.5 GB |
 
-WEB-01 measured the whole Clang 21 toolchain at 26.5 MB gzip (17.5 MB Brotli), of which the compiler and linker were 22.1 MB. Splitting by language therefore saves a few megabytes of download; the larger saving for C projects is compile time and memory. Evidence: `experiments/web-01-clang-wasm` in the [browser IDE repository](https://github.com/CITRON-net/website_ide).
+WEB-01 measured the whole Clang 21 toolchain at 26.5 MB gzip (17.5 MB Brotli), of which the compiler and linker were 22.1 MB. Splitting by language therefore saves a few megabytes of download; the larger saving for C projects is compile time and memory. Evidence: `experiments/web-01-clang-wasm` in the [browser IDE repository](https://github.com/Klisson-net/website_ide).
 
 If the C++17 `vector` program misses its budget or crashes the tab on the minimum device, raise the C++ minimum to 8 GB or ship C first. If school IT pins an older Safari or Firefox ESR, test it or document the gap.
 

@@ -8,7 +8,7 @@
 
 | Material | Terms | Licence text |
 | --- | --- | --- |
-| Platform source code: the browser IDE, desktop IDE, course website software, shared packages and build scripts in CITRON-net software repositories | AGPL-3.0-or-later. Each software repository carries its own copy as `LICENSE` when it publishes code. | [AGPL-3.0-or-later](../LICENSES/AGPL-3.0-or-later.txt) |
+| Platform source code: the browser IDE, desktop IDE, course website software, shared packages and build scripts in Klisson-net software repositories | AGPL-3.0-or-later. Each software repository carries its own copy as `LICENSE` when it publishes code. | [AGPL-3.0-or-later](../LICENSES/AGPL-3.0-or-later.txt) |
 | This handbook, lesson and exercise text, hints written for the Academy and its companion, and original datasets | CC BY-SA 4.0. Adaptations must credit the source and use the same licence. | [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt) |
 | Code examples: code blocks in lessons and in this handbook, starter code and the files in [`examples/`](../examples/) | MIT-0. Copy them into any work without attribution or conditions. | [MIT-0](../LICENSES/MIT-0.txt) |
 | Programs that learners and other users write | Belong to their authors. Klisson's licences cover Klisson, not the user's work. Runtime libraries linked into a compiled program keep their own licences. | — |
@@ -34,7 +34,7 @@ The owner can grant commercial terms only for material the owner holds the right
 
 ## Contributor agreement
 
-**Owner decision, 2026-12-07.** Outside contributors sign a contributor licence agreement (CLA) once, before their first contribution is merged. One agreement covers every CITRON-net repository and every kind of material: code, lessons, hints, datasets and chapter videos.
+**Owner decision, 2026-12-07.** Outside contributors sign a contributor licence agreement (CLA) once, before their first contribution is merged. One agreement covers every Klisson-net repository and every kind of material: code, lessons, hints, datasets and chapter videos.
 
 - Contributors keep the copyright in their work. They grant the project owner a broad, non-exclusive licence that lets the owner also license their contribution on other terms, including a commercial licence. The agreement is not a copyright assignment.
 - In return, the owner promises that each contribution also stays available under the licence of the work it was contributed to: AGPL-3.0-or-later, CC BY-SA 4.0 or MIT-0.
@@ -52,11 +52,11 @@ Until the agreement is published and the bot is active, contributions are made u
 
 **Owner decision, 2026-12-07.** Klisson is not registered as a trademark for now, which avoids filing fees before launch. The owner accepts the risk that a conflict found later could force another rename. If registration is revisited, a first filing in one country gives six months of priority to file the same mark in other countries under the Paris Convention. Registration does not protect a name against earlier rights that already exist.
 
-The CITRON-net GitHub organization and its repositories keep their old names until they are renamed, so links in this handbook still use them.
+The GitHub organization was renamed from CITRON-net to [Klisson-net](https://github.com/Klisson-net) on 2026-12-07. GitHub redirects the old repository addresses.
 
 ## How to ask
 
-Contact a CITRON-net maintainer through the organization or an available repository contact. Identify the repository and revision, the part you plan to use, what you added, whether you will charge, the distribution channel and any requested brand use. Ask for the scope of any approval in writing and keep it with the revision it covers. An unanswered request is not permission. [CITRON-net organization](https://github.com/CITRON-net)
+Contact a Klisson-net maintainer through the organization or an available repository contact. Identify the repository and revision, the part you plan to use, what you added, whether you will charge, the distribution channel and any requested brand use. Ask for the scope of any approval in writing and keep it with the revision it covers. An unanswered request is not permission. [Klisson-net organization](https://github.com/Klisson-net)
 
 ## Still open
 
