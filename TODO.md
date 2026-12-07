@@ -242,6 +242,10 @@ Requires reliable AC checker and reviewed content; release ordinary Academy inde
 Apply applicable gates before each public release; expand support separately.
 
 - [ ] **REL-01 — Expand ISO C profiles one edition at a time.** Done when: Compile/link/run and library coverage published for each target; unsupported cases labeled.
+- [ ] **REL-01a — Add a removable C23 library compatibility module for the browser target.** Done when: Each wasi-libc gap it fills is a separate unit with its own test in C23 and C2y; a check against the pinned toolchain reports every item the C library starts to provide; C17 programs are unaffected; adding, updating and removing a unit, and the whole module, are documented.
+- [ ] **REL-01b — Add C23 binary and exact-width formatted I/O and `0b` parsing.** Done when: `printf`/`scanf` `%b` and `%wN`/`%wfN`, `0b` prefixes in the `strtol` and `wcstol` families and the `PRIb`/`SCNb` macros pass the REL-01a probes for C23 profiles, while C17 programs keep the C17 behaviour.
+- [ ] **REL-01c — Add the C23 `<math.h>` functions.** Done when: Each new function family passes accuracy tests against an independent reference, the licence of any adopted implementation is reviewed, and the `<float.h>` signalling-NaN and IEC 60559 macros are defined.
+- [ ] **REL-01d — Complete the remaining C23 header changes.** Done when: `char8_t` conversions, `const`-preserving search functions, `assert` with commas, the new `<fenv.h>` functions and the `__STDC_VERSION_*_H__` macros of complete headers pass the REL-01a probes.
 - [ ] **REL-02 — Expand ISO C++ profiles one edition at a time.** Done when: Same evidence, including edition-specific standard library facilities.
 - [ ] **REL-03 — Run complete end-to-end browser and desktop workflows.** Done when: Fresh install/load, edit, run, error, Stop, save, import and Academy exercise pass on advertised targets.
 - [ ] **REL-04 — Run sandbox, hostile import and update security regression suite.** Done when: Known capability, resource and input-validation cases pass; unresolved blockers recorded.
