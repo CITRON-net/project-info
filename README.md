@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-Klisson (pronounced "K-Li-SSON") is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. *Klisson* is the Breton name of Clisson, a town near Nantes in western France.
+Klisson (pronounced /kli.sɔ̃/, "K-Li-SSON") is a planned, free C and C++ workspace for the browser and desktop. Choose the language standard your class or project uses, run the program on your own computer, and take your files with you. The name comes from the *calisson* (/ka.li.sɔ̃/), the almond sweet from Aix-en-Provence in the south of France.
 
 **Project stage — design.** This repository holds Klisson's product and engineering documentation. The IDE, notebook runner and Academy described here are planned. **TypeScript is the primary web language; Rust is reserved for native integration and justified performance-critical components.** Stability, security and professional code quality apply from the first prototype.
 
