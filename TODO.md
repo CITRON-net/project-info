@@ -275,6 +275,7 @@ Do not make these prerequisites for the initial local platform.
 - [ ] **LATER-02 — Prototype account authorization and conflict-safe sync if approved.** Done when: Per-project authorization, export, deletion, recovery and conflict tests pass.
 - [ ] **LATER-03 — Evaluate extension interface and permission model.** Done when: Untrusted extension cannot read unauthorized files; commercial policy approved.
 - [ ] **LATER-04 — Evaluate credible certification scheme.** Done when: Separate assessment, identity, accessibility and verification design reviewed; practice hints not assessment evidence.
+- [ ] **LATER-05 — Explore an own Rust editor engine for the desktop app (side project, no timeline).** Done when: After the main platform ships, a founder-approved prototype (from scratch or reusing open source crates such as Zed's or Lapce's, after licence review) passes the same editor adapter tests as Monaco, plus the accessibility, input-latency and projector checks of IDE-18 and IDE-20. Requires IDE-20's adapter boundary; Monaco stays the editor until then. [Editor engine and adapter boundary](docs/technology-stack.md#editor-engine-and-adapter-boundary)
 
 ## Handbook references
 

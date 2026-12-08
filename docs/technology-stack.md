@@ -69,6 +69,23 @@ interface ProgressStorage {
 
 Replace unknown with a versioned validated progress schema before release. Define separate compile/run, cancel, storage and language-service interfaces and test them against fixtures. Use an embeddable editor component with IDE, notebook, exercise and read-only modes. Course authors should not need React or graphics knowledge.
 
+## Editor engine and adapter boundary
+
+**Decision (2026-12-08).** Monaco Editor is the editor for both the browser IDE and the desktop app. On the desktop, the Tauri webview shows the same Monaco-based workspace, and the Rust host does the native work: folders and files, native compilers, processes and the sandbox. Monaco must stay highly customizable (themes, keybindings, fonts, diagnostics and the modes listed above).
+
+**Adapter boundary.** Monaco is a replaceable implementation, not part of the shared contracts. IDE, notebook and exercise code talk to a small editor interface owned by the shared editor package (IDE-20): open and replace a document, read and apply edits, selections and cursors, diagnostics markers, read-only state, themes, keybindings and focus, and change events. Monaco types stay inside the Monaco adapter. A second engine then needs a new adapter and the same adapter tests, not changes across the workspace.
+
+**Long-term idea, no timeline.** The founder would like Klisson to become a fully Rust project over time. Once the main platform is finished, a side project may build a desktop editor engine in Rust, from scratch or by reusing open source work. This is tracked as LATER-05 in the [implementation checklist](../TODO.md#10-later-independent-decisions) and is not a prerequisite for any milestone. For comparison, Code::Blocks, Geany and Notepad++ embed Scintilla, Dev-C++ uses SynEdit, and JetBrains IDEs use the editor of their own IntelliJ Platform.
+
+Candidates to study when the item starts, each needing a licence and maintenance review against AGPL-3.0-or-later:
+
+| Candidate | What it offers | Licence to confirm at the time |
+| --- | --- | --- |
+| [Zed](https://github.com/zed-industries/zed) | Rope, multi-buffer and editor crates, and the GPUI framework | Mostly GPL-3.0-or-later; GPUI is Apache-2.0 |
+| [Lapce](https://github.com/lapce/lapce) | Pure-Rust editor with the Floem UI framework and a rope inherited from xi-editor | Apache-2.0 |
+
+Whatever is chosen must pass the same adapter tests as Monaco, plus the accessibility, input-latency and projector checks in IDE-18 and IDE-20, before it replaces Monaco anywhere. The browser IDE keeps Monaco unless a Rust engine compiled to WebAssembly is separately measured and approved.
+
 ## Browser compiler and runtime
 
 Load the compiler on first use, show progress, verify an authenticated manifest and cache by version/digest. Compile with a pinned Clang/LLD and sysroot, producing a Wasm guest, then run with a restricted WASI host in a separate worker. Never expose live filesystem handles, arbitrary network or account tokens to the guest. Apply compile/run timeouts, memory/output/file quotas and independent cancellation; terminate/recreate workers as necessary. Render output as text. WebAssembly alone does not provide a complete OS or sufficient security without careful host imports.
