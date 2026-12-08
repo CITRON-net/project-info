@@ -33,6 +33,15 @@ Keep the source editor central. A collapsible file tree sits to one side. The ru
 - **Kept apart from the program.** The IDE draws the banner before the program starts. It never reaches the program's input or output, so checking, exercises, exports and copied output see only what the program printed.
 - **Accessible and calm.** Colours keep their contrast in both themes and on a projector, and the information stays readable as plain text. An animation is short and never delays the run; with reduced motion the banner is static. Assistive technology hears one short summary line rather than the artwork.
 
+### ASCII art in loading states
+
+**Direction (2026-12-08).** Small pieces of ASCII or dot-matrix art can appear here and there in the interface, notably while something loads, such as the toolchain download or a compile. A piece may be chosen at random so that waits feel alive. The founder's inspirations (an ASCII rocket, a circle of typewriter characters, halftone dot shapes and a dot-matrix night scene) are style references only. Every piece is original Klisson art in the brand colours. [IDE-24](../TODO.md#3-core-ide-and-persistence)
+
+- **A small, extensible set.** Each piece is a data file with its frames, colours, alt text and licence, reviewed like any other asset. Adding a piece never needs code changes, and tests can fix the random choice so screenshots stay stable.
+- **Decoration, not information.** The real state stays in words beside the art: downloading, compiling, the percentage and Cancel. The art never hides progress or delays work.
+- **The same rules as the banner.** A switch next to the terminal banner setting (IDE-23) turns the art off. Reduced motion shows a still frame, nothing flashes more than three times a second, both themes and a projector stay readable, and assistive technology hears the progress rather than the characters.
+- **Light on classroom hardware.** Art is plain text, not large images. Animation pauses in a hidden tab and stays within the minimum device's performance budget.
+
 ## The Academy
 
 Use monospace accents, text prompts, thin rules and a restrained terminal palette for the learning path. The learning path is an explorable top-down pixel-art world, with selectable chapter regions that zoom into matching isometric 3D areas and individual exercise locations. A brief glow on a completed challenge can mark progress. Keep the world original and spatially consistent across both views; retain a conventional accessible curriculum list. [World map and chapter exploration](academy/world-map.md) Long lessons, reading text and the code editor need calm, flat backgrounds. Keep core exercises, optional practice and advanced extensions distinguishable by labels and shapes.
