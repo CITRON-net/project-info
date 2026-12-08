@@ -38,7 +38,7 @@ The owner can grant commercial terms only for material the owner holds the right
 
 - Contributors keep the copyright in their work. They grant the project owner a broad, non-exclusive licence that lets the owner also license their contribution on other terms, including a commercial licence. The agreement is not a copyright assignment.
 - In return, the owner promises that each contribution also stays available under the licence of the work it was contributed to: AGPL-3.0-or-later, CC BY-SA 4.0 or MIT-0.
-- The text comes from standard templates without custom clauses, using the outbound option "any licence, with a promise back" ([outbound options](https://harmonyagreements.org/guide)). There is an individual version and a version for contributions made on behalf of an employer. The [draft texts](contributor-agreement.md) use the Harmony agreements version 1.0, because the current [Contributor Agreements](https://contributoragreements.org/faq.html) chooser no longer offers that outbound option.
+- The text comes from standard templates without custom clauses, using the outbound option "any licence, with a promise back" ([outbound options](https://harmonyagreements.org/guide)). There is an individual version and a version for contributions made on behalf of an employer. The [agreement texts](contributor-agreement.md) use the Harmony agreements version 1.0, because the current [Contributor Agreements](https://contributoragreements.org/faq.html) chooser no longer offers that outbound option.
 - The rights go to the founder as an individual. The text must let the founder transfer them to an association or company that later maintains the project.
 - A bot asks for the signature on a contributor's first pull request and blocks the merge until the agreement is signed.
 
@@ -60,7 +60,7 @@ Contact a Klisson-net maintainer through the organization or an available reposi
 
 ## Still open
 
-1. Bring the [contributor agreement](contributor-agreement.md) into force: fill in the owner's legal name, contact address and governing law, have the texts reviewed and set up the signature bot. The draft texts are published and allow transfer to a later legal entity. Required before merging substantial outside contributions.
+1. Bring the [contributor agreement](contributor-agreement.md) into force: have the texts reviewed and set up the signature bot. The texts are published, governed by French law, and allow transfer to a later legal entity. Required before merging substantial outside contributions.
 2. Whether extensions that only call a published extension API receive an exception (LATER-03).
 3. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
 4. A `LICENSE` file in each software repository as it publishes code.
