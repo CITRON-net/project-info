@@ -35,7 +35,7 @@ Keep the source editor central. A collapsible file tree sits to one side. The ru
 
 ### ASCII art in loading states
 
-**Direction (2026-12-08).** Small pieces of ASCII or dot-matrix art can appear here and there in the interface, notably while something loads, such as the toolchain download or a compile. A piece may be chosen at random so that waits feel alive. The founder's inspirations (an ASCII rocket, a circle of typewriter characters, halftone dot shapes and a dot-matrix night scene) are style references only. Every piece is original Klisson art in the brand colours. [IDE-24](../TODO.md#3-core-ide-and-persistence)
+**Direction (2026-12-08).** Small pieces of ASCII or dot-matrix art can appear here and there in the interface, notably while something loads, such as the toolchain download or a compile. A piece may be chosen at random so that waits feel alive. The founder's inspirations (an ASCII rocket, a circle of typewriter characters, halftone dot shapes and a dot-matrix night scene) are style references only. Every piece is original Klisson art in the brand colours. [IDE-24](../TODO.md#3-core-ide-and-persistence) · [ASCII art references](ascii-art-references.md)
 
 - **A small, extensible set.** Each piece is a data file with its frames, colours, alt text and licence, reviewed like any other asset. Adding a piece never needs code changes, and tests can fix the random choice so screenshots stay stable.
 - **Decoration, not information.** The real state stays in words beside the art: downloading, compiling, the percentage and Cancel. The art never hides progress or delays work.
