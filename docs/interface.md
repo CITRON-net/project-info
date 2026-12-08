@@ -14,6 +14,15 @@ Keep the source editor central. A collapsible file tree sits to one side. The ru
 | Debug a desktop project | Leave room for breakpoints, stepping, variable inspection and a call stack as the native tools mature. Advertise controls as their targets gain support. |
 | Read a notebook | Give each cell a run control, a clear code or text label, its output directly below it and an execution count distinct from page position. Changes since execution need a text indicator. |
 
+### Terminal placement
+
+**Direction (2026-12-08).** The user chooses how the program terminal appears, in the browser IDE and in the desktop app alike. It can float as a window that the user drags anywhere, which shows students that their program runs as a separate instance. It can also be docked in the workspace's lower panel, as in VS Code or CLion. Switching between the two takes one action and the choice is remembered. This is one of many features the founder wants users to be able to choose, so the preference belongs to the general settings system (IDE-17) rather than to the terminal code. [IDE-22](../TODO.md#3-core-ide-and-persistence)
+
+- **One terminal, two layouts.** Both layouts host the same xterm.js adapter (IDE-20). Switching moves the terminal without restarting or interrupting the program, and keeps its scrollback and input. Compiler diagnostics stay in the docked output panel either way.
+- **Usable without dragging.** A floating window also moves and resizes with the keyboard, stays reachable on screen and has a reset to its default position. WCAG 2.2 asks for an alternative to dragging. A narrow window or 200% zoom falls back to the docked panel.
+- **Stored with the device, not the project.** The layout is an interface preference kept with the user's settings. It never changes the `.ccnb` or project files, so a shared project opens in each person's own layout.
+- **Possible later steps (not committed).** On desktop, the floating terminal could become a real operating-system window through the Rust host's multi-window support, with its own reviewed permissions. On the web, it could open in a separate browser window. That window must keep the cross-origin isolation required for interactive input (WEB-14), and a pop-up blocker must leave the in-page window available. Each would be its own task after IDE-22.
+
 ## The Academy
 
 Use monospace accents, text prompts, thin rules and a restrained terminal palette for the learning path. The learning path is an explorable top-down pixel-art world, with selectable chapter regions that zoom into matching isometric 3D areas and individual exercise locations. A brief glow on a completed challenge can mark progress. Keep the world original and spatially consistent across both views; retain a conventional accessible curriculum list. [World map and chapter exploration](academy/world-map.md) Long lessons, reading text and the code editor need calm, flat backgrounds. Keep core exercises, optional practice and advanced extensions distinguishable by labels and shapes.
