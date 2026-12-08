@@ -1,12 +1,12 @@
 # Klisson Entity Contributor License Agreement
 
-**Draft, not yet in force.** The owner fills in the bracketed fields before contributors are asked to sign. [How the agreement works](../contributor-agreement.md)
+**Not yet in force.** The agreement takes effect once the signature bot is active; the date is recorded on [How the agreement works](../contributor-agreement.md).
 
 Based on the Harmony Entity Contributor License Agreement (HA-CLA-E), version 1.0, 4 July 2011, with outbound Option Five. Changes from the template: options selected, placeholders filled, unused options removed and the layout converted to Markdown. No clause was added or reworded. Template: [Harmony Agreements](https://www.harmonyagreements.org/agreements.html), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ---
 
-Thank you for your interest in contributing to [OWNER'S FULL LEGAL NAME], founder of the Klisson project ("We" or "Us").
+Thank you for your interest in contributing to Simon Céleste VANDAMME, founder of the Klisson project ("We" or "Us").
 
 This contributor agreement ("Agreement") documents the rights granted by contributors to Us. To make this document effective, please sign it and send it to Us by mail, email, fax, or electronic submission, following the instructions at <https://github.com/Klisson-net/project-info/blob/main/docs/contributor-agreement.md#how-to-sign>. This is a legally binding document, so please read it carefully before agreeing to it. The Agreement may cover more than one software project managed by Us.
 
@@ -80,7 +80,7 @@ TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT WILL YOU BE LIABL
 
 ## 6. Miscellaneous
 
-6.1 This Agreement will be governed by and construed in accordance with the laws of [JURISDICTION] excluding its conflicts of law provisions. Under certain circumstances, the governing law in this section might be superseded by the United Nations Convention on Contracts for the International Sale of Goods ("UN Convention") and the parties intend to avoid the application of the UN Convention to this Agreement and, thus, exclude the application of the UN Convention in its entirety to this Agreement.
+6.1 This Agreement will be governed by and construed in accordance with the laws of France excluding its conflicts of law provisions. Under certain circumstances, the governing law in this section might be superseded by the United Nations Convention on Contracts for the International Sale of Goods ("UN Convention") and the parties intend to avoid the application of the UN Convention to this Agreement and, thus, exclude the application of the UN Convention in its entirety to this Agreement.
 
 6.2 This Agreement sets out the entire agreement between You and Us for Your Contributions to Us and overrides all other agreements or understandings.
 
@@ -106,11 +106,11 @@ Address: ________________________
 
 Signature: ________________________
 
-Name: [OWNER'S FULL LEGAL NAME]
+Name: Simon Céleste VANDAMME
 
 Title: Founder, Klisson project
 
-Address: [OWNER'S CONTACT ADDRESS]
+Address: Celeste.VANDAMME@outlook.com
 
 ---
 

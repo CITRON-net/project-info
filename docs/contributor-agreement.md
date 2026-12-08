@@ -1,6 +1,6 @@
 # Contributor agreement
 
-**Status: draft, not yet in force.** The agreement texts are published for review. They take effect once the owner fills in the bracketed fields and turns on the signature bot. Until then, contributions are made under the licence of the files they change. [Licences and permissions](source-and-permissions.md#contributor-agreement)
+**Status: not yet in force.** The agreement texts are complete. They take effect once the owner turns on the signature bot. Until then, contributions are made under the licence of the files they change. [Licences and permissions](source-and-permissions.md#contributor-agreement)
 
 Outside contributors sign once, before their first contribution is merged. One agreement covers every Klisson-net repository and every kind of material: code, lessons, hints, datasets and chapter videos. The project owner does not sign it.
 
@@ -23,7 +23,7 @@ This summary is not legal advice; the agreement text governs.
 
 Once the bot is active, it comments on your first pull request in any Klisson-net repository. Read the agreement, then sign with the link in that comment while signed in to GitHub. The pull request cannot be merged until you have signed.
 
-For the entity agreement, the person signing for the organization fills in the "You" block, signs it and sends it to the owner by email as a PDF. List the GitHub accounts that contribute for the organization. The owner records them so that the bot accepts their pull requests.
+For the entity agreement, the person signing for the organization fills in the "You" block, signs it and sends it to the owner by email as a PDF, to Celeste.VANDAMME@outlook.com. List the GitHub accounts that contribute for the organization. The owner records them so that the bot accepts their pull requests.
 
 ## Material you do not own
 
@@ -49,7 +49,7 @@ The current [Contributor Agreements chooser](https://contributoragreements.org/c
 
 The owner:
 
-1. Fills in the bracketed fields in both texts: the owner's full legal name and contact address, and the governing law in Section 6.1.
+1. Fills in the owner's legal name and contact address, and the governing law in Section 6.1. Done on 2026-12-08: Simon Céleste VANDAMME, Celeste.VANDAMME@outlook.com, French law.
 2. Has the texts reviewed, if possible by a lawyer.
 3. Sets up the signature bot (below) and records the date the agreement takes effect on this page.
 4. Changes the status line at the top of this page and of both texts.
