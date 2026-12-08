@@ -114,6 +114,7 @@ Build incrementally alongside WEB; use mock run results until pipeline is ready.
 
 - [ ] **IDE-20 — Validate reusable Monaco and xterm.js adapters.** Done when: Same editor/runtime components work in IDE and exercise contexts; keyboard, diagnostics, streams and cancellation pass tests.
 - [ ] **IDE-21 — Validate OPFS and IndexedDB storage adapter.** Done when: Crash/reload, cross-store metadata consistency, quota failure and backup import work; feature-detect fallback and keep user data separate from caches.
+- [ ] **IDE-22 — Let the user dock the program terminal or float it as a movable window.** Done when: In the browser IDE and the desktop app, a setting switches the xterm.js program terminal between a panel docked in the workspace and a floating window that can be moved by dragging and by keyboard; the switch is one action, does not restart or interrupt a running program, keeps its scrollback and input focus, and persists after reload as a device preference outside the project document; a floating window cannot be left off-screen and can be reset, and a narrow window falls back to the docked panel. Requires IDE-17 (the setting is registered there, with its default and reset) and IDE-20 (one xterm.js adapter for both layouts). A separate OS window on desktop and a pop-out browser window on the web are later options, each its own task if chosen. [Terminal placement](docs/interface.md#terminal-placement)
 
 ## 3A. Public website and deployment
 
