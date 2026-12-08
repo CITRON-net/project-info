@@ -23,6 +23,16 @@ Keep the source editor central. A collapsible file tree sits to one side. The ru
 - **Stored with the device, not the project.** The layout is an interface preference kept with the user's settings. It never changes the `.ccnb` or project files, so a shared project opens in each person's own layout.
 - **Possible later steps (not committed).** On desktop, the floating terminal could become a real operating-system window through the Rust host's multi-window support, with its own reviewed permissions. On the web, it could open in a separate browser window. That window must keep the cross-origin isolation required for interactive input (WEB-14), and a pop-up blocker must leave the in-page window available. Each would be its own task after IDE-22.
 
+### Terminal welcome banner
+
+**Direction (2026-12-08).** The program terminal can greet the user with a small, colourful design, in the spirit of modern command-line tools such as Claude's CLI. It can show the user's name and information about the software and the runtime. It must be optional and very easy to turn off. [IDE-23](../TODO.md#3-core-ide-and-persistence)
+
+- **Klisson's own look.** Use the calisson emblem and the brand colours (purple, cream and orange), drawn as original text art. Do not copy another product's banner, typeface or mascot.
+- **Useful content.** The display name the user chose, if any, the Klisson version, the project's language and standard (for example C17), the compiler and toolchain version, and where the program runs (browser sandbox or native). An optional short tip can follow. Without a display name, the banner shows no personal data.
+- **Easy to turn off.** One setting in the general settings system (IDE-17) chooses full, one line or off, and the choice persists. The founder decides the default when the task starts.
+- **Kept apart from the program.** The IDE draws the banner before the program starts. It never reaches the program's input or output, so checking, exercises, exports and copied output see only what the program printed.
+- **Accessible and calm.** Colours keep their contrast in both themes and on a projector, and the information stays readable as plain text. An animation is short and never delays the run; with reduced motion the banner is static. Assistive technology hears one short summary line rather than the artwork.
+
 ## The Academy
 
 Use monospace accents, text prompts, thin rules and a restrained terminal palette for the learning path. The learning path is an explorable top-down pixel-art world, with selectable chapter regions that zoom into matching isometric 3D areas and individual exercise locations. A brief glow on a completed challenge can mark progress. Keep the world original and spatially consistent across both views; retain a conventional accessible curriculum list. [World map and chapter exploration](academy/world-map.md) Long lessons, reading text and the code editor need calm, flat backgrounds. Keep core exercises, optional practice and advanced extensions distinguishable by labels and shapes.
