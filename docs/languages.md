@@ -55,7 +55,7 @@ End-to-end tests find elements by role, label key or test ID rather than by Engl
 
 ## Open decisions
 
-- **Next languages.** Which languages follow French and English, in which order, and who translates and reviews them. **Founder direction (2026-12-09):** no further languages for now. Prepare every interface first; add languages later, once the I18N checks show it all works technically.
+- **Next languages.** Who translates and reviews them, and when each one starts. **Founder direction (2026-12-09):** no further languages for now. Prepare every interface first; add languages later, once the I18N checks show it all works technically. The order is then: other Latin-script languages first, such as Spanish and Italian; after them, possibly Chinese, Arabic, Russian, Japanese, Korean and others. Because the rules apply from the start, the later scripts and right-to-left writing need no redesign when their turn comes.
 - **Default language** when none of the user's preferred languages is offered. English is proposed.
 - **Translation platform.** For example Weblate (open source) or Crowdin, or files reviewed in pull requests only (I18N-07).
 - **Course material.** Whether, and when, the Academy follows the interface into further languages, and what a learner sees for a chapter that has no translation yet.
