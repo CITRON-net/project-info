@@ -21,4 +21,32 @@ The review found these concerns already handled well enough that new rules would
 | Performance on the minimum device | [Budgets](architecture.md#first-targets) agreed in F-03; WEB-13, REL-06 and MAP-12; the toolchain bundle budget is already checked in CI |
 | Dependency review and release versioning | F-07, F-09 and REL-10 |
 
+## What was missing, ranked by importance
+
+The rank weighs how much a fix would cost later against how soon the first affected code is written. Each section below follows the same order.
+
+| Rank | Concern | Why it is costly later | Tasks |
+| --- | --- | --- | --- |
+| 1 | [Stored data and exchanged files carry a version](#1-stored-data-and-exchanged-files-carry-a-version) | Data written by a released version stays on learners' devices for years. Without a version, an ID and a revision on each record, a later release cannot migrate it safely or sync it. | F-13 |
+
+## 1. Stored data and exchanged files carry a version
+
+**Why it is costly later.** Once a release writes drafts, settings or progress into a learner's browser, those bytes stay there for years and cannot be fixed in place. A later release that cannot tell which version wrote a record cannot tell an old layout from a corrupted one. Two tabs running different releases after an update can overwrite each other's data. Records without stable IDs and revisions would have to be migrated blind before any sync or export-everything feature could work.
+
+**Already in place.** The project manifest has `formatVersion` 0 and reports an unsupported version without guessing (CORE-01). The `.ccnb` draft has a format version (NB-01), Academy records have revisions (AC-01, AC-10), and IDE-11 asks for versioned drafts. What is missing is one rule that every stored record and exchanged file follows, a rule for data written by a newer release, a profile namespace and a list of every store.
+
+**Rule for new code.**
+
+- **One envelope.** Every record Klisson stores (settings, draft metadata, progress, attempts, assignment keys, recovery copies) and every file it exports (project archive, `.ccnb`, progress backup, exercise pack) states its kind and format version. Each user record also has a random stable ID, never a storage auto-increment number, a revision that increases on every write, and the Klisson version that last wrote it.
+- **Forward migrations, tested on real old data.** A release that changes a format ships a migration from every supported older version. It keeps the old bytes until the migrated copy is committed, and its tests use fixtures written by the actual older release.
+- **Newer data is never rewritten.** A record written by a newer Klisson, for example by a tab left open across an update or by a newer desktop install, opens read-only. Its bytes are kept, and the message says which version is needed. Nothing "repairs" it.
+- **A profile namespace from the start.** All learner data lives under a local profile ID, even while there is only one profile. This costs one path segment now. It makes export and erase (section 6), shared classroom computers (section 10) and a later sync possible without moving anyone's data.
+- **A data inventory.** One registry in the storage package lists each store: its record kinds, where it lives (OPFS, IndexedDB, Cache Storage or `localStorage`), whether it holds user data or a replaceable cache, and how long it is kept. Code cannot open a store that is not registered, so export-everything and erase-everything can never miss one.
+- **Settings have scopes.** Each setting has a stable ID, a type, a default and a scope: device (layout, theme), profile (display name, companion), project (language standard) or managed (preset by a school, section 10). IDE-17 implements the settings; the scope decides where a value is stored and what travels with an exported project.
+- **Public links are a format too.** Chapter, exercise and documentation addresses use stable content IDs (AC-03) and keep redirecting after a rename, because teachers paste them into their own course documents.
+
+**Test that could disprove the rule.** Open fixtures written by the previous release and by an invented future release. Any data lost in migration, or any future record that gets rewritten, shows the rule is not enforced.
+
+**Task.** F-13 in [section 0 of the checklist](../TODO.md#0-project-foundations-and-engineering-gates). IDE-11, IDE-17, IDE-21 and AC-10 build on it.
+
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)
