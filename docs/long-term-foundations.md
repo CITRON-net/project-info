@@ -29,6 +29,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | --- | --- | --- | --- |
 | 1 | [Stored data and exchanged files carry a version](#1-stored-data-and-exchanged-files-carry-a-version) | Data written by a released version stays on learners' devices for years. Without a version, an ID and a revision on each record, a later release cannot migrate it safely or sync it. | F-13 |
 | 2 | [Project files that survive every operating system](#2-project-files-that-survive-every-operating-system) | A project can hold `Main.c` and `main.c` in the browser, then lose one when unpacked on Windows or macOS. Renaming files later also means rewriting learners' `#include` lines. | CORE-08, IDE-11 (wording) |
+| 3 | [Every action is a named command](#3-every-action-is-a-named-command) | Custom shortcuts, a command palette, desktop menus and extensions all need a list of every action. If buttons call code directly, each of those features has to rewire every button. | F-14 |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -64,5 +65,22 @@ The rank weighs how much a fix would cost later against how soon the first affec
 **Test that could disprove the rule.** Create `Main.c` next to `main.c`, and `é.c` in both Unicode forms: each second file must be refused. Edit one line of a CRLF file with a byte order mark and save it: only that line's bytes may change.
 
 **Task.** The done-when criteria of CORE-08 (paths) and IDE-11 (saving) gain these checks. No new task is needed.
+
+## 3. Every action is a named command
+
+**Why it is costly later.** The founder wants deep, VS Code-like customization, many user choices, full keyboard use, a desktop app with its own menus and, later, extensions. All of these need the same thing: a list of every action the user can take, each with a stable name. If buttons and shortcuts call code directly, then rebinding shortcuts, adding a command palette, building the desktop menu bar, opening actions to extensions and auditing keyboard access each mean finding and rewiring every button in the app.
+
+**Already in place.** IDE-06 asks that shortcuts do not trap focus, IDE-17 brings settings, the [interface checks](interface.md#checks-for-a-design-review) require the whole edit, run and fix loop by keyboard, and LATER-03 evaluates extensions. Nothing yet defines a shared command model.
+
+**Rule for new code.**
+
+- **Register once, use everywhere.** Each user action (Run, Stop, Save, Export, New file, Next diagnostic, Switch terminal layout and so on) is registered once with a stable ID such as `klisson.run`, a translatable label, an icon, a condition that says when it is available, and its default shortcuts. Toolbars, menus, a command palette, the desktop menu bar and shortcut handling invoke commands by ID and never call the feature directly.
+- **Shortcuts are data.** Each command has default shortcuts per platform (Ctrl on Windows, Linux and ChromeOS, Cmd on macOS). The user can override them in settings (IDE-17), and conflicts are reported. The editor's own shortcuts go through the same table via the editor adapter (IDE-20).
+- **Every keyboard layout works.** On a French AZERTY keyboard, the digits, `/` and `[` need Shift or AltGr, so a default such as Ctrl+/ may be impossible to press. Each default is tested with US, French AZERTY and German QWERTZ layouts, and every command stays reachable without a shortcut, through the palette or a menu.
+- **The same registries serve first-party features and future extensions.** Commands, settings, themes and panels are registered the same way by built-in features, so LATER-03 can later open some registries to extensions with permissions, without a second architecture.
+
+**Test that could disprove the rule.** A browser test walks every interactive control of the IDE and fails if one performs an action that is not a registered command. A rebound Run shortcut still works after a reload.
+
+**Task.** F-14 in section 0, to land before IDE-01 grows more controls.
 
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)
