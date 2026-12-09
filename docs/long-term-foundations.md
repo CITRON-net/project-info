@@ -34,6 +34,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 5 | [Accessibility checked on every change](#5-accessibility-checked-on-every-change) | REL-05 audits accessibility just before release. By then the file tree, tabs, floating terminal and map exist, and fixing their keyboard and screen reader behaviour means rewriting them. | F-16, definition of done |
 | 6 | [Personal data: show it, export it, erase it](#6-personal-data-show-it-export-it-erase-it) | Export-everything and erase-everything are hard to make complete once data is spread over stores nobody listed. A public site also needs its legal and privacy notices from its first day. | IDE-25, SITE-07 |
 | 7 | [Licence notices and the source link ship with every build](#7-licence-notices-and-the-source-link-ship-with-every-build) | Collecting notices by hand for each release is error-prone and grows with every dependency. The AGPL source link must be right from the first public deployment, and mirrors inherit it. | F-07a |
+| 8 | [Vulnerability reports and EU product-security rules](#8-vulnerability-reports-and-eu-product-security-rules) | No private channel exists for security reports. EU Cyber Resilience Act duties may apply once commercial licences are sold, and a bill of materials cannot be rebuilt for releases already shipped. | F-17 |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -153,11 +154,30 @@ The rank weighs how much a fix would cost later against how soon the first affec
 
 **Task.** F-07a in section 0, a focused part of F-07.
 
+## 8. Vulnerability reports and EU product-security rules
+
+**Why it is costly later.** Klisson runs untrusted programs and will ship a desktop app with updates, so people will find security problems and need a private way to report them. On 2026-12-09 none of the three repositories has a security policy, and GitHub's private vulnerability reporting is turned off on all three. Separately, the EU Cyber Resilience Act (CRA) covers software made available in the course of a commercial activity. Its reporting duties for actively exploited vulnerabilities started on 11 September 2026, and most of its obligations apply from 11 December 2027. Free software developed outside any commercial activity is excluded, but the plan to sell commercial licences may bring the commercially licensed product, the desktop app especially, into scope. A product in scope needs documented vulnerability handling, a software bill of materials, security updates for a stated support period and conformity documentation. A bill of materials made at release time costs little; one rebuilt for releases already shipped costs a lot. [CRA timeline](https://natlawreview.com/article/cyber-resilience-act-11-september-2026-key-starting-point-reporting-obligations) · [Commission guidance, July 2026](https://www.lexisnexis.co.uk/legal/news/commission-publishes-non-binding-guidance-on-cyber-resilience-act-implementation)
+
+**Already in place.** Advisory tracking and affected and fixed versions (REL-10), release evidence and rollback (F-09), pinned and digest-checked toolchains (WEB-02).
+
+**Rule for new code.**
+
+- **A way to report privately.** A security policy for the organization (`SECURITY.md` in its `.github` repository, so it covers every repository) names the private channel, the expected response time and the supported versions. GitHub's private vulnerability reporting is turned on for each repository.
+- **A bill of materials for each release.** Every release produces a software bill of materials in a standard format (CycloneDX or SPDX) for the web app, the toolchain bundle and later the desktop app, kept with the release evidence (F-09).
+- **A stated support period.** Each release line says how long it receives security fixes, and the affected and fixed versions are published (REL-10).
+- **An answer on the CRA before the first sale.** Before the first commercial licence is sold or the first desktop release ships, the founder gets a legal opinion on whether the CRA applies and in which role, and records it on the [licences page](source-and-permissions.md).
+
+**Test that could disprove the rule.** A test report sent through the private channel reaches the founder. A release's bill of materials lists the same packages as the lockfile and the toolchain manifest.
+
+**Task.** F-17 in section 0.
+
 ## Decisions for the founder
 
 These choices change the product or carry legal weight, so they are the founder's. The recommended option comes first; work can start on it while the choice is open.
 
 - **A separate high-contrast theme at launch, or forced-colours support only (section 4).** Recommended: follow the operating system's forced-colours mode at launch, which is cheap with tokens and covers Windows contrast themes, and add a hand-designed high-contrast Klisson theme later if teachers ask for it.
 - **Who the legal notice names as publisher (section 6).** French law requires a site to identify its publisher. A non-professional individual may name only the host, provided the host has their identity; someone acting professionally, for example by selling commercial licences, must give their own name and contact details. Recommended: ask a lawyer or the host's guidance before launch, since the commercial licence plan probably makes the publisher professional. [Legal notice obligations](https://cms.law/fr/fra/legal-updates/editeurs-de-site-internet-soignez-vos-mentions-legales)
+- **Whether the EU Cyber Resilience Act applies to Klisson (section 8).** It may, once commercial licences are sold or the desktop app is distributed in a commercial setting, with most duties from 11 December 2027. Recommended: get a legal opinion before the first sale or desktop release, and meanwhile build the cheap parts (security policy, private reporting, bills of materials), which help either way.
+- **Turning on private vulnerability reporting (section 8).** This is a repository setting only an owner can change, and it is off on all three repositories. Recommended: turn it on now for project-info, website_ide and desktop-ide.
 
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)
