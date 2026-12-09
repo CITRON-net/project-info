@@ -32,6 +32,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 3 | [Every action is a named command](#3-every-action-is-a-named-command) | Custom shortcuts, a command palette, desktop menus and extensions all need a list of every action. If buttons call code directly, each of those features has to rewire every button. | F-14 |
 | 4 | [Colours and sizes come from design tokens](#4-colours-and-sizes-come-from-design-tokens) | Every colour written directly into a component has to be found again for each new theme, contrast mode or brand change. SITE-03 plans shared tokens only after the IDE is built. | F-15 |
 | 5 | [Accessibility checked on every change](#5-accessibility-checked-on-every-change) | REL-05 audits accessibility just before release. By then the file tree, tabs, floating terminal and map exist, and fixing their keyboard and screen reader behaviour means rewriting them. | F-16, definition of done |
+| 6 | [Personal data: show it, export it, erase it](#6-personal-data-show-it-export-it-erase-it) | Export-everything and erase-everything are hard to make complete once data is spread over stores nobody listed. A public site also needs its legal and privacy notices from its first day. | IDE-25, SITE-07 |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -118,10 +119,28 @@ The rank weighs how much a fix would cost later against how soon the first affec
 
 **Task.** F-16 in section 0, and a line in the checklist's definition of done.
 
+## 6. Personal data: show it, export it, erase it
+
+**Why it is costly later.** Klisson's no-account, local-first design avoids most personal data handling, which is a real strength. The IDE still stores drafts, progress, an optional display name and assignment keys on the device; the hosting provider sees visitors' IP addresses; and many learners are children. Export-everything and erase-everything are hard to make complete once data is spread over stores nobody listed. A public French website also needs a legal notice (*mentions légales*) from its first day.
+
+**Already in place.** No telemetry, uploads or third-party scripts on the IDE pages ([threat model](security-and-quality.md#minimal-threat-model) and the build's Content Security Policy); SITE-06 checks that ordinary use uploads nothing and puts embedded video behind consent; LATER-01 requires a data map before accounts; the [user guide](user-guide.md#know-where-the-work-is-saved) explains browser storage. Nothing yet lets a learner see or erase all of it, and no legal or privacy page is planned.
+
+**Rule for new code.**
+
+- **Collect nothing by default, and keep it that way.** No analytics, fingerprinting, or third-party fonts and scripts on application pages. Under EU rules, storage that is strictly necessary for a feature the user asked for needs no cookie banner; analytics or embedded third-party media would. Personal fields stay optional and minimal: without accounts, Klisson never asks for an email address, real name, age or school.
+- **A "Your data in this browser" view**, driven by the data inventory (F-13): what is stored, how much, and two actions, export everything as one importable archive and erase everything after offering that export. Erasing one local profile on a shared computer uses the same code.
+- **Legal and privacy pages before the public launch**, in French and English, linked from every page including the IDE: who publishes the site and who hosts it, and in plain language what is stored where, what the host logs and how to erase it.
+- **Children by design.** Under French law (article 45 of the *loi Informatique et Libertés*), a learner under 15 cannot consent alone where processing relies on consent; a parent must consent too. Keeping everything local and free of consent-based processing avoids this. Any future feature that would rely on consent, such as accounts or opt-in crash reports, needs an age-appropriate design first. [CNIL recommendation](https://www.cnil.fr/fr/recommandation-4-rechercher-le-consentement-dun-parent-pour-les-mineurs-de-moins-de-15-ans)
+
+**Test that could disprove the rule.** After a scripted session that uses every feature, erase everything, then inspect OPFS, IndexedDB, Cache Storage, `localStorage` and service worker caches: no user record may remain. Export, erase and import on a fresh profile must restore the session.
+
+**Tasks.** IDE-25 (the data view) and SITE-07 (legal and privacy pages). This is a design rule, not legal advice; SITE-07 includes a check by someone qualified.
+
 ## Decisions for the founder
 
 These choices change the product or carry legal weight, so they are the founder's. The recommended option comes first; work can start on it while the choice is open.
 
 - **A separate high-contrast theme at launch, or forced-colours support only (section 4).** Recommended: follow the operating system's forced-colours mode at launch, which is cheap with tokens and covers Windows contrast themes, and add a hand-designed high-contrast Klisson theme later if teachers ask for it.
+- **Who the legal notice names as publisher (section 6).** French law requires a site to identify its publisher. A non-professional individual may name only the host, provided the host has their identity; someone acting professionally, for example by selling commercial licences, must give their own name and contact details. Recommended: ask a lawyer or the host's guidance before launch, since the commercial licence plan probably makes the publisher professional. [Legal notice obligations](https://cms.law/fr/fra/legal-updates/editeurs-de-site-internet-soignez-vos-mentions-legales)
 
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)
