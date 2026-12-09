@@ -298,6 +298,6 @@ Do not make these prerequisites for the initial local platform.
 
 ## Handbook references
 
-[Technology stack](docs/technology-stack.md) · [Architecture](docs/architecture.md) · [Interface](docs/interface.md) · [Security and quality](docs/security-and-quality.md) · [Notebooks](docs/notebooks.md) · [Academy curriculum](docs/academy/curriculum.md) · [Authoring](docs/academy/authoring.md) · [World map](docs/academy/world-map.md) · [Companion](docs/academy/companion.md) · [Source and permissions](docs/source-and-permissions.md)
+[Technology stack](docs/technology-stack.md) · [Architecture](docs/architecture.md) · [Interface](docs/interface.md) · [Security and quality](docs/security-and-quality.md) · [Notebooks](docs/notebooks.md) · [Academy curriculum](docs/academy/curriculum.md) · [Authoring](docs/academy/authoring.md) · [World map](docs/academy/world-map.md) · [Companion](docs/academy/companion.md) · [Source and permissions](docs/source-and-permissions.md) · [Long-term foundations](docs/long-term-foundations.md)
 
 [Project overview](README.md) · [Roadmap](docs/roadmap.md) · [Agent instructions](AGENTS.md)
