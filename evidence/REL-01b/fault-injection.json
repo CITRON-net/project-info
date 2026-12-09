@@ -1,0 +1,176 @@
+{
+ "planted": [
+  {
+   "name": "strtol: 0B (capital) prefix not recognised",
+   "unit": "strtol-binary",
+   "file": "units/strtol-binary/src/binary_prefix.h",
+   "old": "(s[1] != LITERAL('b') && s[1] != LITERAL('B'))",
+   "new": "s[1] != LITERAL('b')"
+  },
+  {
+   "name": "strtol: the most negative value reported as overflow",
+   "unit": "strtol-binary",
+   "file": "units/strtol-binary/src/binary_prefix.h",
+   "old": "magnitude > (uintmax_t)(MAX) + negative",
+   "new": "magnitude > (uintmax_t)(MAX)"
+  },
+  {
+   "name": "printf: %#B prints 0b instead of 0B",
+   "unit": "printf-c23",
+   "file": "units/printf-c23/src/format.h",
+   "old": "if (c == TEXT('B')) prefix = TEXT(\"0B\")",
+   "new": "if (c == TEXT('B')) prefix = TEXT(\"0b\")"
+  },
+  {
+   "name": "printf: a precision no longer turns the 0 flag off",
+   "unit": "printf-c23",
+   "file": "units/printf-c23/src/format.h",
+   "old": "  if (precision >= 0) flags &= ~(unsigned)ZERO;\n",
+   "new": ""
+  },
+  {
+   "name": "swprintf: truncated output returns the count instead of -1",
+   "unit": "printf-c23",
+   "file": "units/printf-c23/src/wprintf.c",
+   "old": "return out.failed ? -1 : result;",
+   "new": "return result;"
+  },
+  {
+   "name": "snprintf not redirected (asm label removed)",
+   "unit": "printf-c23",
+   "file": "units/printf-c23/extends/stdio.h",
+   "old": "int snprintf(char *restrict, size_t, const char *restrict, ...) __asm__(\"__klisson_c23_snprintf\");",
+   "new": "int snprintf(char *restrict, size_t, const char *restrict, ...);",
+   "vitest": true,
+   "check": true
+  },
+  {
+   "name": "scanf: %i no longer reads the 0b prefix",
+   "unit": "scanf-c23",
+   "file": "units/scanf-c23/src/scan.h",
+   "old": "bool binary = (c == TEXT('b') || c == TEXT('B')) && base != 16;",
+   "new": "bool binary = (c == TEXT('b') || c == TEXT('B')) && base == 2;"
+  },
+  {
+   "name": "scanf: %w16 stores 4 bytes",
+   "unit": "scanf-c23",
+   "file": "units/scanf-c23/src/scan.h",
+   "old": "case 16: *(int16_t *)where = (int16_t)value; break;",
+   "new": "case 16: *(int32_t *)where = (int32_t)value; break;"
+  },
+  {
+   "name": "scanf: \"0b\" with no digit read as 0",
+   "unit": "scanf-c23",
+   "file": "units/scanf-c23/src/scan.h",
+   "old": "  if (!digits) return false;\n",
+   "new": "  if (!digits && base != 2) return false;\n"
+  },
+  {
+   "name": "SCNb16 is \"b\" (writes an int)",
+   "unit": "inttypes-binary",
+   "file": "units/inttypes-binary/extends/inttypes.h",
+   "old": "#define SCNb16 \"hb\"",
+   "new": "#define SCNb16 \"b\""
+  },
+  {
+   "name": "PRIB64 uses the 32-bit modifier",
+   "unit": "inttypes-binary",
+   "file": "units/inttypes-binary/extends/inttypes.h",
+   "old": "#define PRIB64 __KLISSON_C23COMPAT_INT64 \"B\"",
+   "new": "#define PRIB64 \"B\""
+  },
+  {
+   "name": "swprintf: output that fills the buffer exactly, leaving no room for the null, succeeds",
+   "unit": "printf-c23",
+   "file": "units/printf-c23/src/format.h",
+   "old": "if (out->used + n >= out->capacity) out->failed = true;",
+   "new": "if (out->used + n > out->capacity) out->failed = true;"
+  }
+ ],
+ "first_run": [
+  {
+   "fault": "strtol: 0B (capital) prefix not recognised",
+   "B": "2 lines differ, 0 FAIL lines",
+   "B_first": "\"0B11\"         base  0: l 0 ll 0 imax 0 ul 0 ull 0 umax 0 | stop 1",
+   "C": "1486 of 10046 lines differ"
+  },
+  {
+   "fault": "strtol: the most negative value reported as overflow",
+   "B": "1 lines differ, 0 FAIL lines",
+   "B_first": "-0b1<W-1 zeros>         : l MIN ERANGE ll MIN ERANGE imax MIN ERANGE ul HALF ull HALF umax HALF",
+   "C": "1 of 10046 lines differ"
+  },
+  {
+   "fault": "printf: %#B prints 0b instead of 0B",
+   "B": "4366 lines differ, 4320 FAIL lines",
+   "B_first": "FAIL line 157: %#llB of 1: \"0b1\", expected \"0B1\"",
+   "C": "26 of 180 lines differ"
+  },
+  {
+   "fault": "printf: a precision no longer turns the 0 flag off",
+   "B": "42837 lines differ, 42792 FAIL lines",
+   "B_first": "FAIL line 103: %01.w8d gives \"0\" (1), %01.hhd gives \" \" (1)",
+   "C": "162 of 180 lines differ"
+  },
+  {
+   "fault": "swprintf: truncated output returns the count instead of -1",
+   "B": "0 lines differ, 0 FAIL lines",
+   "B_first": "[101] [0b101] [101] [0B101] [00000101] [0b00000101] [101     ] [000101] [0b000101]\nzero: [0] [0] [] [] [     ]\ntypes: [11111111] [1111111111111111] [110] [111111111111111111111111111111111111111111111",
+   "C": "0 of 180 lines differ"
+  },
+  {
+   "fault": "snprintf not redirected (asm label removed)",
+   "B": "572240 lines differ, 572195 FAIL lines",
+   "B_first": "FAIL line 103: %w8d gives \"\" (-1), %hhd gives \"0\" (1)",
+   "C": "179 of 180 lines differ",
+   "vitest": "fails",
+   "vitest_detail": [
+    "     \u00d7 redirect every function they replace, under its __klisson_c23_ name, in a header they extend 6ms"
+   ],
+   "check": [
+    "FAIL units/inttypes-binary/test.c (c23): exit 1",
+    "FAIL line 124: SCNb8: read -1 from ",
+    "FAIL line 124: PRIB8:  and ",
+    "FAIL line 125: SCNb16: read -1 from "
+   ]
+  },
+  {
+   "fault": "scanf: %i no longer reads the 0b prefix",
+   "B": "64 lines differ, 6 FAIL lines",
+   "B_first": "FAIL line 176: %i and %b differ on \"0b101\"",
+   "C": "1107 of 3000 lines differ"
+  },
+  {
+   "fault": "scanf: %w16 stores 4 bytes",
+   "B": "932 lines differ, 890 FAIL lines",
+   "B_first": "FAIL line 110: \"0\": %w16d%n gives 1 n=1 errno 0, %hd%n gives 1 n=1 errno 0",
+   "C": "961 of 3000 lines differ"
+  },
+  {
+   "fault": "scanf: \"0b\" with no digit read as 0",
+   "B": "11 lines differ, 0 FAIL lines",
+   "B_first": "%b \"0b\": 1, 0, read 2 | %i: 1, 0, read 2",
+   "C": "13 of 3000 lines differ"
+  },
+  {
+   "fault": "SCNb16 is \"b\" (writes an int)",
+   "B": "build error",
+   "B_first": "main.c:91:23: error: format specifies type 'unsigned int *' but the argument has type 'uint16_t *' (aka 'unsigned short *') [-Werror,-Wformat]",
+   "C": "build error"
+  },
+  {
+   "fault": "PRIB64 uses the 32-bit modifier",
+   "B": "build error",
+   "B_first": "main.c:66:48: error: format specifies type 'int' but the argument has type 'uint64_t' (aka 'unsigned long long') [-Werror,-Wformat]",
+   "C": "build error"
+  }
+ ],
+ "after_new_swprintf_test": [
+  {
+   "fault": "swprintf: output that fills the buffer exactly, leaving no room for the null, succeeds",
+   "B": "27 lines differ, 0 FAIL lines",
+   "B_first": "swprintf of 6 characters, sizes 1 to 9: -1 -1 -1 -1 -1FAIL line 354: swprintf size 6: 6, C library -1",
+   "C": "0 of 180 lines differ"
+  }
+ ]
+}
