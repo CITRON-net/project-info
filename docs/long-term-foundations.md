@@ -36,6 +36,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 7 | [Licence notices and the source link ship with every build](#7-licence-notices-and-the-source-link-ship-with-every-build) | Collecting notices by hand for each release is error-prone and grows with every dependency. The AGPL source link must be right from the first public deployment, and mirrors inherit it. | F-07a |
 | 8 | [Vulnerability reports and EU product-security rules](#8-vulnerability-reports-and-eu-product-security-rules) | No private channel exists for security reports. EU Cyber Resilience Act duties may apply once commercial licences are sold, and a bill of materials cannot be rebuilt for releases already shipped. | F-17 |
 | 9 | [Errors have codes; problem reports stay on the device](#9-errors-have-codes-problem-reports-stay-on-the-device) | Without telemetry, user reports are the only way to learn about classroom bugs, and they help only if they identify the build and the error. Adding codes after hundreds of messages exist means auditing every one. | F-18 |
+| 10 | [Classrooms, school networks and self-hosting](#10-classrooms-school-networks-and-self-hosting) | Thirty learners starting together download about 700 MB through one school connection; school filters block unknown addresses; some schools want their own copy. Each is easy if no address is hard-coded and storage has profiles, and costly otherwise. | F-19, LATER-06 |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -189,6 +190,23 @@ The rank weighs how much a fix would cost later against how soon the first affec
 
 **Task.** F-18 in section 0. REL-09's issue template then asks for the report.
 
+## 10. Classrooms, school networks and self-hosting
+
+**Why it is costly later.** A class of 30 starting at once downloads about 30 × 23.5 MB, roughly 700 MB, through one school connection. School IT filters block unknown addresses, service workers or large downloads. Some schools will want to host Klisson on their own server, for privacy or for a network without internet access, and the AGPL allows it. Shared computers mix several learners' drafts in one browser profile. Each of these is easy if the app never hard-codes an address and stores data under profiles (F-13), and costly if addresses and assumptions are spread through the code.
+
+**Already in place.** The IDE already finds the toolchain relative to the app's base address (`import.meta.env.BASE_URL` in website_ide `apps/ide/src/Workspace.tsx`), WEB-15 plans a selectable toolchain host, the user guide covers shared school computers, and AC-15 runs a classroom pilot. Nothing yet tests the build from another address, guides school IT, or measures a whole class starting together.
+
+**Rule for new code.**
+
+- **No hard-coded addresses.** The app, toolchain and media locations come from relative URLs or one deployment configuration file, so the same build runs from Klisson's host, a mirror or a school server, at the root or under a sub-path.
+- **A guide for school IT.** A short page lists the addresses to allow, the headers the server must send (including those needed for interactive input), download sizes, how to mirror or self-host the static files, and how to load the toolchain on each computer before the lesson.
+- **Measure a class, not one learner.** WEB-13 also measures 30 simultaneous first loads on a limited school-like connection. If that is too slow, resumable downloads (HTTP range requests; WEB-03 currently restarts an interrupted file from its beginning) or a school mirror come next.
+- **Room for shared computers and school presets.** The profile namespace (F-13) makes "switch learner" and "erase my data at the end of the lesson" possible, and the managed settings scope lets a school preset or lock settings such as the language standard or the companion. Whether to build these is LATER-06.
+
+**Test that could disprove the rule.** Serve the same production build from another origin under a sub-path and run the browser tests: they must all pass. A CI check finds no absolute Klisson address in the built files.
+
+**Tasks.** F-19 in section 0 (relocatable build and IT guide) and LATER-06 (shared computers and school-managed settings).
+
 ## Decisions for the founder
 
 These choices change the product or carry legal weight, so they are the founder's. The recommended option comes first; work can start on it while the choice is open.
@@ -198,5 +216,6 @@ These choices change the product or carry legal weight, so they are the founder'
 - **Whether the EU Cyber Resilience Act applies to Klisson (section 8).** It may, once commercial licences are sold or the desktop app is distributed in a commercial setting, with most duties from 11 December 2027. Recommended: get a legal opinion before the first sale or desktop release, and meanwhile build the cheap parts (security policy, private reporting, bills of materials), which help either way.
 - **Turning on private vulnerability reporting (section 8).** This is a repository setting only an owner can change, and it is off on all three repositories. Recommended: turn it on now for project-info, website_ide and desktop-ide.
 - **Remote crash reports, ever (section 9).** Recommended: no, keep copy-and-paste reports only, at least until accounts exist; revisit only with an opt-in design and a privacy review.
+- **Profiles on shared computers and school-managed settings (section 10, LATER-06).** Recommended: keep the profile namespace and the managed scope in the data model now, which costs almost nothing, and decide after the AC-15 classroom pilot whether to build profile switching and school presets.
 
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)
