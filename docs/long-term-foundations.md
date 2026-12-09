@@ -37,6 +37,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 8 | [Vulnerability reports and EU product-security rules](#8-vulnerability-reports-and-eu-product-security-rules) | No private channel exists for security reports. EU Cyber Resilience Act duties may apply once commercial licences are sold, and a bill of materials cannot be rebuilt for releases already shipped. | F-17 |
 | 9 | [Errors have codes; problem reports stay on the device](#9-errors-have-codes-problem-reports-stay-on-the-device) | Without telemetry, user reports are the only way to learn about classroom bugs, and they help only if they identify the build and the error. Adding codes after hundreds of messages exist means auditing every one. | F-18 |
 | 10 | [Classrooms, school networks and self-hosting](#10-classrooms-school-networks-and-self-hosting) | Thirty learners starting together download about 700 MB through one school connection; school filters block unknown addresses; some schools want their own copy. Each is easy if no address is hard-coded and storage has profiles, and costly otherwise. | F-19, LATER-06 |
+| 11 | [Performance budgets enforced by CI](#11-performance-budgets-enforced-by-ci) | The app's own code grows a little with each change. On a 4 GB Chromebook each dependency counts, and removing a heavy one late is a rewrite. Only the toolchain size is checked automatically today. | F-20 |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -206,6 +207,23 @@ The rank weighs how much a fix would cost later against how soon the first affec
 **Test that could disprove the rule.** Serve the same production build from another origin under a sub-path and run the browser tests: they must all pass. A CI check finds no absolute Klisson address in the built files.
 
 **Tasks.** F-19 in section 0 (relocatable build and IT guide) and LATER-06 (shared computers and school-managed settings).
+
+## 11. Performance budgets enforced by CI
+
+**Why it is costly later.** The agreed budgets cover the toolchain download, compile times, typing latency and memory, but only the toolchain bundle's size is checked automatically. The app's own JavaScript grows a little with each change, and on a 4 GB Chromebook every dependency counts. Removing a heavy dependency after features are built on it amounts to a rewrite, whereas a failing check on the day it is added costs one conversation.
+
+**Already in place.** The [budget table](architecture.md#first-targets) (F-03), the toolchain bundle check against its 30 MB budget, WEB-06's browser test that keeps the longest main-thread pause under 250 ms, and the measurements planned in WEB-13, REL-06 and MAP-12.
+
+**Rule for new code.**
+
+- **Budgets for the app itself.** Add limits for the compressed code loaded before the editor is usable, for each lazily loaded part (editor, terminal, Academy map) and for the public landing page, which must load no IDE code (SITE-01). The founder approves the numbers after the current build is measured, and they join the budget table.
+- **CI fails over budget.** Raising a budget is a reviewed change with a reason, never a silent edit.
+- **Size is part of dependency review.** F-07's review of a new dependency records its compressed size in the app.
+- **Typing latency is measured.** Once the editor adapter exists (IDE-20), the browser tests measure typing latency against the 50 ms budget, next to WEB-06's main-thread pause test.
+
+**Test that could disprove the rule.** In a test branch, import a large library into the first-loaded code: CI must fail and show the size difference.
+
+**Task.** F-20 in section 0.
 
 ## Decisions for the founder
 
