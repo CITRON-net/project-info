@@ -1,0 +1,9 @@
+Run on the development server (pnpm dev, http://localhost:5173), 2026-12-08.
+Copied from the terminal of the cloud session. Fresh browser, starter program, Run.
+
+chromium "Finished: exit code 0" "Hello, world!\n" 1884 ms []
+firefox "Finished: exit code 0" "Hello, world!\n" 3165 ms [ [warning] WebAssembly module validated with warning: in the 'name' custom section: at offset 25605: out of order function index ]
+webkit "Finished: exit code 0" "Hello, world!\n" 2255 ms []
+
+The Firefox warning comes from the compiler's own WebAssembly modules (it also appears
+on the toolchain check page); C programs built by the IDE give no such warning.

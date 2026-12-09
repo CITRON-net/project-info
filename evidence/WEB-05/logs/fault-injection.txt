@@ -1,0 +1,57 @@
+F1-no-browser-cache (packages/browser-runtime/src/compiler-worker.ts):
+    44c44
+    <     store: cacheStorageStore(),
+    ---
+    >     // fault: no store
+  -> CAUGHT: 'second visit' failed
+      ✘  1 [chromium] › e2e/run.e2e.ts:280:1 › a second visit runs with the compiler saved in this browser and downloads nothing (4.9s)
+        Error: expect(received).toEqual(expected) // deep equality
+        - Expected  -  1
+        + Received  + 10
+      1 failed
+F2-streams-swapped (packages/browser-runtime/src/run.ts):
+    57d56
+    <       new ConsoleStdout(capture("stdout")),
+    58a58
+    >       new ConsoleStdout(capture("stdout")),
+  -> CAUGHT: 'later runs' failed
+      ✘  1 [chromium] › e2e/run.e2e.ts:193:1 › later runs reuse the compiler and show how each run ended (4.4s)
+        Error: expect(received).toEqual(expected) // deep equality
+        - Expected  - 3
+        + Received  + 3
+      1 failed
+F3-warnings-hidden-on-success (apps/ide/src/Workspace.tsx):
+    59c59
+    <     outcome !== null && "diagnostics" in outcome ? outcome.diagnostics.trimEnd() || "None" : "";
+    ---
+    >     outcome !== null && outcome.kind === "build-failed" ? outcome.diagnostics.trimEnd() || "None" : "";
+  -> CAUGHT: 'later runs' failed
+      ✘  1 [chromium] › e2e/run.e2e.ts:193:1 › later runs reuse the compiler and show how each run ended (4.4s)
+        Error: expect(received).toBe(expected) // Object.is equality
+        Expected: "main.c:4:9: warning: unused variable 'unused' [-Wunused-variable]
+        Received: ""
+      1 failed
+F5-runner-kept (packages/browser-runtime/src/client.ts):
+    202c202
+    <       runner.terminate();
+    ---
+    >       // fault: runner kept
+  -> CAUGHT: 'runner' failed
+     ❯ test/client.test.ts (10 tests | 3 failed | 7 skipped) 12ms
+         × builds in the compiler worker, runs in a new runner worker, then ends that runner 7ms
+         × keeps the compiler worker for the next run, and uses a new runner each time 3ms
+         × reports a runner worker that failed, and ends it 1ms
+    AssertionError: expected false to be true // Object.is equality
+    - Expected
+F4-gnu17-not-strict (packages/browser-runtime/src/profile.ts):
+    26c26
+    <   `-std=${C17_STANDARD}`,
+    ---
+    >   "-std=gnu17",
+  -> CAUGHT: 'C17' failed
+     ❯ test/profile.test.ts (2 tests | 1 failed) 8ms
+         × compile strict ISO C17 for the bundle's target and link with the stack first 6ms
+     ❯ test/build.test.ts (11 tests | 1 failed | 5 skipped) 997ms
+         × compiles as strict ISO C17, not as a GNU dialect or a later standard 105ms
+    AssertionError: expected { ok: false, …(1) } to match object { ok: true, diagnostics: '' }
+    - Expected

@@ -1,0 +1,164 @@
+
+ RUN  v5.1.2 /home/user/website_ide
+
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > builds in the compiler worker, runs in a new runner worker, then ends that runner 5ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > keeps the compiler worker for the next run, and uses a new runner each time 2ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > runs nothing when the build fails 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > reports a toolchain download failure, and the next run asks the same worker again 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > ignores messages that belong to an earlier run 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > refuses a second run while one is in progress 2ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > passes on a program's runtime failure with the build's diagnostics 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > replaces a compiler worker that failed 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > reports a runner worker that failed, and ends it 1ms
+ ✓ |@klisson/browser-runtime| test/client.test.ts > BrowserRuntime > ends the compiler worker on dispose 1ms
+ ✓ |@klisson/browser-runtime| test/profile.test.ts > C17 build arguments > compile strict ISO C17 for the bundle's target and link with the stack first 4ms
+ ✓ |@klisson/browser-runtime| test/profile.test.ts > C17 build arguments > return a new array each time, so a caller cannot change the profile 2ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > inventory > has unique item IDs 3ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > inventory > gives every gap a unit, a planned task or a note 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > provide only inventory items that the C library lacks, each once 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > each have a test and something to add 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > mark every C file as MIT-0 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > each have a cross-check against another C library, or a reason why not 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > units > list identifiers that are not reserved, since reserved ones need no listing 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > names > expands braces in unit.json identifiers 0ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > names > knows which identifiers are reserved in every context (7.1.3) 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > names > finds the identifiers a macro could replace, skipping comments, strings and ## operands 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > overlay headers > wrap an extended header and include each unit's additions in unit order 1ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > overlay headers > only add declarations for C23 and later 0ms
+ ✓ |@klisson/c23-compat| test/units.test.ts > overlay headers > refuse a header that two units both create, or that one creates and another extends 2ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reads IDs and paths in manifest order 3ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports text that is not JSON 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is an array 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is a string 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a manifest that is null 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > stops at a foreign format without reporting its other fields 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses a newer version and names the declared version 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses a version string and names the declared version 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > refuses no version and names the declared version 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > rejects unknown fields instead of dropping them on the next save 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > rejects a __proto__ key as an unknown field 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports every invalid ID and path together 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports a files field that is not an array 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > reports duplicate file IDs and duplicate paths 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > parseProjectManifest > compares paths exactly, without case folding or Unicode normalization 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > assembleProject > attaches each file's bytes under its stable ID 1ms
+ ✓ |@klisson/core| test/manifest.test.ts > assembleProject > reports every file whose contents are missing 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > writes fixed field order, project file order, two-space indentation and a final newline 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > round-trips non-ASCII and decomposed paths unchanged 0ms
+ ✓ |@klisson/core| test/manifest.test.ts > serializeProjectManifest > refuses a project that would produce an unreadable manifest 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture c17-multifile > round-trips without changing any path or byte 7ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture c17-multifile > lists every file in the fixture folder exactly once 2ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture cpp17-multifile > round-trips without changing any path or byte 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture cpp17-multifile > lists every file in the fixture folder exactly once 0ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps CRLF line endings in the C translation unit 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps the UTF-8 byte-order mark and non-ASCII text in the C++ main file 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps the C++ header without a final newline 1ms
+ ✓ |@klisson/core| test/fixtures.test.ts > fixture bytes that a checkout or editor could alter > keeps non-ASCII UTF-8 in the C main file 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > encode 128 random bits as lowercase hexadecimal after a kind prefix 3ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > accept the platform's Web Crypto as the random source 6ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > keep project and file IDs distinct 1ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with uppercase hexadecimal 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with too short 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with too long 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with no prefix 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with surrounding whitespace 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with a trailing newline 0ms
+ ✓ |@klisson/core| test/ids.test.ts > project and file IDs > reject a file ID with not a string 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > says what each stage of a run is doing 3ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > does not change while the download progresses, so it is announced once 1ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > says how each kind of run ended 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > statusText > says why the compiler could not be loaded, and when trying again may help 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > download progress > is shown only while the toolchain loads and its size is known 1ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputSegments > keeps the order of the two streams and joins consecutive writes to one stream 0ms
+ ✓ |@klisson/ide| src/run-view.test.ts > outputSegments > keeps a UTF-8 character whole when a write splits it, and marks invalid bytes 0ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > names the workspace and says that nothing is saved yet 2ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > opens with a hello-world main.c, a Run button and a ready status 0ms
+ ✓ |@klisson/ide| src/App.test.tsx > App > keeps compiler messages apart from the program's output 0ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > sha256Hex > matches Node's SHA-256 10ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > returns every file of a bundle that matches its pin 139ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a manifest that is not the pinned one, before downloading files 4ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a pinned manifest that is not valid 2ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a pinned manifest that is not JSON 1ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a manifest that describes another bundle 2ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects a file whose content changed, without retrying 15ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > rejects truncated files after retrying, and oversized files at once 16ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > loadVerifiedBundle > reports missing files as permanent and network failures as retryable 18ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > reports progress from the manifest to the last byte 12ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > retries an interrupted file by itself and reports the attempt 22ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > waits longer before each automatic retry 122ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > can be cancelled, and a later load downloads only what is missing 54ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > stops waiting for a retry when cancelled 1ms
+ ✓ |@klisson/toolchain| test/verify.test.ts > BundleDownload > does not start when already cancelled, nor twice at once 2ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > stores the manifest and every verified file under the bundle ID 84ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > loads a stored bundle without downloading anything 12ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > downloads again only the stored files that changed, and replaces them 6ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > builds the hello-world fixture into a WebAssembly program, with no diagnostics 456ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > ignores a stored manifest that is not the pinned one 37ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > reads a stored file no further than the manifest's size for it 7ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > downloads as usual when the store fails or its copy breaks while read 5ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > never stores a manifest or a file that failed verification 4ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > keeps a good stored copy when cancelled while reading it 33ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > BundleDownload with a store > keeps bundles apart by ID 8ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > cacheStorageStore > keeps files in its own cache, under reserved URLs per bundle ID and file 3ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > cacheStorageStore > escapes bundle IDs and file names in its keys 0ms
+ ✓ |@klisson/toolchain| test/cache.test.ts > cacheStorageStore > fails without Cache Storage, and the loader then simply downloads 20ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > reports a compile error with its file, line and column, and produces no program 122ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > keeps warnings when the build succeeds 161ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > the hello-world fixture (WEB-05) > builds and runs as expected.json says 596ms
+ ✓ |@klisson/toolchain| test/sysroot.test.ts > C sysroot > leaves out only the C++ standard library 33ms
+ ✓ |@klisson/toolchain| test/sysroot.test.ts > C sysroot > keeps the C library, the C runtime and the compiler's own headers 0ms
+ ✓ |@klisson/toolchain| test/sysroot.test.ts > C sysroot > copies every kept entry unchanged and in upstream order 34ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > reports a link error 147ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports the exit code from main's return value and from exit() 319ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > createToolchainFetch > serves compiler modules and the sysroot under the names the toolchain uses 42ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > createToolchainFetch > refuses every other request 5ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > overlayFiles > returns the overlay's files after checking each one 8ms
+ ✓ |@klisson/toolchain| test/activate.test.ts > overlayFiles > refuses an archive with changed, extra or missing files 3ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > compiles as strict ISO C17, not as a GNU dialect or a later standard 334ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > keeps standard output and error apart, in the order the program wrote them 165ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > round-trip files, with each directory before its contents 9ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > write the same bytes for the same files in any order 6ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > write archives that the system tar reads 13ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > joinTar rebuilds an archive from some of its entries, byte for byte 1ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > refuse unsafe paths, links, damaged headers and truncated archives 1ms
+ ✓ |@klisson/toolchain| test/tar.test.ts > writeTar and readTar > checks relative paths strictly 1ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > buildC17 > passes the source bytes unchanged: CRLF line endings and UTF-8 in a string 163ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > turns the toolchain's Exit into a failed result with the output so far 1ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > lets any other error through 1ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > decodes UTF-8 split across output chunks 0ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > wrapClang > asks for files as bytes, never as decoded text 0ms
+ ✓ |@klisson/browser-runtime| test/build.test.ts > a build that reports success without a program > is an error, not a failed build 0ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > returns output bytes exactly as written, UTF-8 included 207ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > pinnedBundleFiles > lists the manifest and the files it names 5ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > pinnedBundleFiles > refuses a bundle whose manifest is not the pinned one 2ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > pinnedBundleFiles > explains how to build a missing bundle 1ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > serves a bundle file with its type and length 4ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > answers 404 for anything the manifest does not list 3ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > answers 404 with the reason when the built bundle is not the pinned one 1ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > serveBundleFiles (dev server) > passes every other request on 1ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > copyBundleFiles (build) > copies exactly the pinned bundle's files, byte for byte 2ms
+ ✓ |@klisson/toolchain| test/serve.test.ts > copyBundleFiles (build) > fails the build when the bundle is not the pinned one 1ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > accepts a complete manifest 2ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects other formats, versions, languages and targets 1ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects unknown keys instead of ignoring them 0ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects file names that are paths, and malformed sizes and digests 10ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects incomplete or inconsistent file lists 1ms
+ ✓ |@klisson/toolchain| test/manifest.test.ts > parseManifest > rejects unsafe overlay paths 6ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > gives the program its name, no environment and an empty standard input 157ms
+ ✓ |@klisson/toolchain| test/packaging.test.ts > pinned bundle > was built for the installed @yowasp/clang, whose JavaScript runs it 2ms
+ ✓ |@klisson/toolchain| test/packaging.test.ts > yowaspAssets Vite plugin > points every toolchain file URL of @yowasp/clang at the verified fetch 2ms
+ ✓ |@klisson/toolchain| test/packaging.test.ts > yowaspAssets Vite plugin > fails the build when @yowasp/clang loads files differently 2ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports abort() as a runtime failure and keeps the output written before it 123ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports an integer division by zero as a runtime failure 97ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > stops a stack overflow with a trap instead of overwriting the program's data 109ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > offers nothing but WASI: a module importing anything else cannot start 2ms
+ ✓ |@klisson/browser-runtime| test/run.test.ts > runProgram > reports bytes that are not WebAssembly as a runtime failure 1ms
+
+ Test Files  18 passed (18)
+      Tests  152 passed (152)
+   Start at  23:35:48
+   Duration  6.66s (tests 74%, transform 16%, import 9%, worker 1%)
+
+    Isolate  18 workers spawned · ~186ms startup each (spawn + environment, per file)
+             at least ~930ms faster with isolate: false — reuses workers across files instead of one per file
+

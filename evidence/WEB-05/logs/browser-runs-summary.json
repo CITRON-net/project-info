@@ -1,0 +1,227 @@
+{
+  "chromium": {
+    "version": "159.0.8154.6",
+    "helloOutput": "Hello, world!\n",
+    "timingsMs": {
+      "firstRunCold": 3839,
+      "laterRunBothStreams": 223,
+      "compileError": 117,
+      "runtimeError": 210,
+      "persistentFirstVisit": 3867,
+      "secondVisitFromCache": 1355
+    },
+    "runtimeErrorStatus": "The program stopped with an error: RuntimeError: unreachable",
+    "statusLogFirstRun": [
+      {
+        "ms": 45,
+        "text": "Ready. The first run downloads the C compiler."
+      },
+      {
+        "ms": 260,
+        "text": "Starting"
+      },
+      {
+        "ms": 271,
+        "text": "Downloading the C compiler"
+      },
+      {
+        "ms": 3225,
+        "text": "Starting the C compiler"
+      },
+      {
+        "ms": 3551,
+        "text": "Compiling main.c as C17"
+      },
+      {
+        "ms": 3910,
+        "text": "Running"
+      },
+      {
+        "ms": 3920,
+        "text": "Finished: exit code 0"
+      }
+    ],
+    "statusLogSecondVisit": [
+      {
+        "ms": 20,
+        "text": "Ready. The first run downloads the C compiler."
+      },
+      {
+        "ms": 77,
+        "text": "Starting"
+      },
+      {
+        "ms": 93,
+        "text": "Checking the C compiler saved in this browser"
+      },
+      {
+        "ms": 313,
+        "text": "Starting the C compiler"
+      },
+      {
+        "ms": 628,
+        "text": "Compiling main.c as C17"
+      },
+      {
+        "ms": 970,
+        "text": "Running"
+      },
+      {
+        "ms": 981,
+        "text": "Finished: exit code 0"
+      }
+    ],
+    "bundleRequestsSecondVisit": 0,
+    "consoleMessages": 0
+  },
+  "firefox": {
+    "version": "159.0",
+    "helloOutput": "Hello, world!\n",
+    "timingsMs": {
+      "firstRunCold": 4571,
+      "laterRunBothStreams": 241,
+      "compileError": 146,
+      "runtimeError": 235,
+      "persistentFirstVisit": 4540,
+      "secondVisitFromCache": 1876
+    },
+    "runtimeErrorStatus": "The program stopped with an error: RuntimeError: unreachable executed",
+    "statusLogFirstRun": [
+      {
+        "ms": 86,
+        "text": "Ready. The first run downloads the C compiler."
+      },
+      {
+        "ms": 527,
+        "text": "Starting"
+      },
+      {
+        "ms": 558,
+        "text": "Downloading the C compiler"
+      },
+      {
+        "ms": 3675,
+        "text": "Starting the C compiler"
+      },
+      {
+        "ms": 4533,
+        "text": "Compiling main.c as C17"
+      },
+      {
+        "ms": 4615,
+        "text": "Running"
+      },
+      {
+        "ms": 4632,
+        "text": "Finished: exit code 0"
+      }
+    ],
+    "statusLogSecondVisit": [
+      {
+        "ms": 50,
+        "text": "Ready. The first run downloads the C compiler."
+      },
+      {
+        "ms": 125,
+        "text": "Starting"
+      },
+      {
+        "ms": 147,
+        "text": "Checking the C compiler saved in this browser"
+      },
+      {
+        "ms": 555,
+        "text": "Starting the C compiler"
+      },
+      {
+        "ms": 1375,
+        "text": "Compiling main.c as C17"
+      },
+      {
+        "ms": 1465,
+        "text": "Running"
+      },
+      {
+        "ms": 1481,
+        "text": "Finished: exit code 0"
+      }
+    ],
+    "bundleRequestsSecondVisit": 0,
+    "consoleMessages": 1
+  },
+  "webkit": {
+    "version": "27.2",
+    "helloOutput": "Hello, world!\n",
+    "timingsMs": {
+      "firstRunCold": 4391,
+      "laterRunBothStreams": 229,
+      "compileError": 118,
+      "runtimeError": 220,
+      "persistentFirstVisit": 4918,
+      "secondVisitFromCache": 1875
+    },
+    "runtimeErrorStatus": "The program stopped with an error: RuntimeError: Unreachable code should not be executed (evaluating 'e.exports._start()')",
+    "statusLogFirstRun": [
+      {
+        "ms": 34,
+        "text": "Ready. The first run downloads the C compiler."
+      },
+      {
+        "ms": 305,
+        "text": "Starting"
+      },
+      {
+        "ms": 316,
+        "text": "Downloading the C compiler"
+      },
+      {
+        "ms": 3605,
+        "text": "Starting the C compiler"
+      },
+      {
+        "ms": 4259,
+        "text": "Compiling main.c as C17"
+      },
+      {
+        "ms": 4473,
+        "text": "Running"
+      },
+      {
+        "ms": 4483,
+        "text": "Finished: exit code 0"
+      }
+    ],
+    "statusLogSecondVisit": [
+      {
+        "ms": 14,
+        "text": "Ready. The first run downloads the C compiler."
+      },
+      {
+        "ms": 85,
+        "text": "Starting"
+      },
+      {
+        "ms": 100,
+        "text": "Checking the C compiler saved in this browser"
+      },
+      {
+        "ms": 858,
+        "text": "Starting the C compiler"
+      },
+      {
+        "ms": 1484,
+        "text": "Compiling main.c as C17"
+      },
+      {
+        "ms": 1693,
+        "text": "Running"
+      },
+      {
+        "ms": 1706,
+        "text": "Finished: exit code 0"
+      }
+    ],
+    "bundleRequestsSecondVisit": 0,
+    "consoleMessages": 5
+  }
+}

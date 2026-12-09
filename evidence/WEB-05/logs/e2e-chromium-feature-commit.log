@@ -1,0 +1,32 @@
+$ pnpm --recursive --workspace-concurrency=1 --no-bail test:e2e
+$ playwright test
+
+Running 10 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/bundle.e2e.ts:118:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (4.5s)
+  ✓   2 [chromium] › e2e/bundle.e2e.ts:167:1 › a corrupted file is rejected and the compiler never starts (3.4s)
+  ✓   3 [chromium] › e2e/bundle.e2e.ts:189:1 › a truncated file is retried, then rejected (3.4s)
+  ✓   4 [chromium] › e2e/bundle.e2e.ts:201:1 › a changed manifest is rejected before any file is downloaded (114ms)
+  ✓   5 [chromium] › e2e/bundle.e2e.ts:212:1 › a missing bundle is reported as a download failure (107ms)
+  ✓   6 [chromium] › e2e/bundle.e2e.ts:223:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (4.3s)
+  ✓   7 [chromium] › e2e/bundle.e2e.ts:252:1 › a connection failure is retried automatically (4.4s)
+  ✓   8 [chromium] › e2e/bundle.e2e.ts:266:1 › after repeated failures, Try again downloads only the missing file (4.8s)
+  ✓   9 [chromium] › e2e/bundle.e2e.ts:290:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (5.8s)
+  ✓  10 [chromium] › e2e/bundle.e2e.ts:313:1 › damaged files in the browser cache are rejected and downloaded again (7.6s)
+
+  10 passed (39.4s)
+$ playwright test
+
+Running 5 tests using 2 workers
+
+  ✓  1 [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (226ms)
+  ✓  2 [chromium] › e2e/run.e2e.ts:124:1 › the hello-world fixture compiles and runs in a browser that has never loaded the compiler (4.1s)
+  ✓  3 [chromium] › e2e/run.e2e.ts:203:1 › later runs reuse the compiler and show how each run ended (4.9s)
+  ✓  4 [chromium] › e2e/run.e2e.ts:265:1 › a failed compiler download is reported, keeps the draft, and Run tries again (4.0s)
+  ✓  5 [chromium] › e2e/run.e2e.ts:299:1 › a second visit runs with the compiler saved in this browser and downloads nothing (5.4s)
+
+  5 passed (19.3s)
+
+real	0m59.697s
+user	0m13.762s
+sys	0m6.632s

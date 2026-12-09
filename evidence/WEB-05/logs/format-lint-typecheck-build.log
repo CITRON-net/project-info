@@ -1,0 +1,72 @@
+===== pnpm format:check
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+
+real	0m1.594s
+user	0m2.812s
+sys	0m0.243s
+
+===== pnpm lint
+$ eslint --max-warnings=0 .
+
+real	0m6.900s
+user	0m11.775s
+sys	0m0.807s
+
+===== pnpm typecheck
+$ tsc --build
+
+real	0m2.751s
+user	0m5.077s
+sys	0m0.383s
+
+===== pnpm build
+$ pnpm --recursive build
+$ node scripts/build.ts
+Wrote 15 files and manifest.json to dist/ (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)).
+$ node scripts/bundle.ts && vite build --config check/vite.config.ts
+Bundle c-yowasp-clang-21.1.4-3-69cdecae97ab (manifest SHA-256 18ed3d6c294e2ee0c1f4e4afa846d290045a48e4c0940f4a820ffe703f4b2ea4)
+  llvm.core.wasm     72.7 MB  gzip  22.1 MB
+  llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+  llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+  sysroot-c.tar      11.0 MB  gzip   1.4 MB
+  c23-compat.tar      0.0 MB  gzip   0.0 MB
+  NOTICES.txt         0.1 MB  gzip   0.0 MB
+  C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+  Total gzip 23.5 MB (budget 30.0 MB)
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/home/user/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/check/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+dist/check/index.html                                    1.49 kB │ gzip: 0.71 kB
+dist/check/assets/worker-WlE1aInD.js                    30.10 kB
+dist/check/assets/bundle-C1ZPyQim.js                   109.67 kB
+dist/check/assets/index-CeRLsz74.js                      2.47 kB │ gzip: 1.18 kB
+
+✓ built in 209ms
+$ vite build
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/home/user/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 32 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+dist/index.html                                    0.86 kB │ gzip:  0.47 kB
+dist/assets/compiler-worker-CBBfV1kG.js           12.02 kB
+dist/assets/runner-worker-kZ9hHmOW.js             16.28 kB
+dist/assets/bundle-C1ZPyQim.js                   109.67 kB
+dist/assets/index-BKKDNLoO.css                     1.16 kB │ gzip:  0.59 kB
+dist/assets/index-Chk3qTzP.js                    225.43 kB │ gzip: 70.84 kB
+
+✓ built in 249ms
+
+real	0m5.735s
+user	0m6.448s
+sys	0m1.208s
+
