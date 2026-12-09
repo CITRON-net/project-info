@@ -20,6 +20,8 @@ Code licensed under the AGPL must use dependencies whose licences are compatible
 
 ## Commercial use
 
+No commercial licence is planned or for sale (owner direction, 2026-12-09). How one would work, what stays free whatever happens and what to settle before a first sale are on the [commercial licence foundations](commercial-licensing.md) page.
+
 | Situation | What the licences allow | When to ask the owner |
 | --- | --- | --- |
 | Use Klisson to learn, teach or write your own programs, including in paid teaching | Allowed. | Not needed. |
@@ -62,7 +64,7 @@ Contact a Klisson-net maintainer through the organization or an available reposi
 
 1. Bring the [contributor agreement](contributor-agreement.md) into force: have the texts reviewed and set up the signature bot. The texts are published, governed by French law, and allow transfer to a later legal entity. Required before merging substantial outside contributions.
 2. Whether extensions that only call a published extension API receive an exception (LATER-03).
-3. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts.
+3. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts. The foundations, the proposed open edition pledge and the questions for the lawyer are on the [commercial licence foundations](commercial-licensing.md) page (F-08a to F-08c).
 4. A `LICENSE` file in each software repository as it publishes code.
 
 [Contributor guide](../CONTRIBUTING.md) · [Academy source policy](academy/authoring.md)
