@@ -30,6 +30,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 1 | [Stored data and exchanged files carry a version](#1-stored-data-and-exchanged-files-carry-a-version) | Data written by a released version stays on learners' devices for years. Without a version, an ID and a revision on each record, a later release cannot migrate it safely or sync it. | F-13 |
 | 2 | [Project files that survive every operating system](#2-project-files-that-survive-every-operating-system) | A project can hold `Main.c` and `main.c` in the browser, then lose one when unpacked on Windows or macOS. Renaming files later also means rewriting learners' `#include` lines. | CORE-08, IDE-11 (wording) |
 | 3 | [Every action is a named command](#3-every-action-is-a-named-command) | Custom shortcuts, a command palette, desktop menus and extensions all need a list of every action. If buttons call code directly, each of those features has to rewire every button. | F-14 |
+| 4 | [Colours and sizes come from design tokens](#4-colours-and-sizes-come-from-design-tokens) | Every colour written directly into a component has to be found again for each new theme, contrast mode or brand change. SITE-03 plans shared tokens only after the IDE is built. | F-15 |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -82,5 +83,28 @@ The rank weighs how much a fix would cost later against how soon the first affec
 **Test that could disprove the rule.** A browser test walks every interactive control of the IDE and fails if one performs an action that is not a registered command. A rebound Run shortcut still works after a reload.
 
 **Task.** F-14 in section 0, to land before IDE-01 grows more controls.
+
+## 4. Colours and sizes come from design tokens
+
+**Why it is costly later.** Each component that writes a colour, size or animation time directly has to be revisited for every new theme, a high-contrast mode, Windows contrast themes, a brand change or the Academy's look. SITE-03 plans shared design tokens, but it comes after the IDE tasks, by which time the IDE would have its own colours to untangle.
+
+**Already in place.** Light and dark themes, projector legibility and reduced motion are required (IDE-18, interface checks), and the brand colours are decided. The IDE page has very little styling so far, so the cost of starting with tokens is close to nothing.
+
+**Rule for new code.**
+
+- **One token package** shared by the IDE, Academy, public site and desktop app: colours by role (surface, text, accent, error, warning, success, focus ring, diagnostics, the terminal's 16 ANSI colours), type scale, spacing, corner radius and animation durations. Components use tokens only, and a lint rule flags a raw colour value outside the token files.
+- **Themes are token sets.** Light and dark come first, and the editor and terminal themes are generated from the same tokens. The interface also follows the operating system's forced-colours mode (Windows contrast themes) with system colours, and respects `prefers-contrast` and `prefers-reduced-motion`.
+- **Meaning never depends on colour alone.** Errors and warnings differ by icon and word as well as colour, which also serves colour-blind learners.
+- **Sizes follow the user.** Text sizes are relative (`rem`), so the browser's font size setting and 200% zoom work. Spacing uses logical start and end properties, as the interface languages rules require for right-to-left scripts.
+
+**Test that could disprove the rule.** In the browser tests, emulate forced colours and dark mode and enlarge the default font: every control keeps a visible boundary, label and focus ring. A raw `#hex` colour added to a component fails lint.
+
+**Task.** F-15 in section 0. SITE-03 then reuses the package instead of creating its own.
+
+## Decisions for the founder
+
+These choices change the product or carry legal weight, so they are the founder's. The recommended option comes first; work can start on it while the choice is open.
+
+- **A separate high-contrast theme at launch, or forced-colours support only (section 4).** Recommended: follow the operating system's forced-colours mode at launch, which is cheap with tokens and covers Windows contrast themes, and add a hand-designed high-contrast Klisson theme later if teachers ask for it.
 
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)
