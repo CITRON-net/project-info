@@ -33,6 +33,7 @@ Local saving is part of the core experience. Optional account sync is a later po
 | Understand the chosen web stack, hosting, compiler profiles or local storage | [Technology stack](docs/technology-stack.md) · [Technical architecture](docs/architecture.md) · [Security and engineering quality](docs/security-and-quality.md) |
 | Design or test the notebook | [Notebook proposal](docs/notebooks.md) · [Example .ccnb file](examples/first-session.ccnb) |
 | See the proposed build order and outstanding decisions | [Roadmap and decisions](docs/roadmap.md) · [Implementation checklist](TODO.md) |
+| Check which long-term qualities every new feature must respect from the start | [Foundations that are costly to add later](docs/long-term-foundations.md) |
 | Plan one small implementation task and review AI-assisted changes | [Incremental development](docs/development-workflow.md) |
 | Contribute, brief an AI assistant or ask about commercial reuse | [Contributor guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Licences and permissions](docs/source-and-permissions.md) |
 
