@@ -1,0 +1,86 @@
+[
+ {
+  "fault": "roundeven: ties always away from zero",
+  "B": "168655 lines differ, 168647 FAIL lines",
+  "B_first": "FAIL line 228: long double roundeven(0x1.84902a911p+35)",
+  "C": "4749 of 20106 lines differ"
+ },
+ {
+  "fault": "fromfp: 2^(width-1) accepted as in range",
+  "B": "5733 lines differ, 5718 FAIL lines",
+  "B_first": "FAIL line 226: float fromfp(0x1p-1, up, 1) = 0x1p+0",
+  "C": "0 of 20106 lines differ"
+ },
+ {
+  "fault": "fromfp: width 0 not a domain error",
+  "B": "5 lines differ, 0 FAIL lines",
+  "B_first": "up   w0  fromfp: 3 -2 4 -3 1 -0 128 -128 256 0x1.2a05f2p+33 -0 | ufromfp: nan nan nan nan nan -0 nan nan nan nan -0",
+  "C": "0 of 20106 lines differ"
+ },
+ {
+  "fault": "ufromfp: -1 accepted",
+  "B": "113302 lines differ, 113287 FAIL lines",
+  "B_first": "FAIL line 226: float ufromfp(-0x1.35a5c2p+0, up, 13) = -0x1p+0",
+  "C": "0 of 20106 lines differ"
+ },
+ {
+  "fault": "fmaximum: -0 and +0 not ordered",
+  "B": "19 lines differ, 12 FAIL lines",
+  "B_first": "FAIL line 117: float fmaximum(-0, +0): expected +0",
+  "C": "1 of 20100 lines differ"
+ },
+ {
+  "fault": "fmaximum_num family: NaN returned when only one argument is a NaN",
+  "B": "199 lines differ, 192 FAIL lines",
+  "B_first": "FAIL line 117: float fmaximum_num(-inf, qnan): expected -inf",
+  "C": "16 of 20100 lines differ"
+ },
+ {
+  "fault": "fmaximum_mag: equal magnitudes return x",
+  "B": "31 lines differ, 24 FAIL lines",
+  "B_first": "FAIL line 117: float fmaximum_mag(-inf, +inf): expected +inf",
+  "C": "4 of 20100 lines differ"
+ },
+ {
+  "fault": "nextup stops at the largest finite value",
+  "B": "19 lines differ, 12 FAIL lines",
+  "B_first": "FAIL line 183: float nextup(0x1.fffffep+127) = 0x1.fffffep+127",
+  "C": "8 of 39831 lines differ"
+ },
+ {
+  "fault": "canonicalize keeps a signaling NaN",
+  "B": "468 lines differ, 462 FAIL lines",
+  "B_first": "FAIL line 183: float canonicalize(nan) class 5: 0, result 0000000000000000000000007f800001",
+  "C": "2 of 39831 lines differ"
+ },
+ {
+  "fault": "issubnormal misses positive subnormals",
+  "B": "464 lines differ, 458 FAIL lines",
+  "B_first": "FAIL line 183: float class 1 of 0x1p-149",
+  "C": "47 of 39831 lines differ"
+ },
+ {
+  "fault": "iscanonical evaluates its argument twice",
+  "B": "1 lines differ, 0 FAIL lines",
+  "B_first": "arguments evaluated: 5 (sum 1)",
+  "C": "0 of 39831 lines differ"
+ },
+ {
+  "fault": "FP_LLOGBNAN is LONG_MAX",
+  "B": "build error",
+  "B_first": "main.c:38:2: error: \"FP_LLOGB0 and FP_LLOGBNAN must follow FP_ILOGB0 and FP_ILOGBNAN (7.12)\"",
+  "C": "5 of 39831 lines differ"
+ },
+ {
+  "fault": "llogb(inf) not special-cased (returns ilogb's INT_MAX)",
+  "B": "0 lines differ, 0 FAIL lines",
+  "B_first": "FP_LLOGB0 -2147483648, FP_LLOGBNAN -2147483648\nnextup: 0x1.0000000000001p+0 0x1p-1074 -0x1.fffffffffffffp+1023 inf 0x1.000002p+0 0x1.0000000000000000000000000001p+0\nnextdown: 0x1.fffffffffffffp-1 -0x1",
+  "C": "0 of 39831 lines differ"
+ },
+ {
+  "fault": "LDBL_SNAN is a quiet NaN",
+  "B": "4 lines differ, 0 FAIL lines",
+  "B_first": "macros: signaling signaling quiet",
+  "C": "no crosscheck"
+ }
+]

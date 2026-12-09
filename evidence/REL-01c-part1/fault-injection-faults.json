@@ -1,0 +1,16 @@
+[
+ {"name":"roundeven: ties always away from zero","unit":"math-rounding","file":"units/math-rounding/src/rounding.h","old":"(d == (FLOAT)0.5 && F(trunc)(t / 2) != t / 2)","new":"d == (FLOAT)0.5"},
+ {"name":"fromfp: 2^(width-1) accepted as in range","unit":"math-rounding","file":"units/math-rounding/src/rounding.h","old":"r >= -limit && r < limit","new":"r >= -limit && r <= limit"},
+ {"name":"fromfp: width 0 not a domain error","unit":"math-rounding","file":"units/math-rounding/src/rounding.h","old":"if (width != 0 && !isnan(r)) {","new":"if (!isnan(r)) {"},
+ {"name":"ufromfp: -1 accepted","unit":"math-rounding","file":"units/math-rounding/src/rounding.h","old":"is_unsigned ? r >= 0 && r < limit","new":"is_unsigned ? r > -2 && r < limit"},
+ {"name":"fmaximum: -0 and +0 not ordered","unit":"math-minmax","file":"units/math-minmax/src/minmax.h","old":"  if (x == y) return signbit(x) ? y : x;\n  return x > y ? x : y;","new":"  if (x == y) return x;\n  return x > y ? x : y;"},
+ {"name":"fmaximum_num family: NaN returned when only one argument is a NaN","unit":"math-minmax","file":"units/math-minmax/src/minmax.h","old":"    if (isnan(y)) return x;","new":"    if (isnan(y)) return x + y;"},
+ {"name":"fmaximum_mag: equal magnitudes return x","unit":"math-minmax","file":"units/math-minmax/src/minmax.h","old":"return ax > ay ? x : ay > ax ? y : F(larger)(x, y);","new":"return ax > ay ? x : ay > ax ? y : x;"},
+ {"name":"nextup stops at the largest finite value","unit":"math-ieee-bits","file":"units/math-ieee-bits/src/ieee_bits.h","old":"return F(nextafter)(x, (FLOAT)INFINITY);","new":"return F(nextafter)(x, F(nextafter)((FLOAT)INFINITY, 0));"},
+ {"name":"canonicalize keeps a signaling NaN","unit":"math-ieee-bits","file":"units/math-ieee-bits/src/ieee_bits.h","old":"bytes[QUIET_BIT / 8] |= (unsigned char)(1u << (QUIET_BIT % 8));","new":"bytes[QUIET_BIT / 8] |= 0;"},
+ {"name":"issubnormal misses positive subnormals","unit":"math-ieee-bits","file":"units/math-ieee-bits/extends/math.h","old":"#define issubnormal(__x) __builtin_isfpclass((__x), 0x090)","new":"#define issubnormal(__x) __builtin_isfpclass((__x), 0x010)"},
+ {"name":"iscanonical evaluates its argument twice","unit":"math-ieee-bits","file":"units/math-ieee-bits/extends/math.h","old":"#define iscanonical(__x) __builtin_isfpclass((__x), 0x3ff)","new":"#define iscanonical(__x) ((void)(__x), __builtin_isfpclass((__x), 0x3ff))"},
+ {"name":"FP_LLOGBNAN is LONG_MAX","unit":"math-ieee-bits","file":"units/math-ieee-bits/extends/math.h","old":"#define FP_LLOGBNAN (-__LONG_MAX__ - 1L)","new":"#define FP_LLOGBNAN __LONG_MAX__"},
+ {"name":"llogb(inf) not special-cased (returns ilogb's INT_MAX)","unit":"math-ieee-bits","file":"units/math-ieee-bits/src/ieee_bits.h","old":"  if (isinf(x)) return LONG_MAX;\n","new":""},
+ {"name":"LDBL_SNAN is a quiet NaN","unit":"float-snan","file":"units/float-snan/extends/float.h","old":"#define LDBL_SNAN (__builtin_nansl(\"\"))","new":"#define LDBL_SNAN (__builtin_nanl(\"\"))"}
+]
