@@ -26,6 +26,7 @@ Local saving is part of the core experience. Optional account sync is a later po
 | --- | --- |
 | Picture your first session, save your work or bring it to class | [User guide](docs/user-guide.md) |
 | Understand the editor and the Academy's ASCII-inspired visual direction | [Interface design](docs/interface.md) |
+| Prepare an interface for other languages, scripts and right-to-left writing | [Interface languages and writing directions](docs/languages.md) |
 | Explore the Academy's world and chapter maps | [World map and chapter exploration](docs/academy/world-map.md) |
 | Follow a C or C++ learning path and find the standard for your course | [Academy curriculum](docs/academy/curriculum.md) · [Standards by edition](docs/academy/standards.md) |
 | Write a lesson or see how individual challenge files work | [Authoring and sources](docs/academy/authoring.md) · [Worked file challenge](docs/academy/press-log.md) |
