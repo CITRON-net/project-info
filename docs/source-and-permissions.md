@@ -1,8 +1,10 @@
 # Licences and commercial permissions
 
-**Owner decision, 2026-12-07.** Klisson is open source. First-party platform code is licensed under the GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). Course material and this handbook are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Code examples are licensed under MIT No Attribution (MIT-0). The project owner can also grant a separate commercial licence for a use the AGPL does not allow.
+**Owner decision, 2026-12-07.** Klisson is open source. First-party platform code is licensed under the GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). Course material and this handbook are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Code examples are licensed under MIT No Attribution (MIT-0).
 
-**Rationale.** The AGPL requires anyone who distributes Klisson, or offers a modified version to users over a network, to provide the complete corresponding source to those recipients or users under the same licence. It does not require a public release. Distributing a closed product built on Klisson, or running a closed modified version as a network service, therefore needs the owner's agreement, while Klisson still meets the [Open Source Definition](https://opensource.org/osd) and stays eligible for programmes that require an open source licence. The accepted trade-off: anyone may sell or host Klisson, changed or unchanged, provided they meet those source obligations. [AGPL-3.0 summary](https://choosealicense.com/licenses/agpl-3.0/)
+**Owner decisions, 2026-12-09.** Klisson's software stays free forever and is never sold, under an [open edition pledge](free-forever.md#the-open-edition-pledge). A separate commercial licence for a use the AGPL does not allow is not planned and not offered; it could only return through a new, public owner decision that keeps the pledge. [Klisson stays free](free-forever.md)
+
+**Rationale.** The AGPL requires anyone who distributes Klisson, or offers a modified version to users over a network, to provide the complete corresponding source to those recipients or users under the same licence. It does not require a public release. Distributing a closed product built on Klisson, or running a closed modified version as a network service, is therefore not allowed, while Klisson still meets the [Open Source Definition](https://opensource.org/osd) and stays eligible for programmes that require an open source licence. The accepted trade-off: anyone may sell or host Klisson, changed or unchanged, provided they meet those source obligations. [AGPL-3.0 summary](https://choosealicense.com/licenses/agpl-3.0/)
 
 ## What each licence covers
 
@@ -20,14 +22,14 @@ Code licensed under the AGPL must use dependencies whose licences are compatible
 
 ## Commercial use
 
-No commercial licence is planned or for sale (owner direction, 2026-12-09). How one would work, what stays free whatever happens and what to settle before a first sale are on the [commercial licence foundations](commercial-licensing.md) page.
+Anyone may use Klisson commercially under its open licences, as the table shows. No commercial licence is offered for uses the AGPL does not allow (owner decision, 2026-12-09). [Klisson stays free](free-forever.md)
 
 | Situation | What the licences allow | When to ask the owner |
 | --- | --- | --- |
 | Use Klisson to learn, teach or write your own programs, including in paid teaching | Allowed. | Not needed. |
-| Sell or bundle Klisson, unchanged or modified | Allowed if each recipient can get the complete corresponding source under AGPL-3.0-or-later, with notices kept. Source goes to recipients; a private sale needs no public release. | To distribute without providing source, request a commercial licence. The licences grant no right to use the Klisson name or logo. |
-| Host Klisson as a network service | Unchanged: allowed. Modified: users who interact with it over the network must be offered its complete corresponding source. | To run a modified version without offering source, request a commercial licence. |
-| Build a closed product from Klisson code | Private changes that are neither distributed nor offered to users over a network are allowed. Distributing the product, or offering it over a network, without its source is not. | Request a commercial licence before distributing it or offering it over a network. |
+| Sell or bundle Klisson, unchanged or modified | Allowed if each recipient can get the complete corresponding source under AGPL-3.0-or-later, with notices kept. Source goes to recipients; a private sale needs no public release. | Distributing without providing source is not available: no commercial licence is offered. The licences grant no right to use the Klisson name or logo. |
+| Host Klisson as a network service | Unchanged: allowed. Modified: users who interact with it over the network must be offered its complete corresponding source. | Running a modified version without offering source is not available. |
+| Build a closed product from Klisson code | Private changes that are neither distributed nor offered to users over a network are allowed. Distributing the product, or offering it over a network, without its source is not. | Not available: share the source under the AGPL instead. |
 | Distribute an extension | A distributed extension that includes or is based on Klisson code must follow the AGPL. Whether extensions that only call a published extension API get an explicit exception is open (LATER-03). | Ask before distributing a closed extension. |
 | Reuse or adapt lessons, exercises and chapter videos, including in a paid course | Allowed under CC BY-SA 4.0, with attribution and adaptations shared under the same licence. | Only to request other terms. |
 | Copy code examples | Allowed under MIT-0. | Not needed. |
@@ -45,6 +47,8 @@ The owner can grant commercial terms only for material the owner holds the right
 - A bot asks for the signature on a contributor's first pull request and blocks the merge until the agreement is signed.
 
 **Rationale.** A licence, or a Developer Certificate of Origin sign-off, gives the owner no more rights over a contribution than anyone else has. Without an agreement, a commercial licence could cover only the material the owner wrote. The promise back keeps every contribution available under its open licence, whatever other terms the owner grants. The cost is one extra step for each new contributor. [Linux Foundation on CLAs](https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-cla.html)
+
+No commercial licence is offered (owner decision, 2026-12-09). The agreement stays, because it also allows a transfer to a later association or company and the release of a part under a more permissive licence. [Why the agreement stays](free-forever.md#what-the-contributor-agreement-still-allows-and-why-it-stays)
 
 Until the agreement is published and the bot is active, contributions are made under the licence of the files they change, as [GitHub's terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#6-contributions-under-repository-license) provide for licensed repositories. Do not merge substantial outside contributions before then.
 
@@ -64,7 +68,7 @@ Contact a Klisson-net maintainer through the organization or an available reposi
 
 1. Bring the [contributor agreement](contributor-agreement.md) into force: have the texts reviewed and set up the signature bot. The texts are published, governed by French law, and allow transfer to a later legal entity. Required before merging substantial outside contributions.
 2. Whether extensions that only call a published extension API receive an exception (LATER-03).
-3. Standard commercial licence terms, reviewed by a lawyer before the first commercial licence is granted. The adopted licences are unmodified standard texts. The foundations, the proposed open edition pledge and the questions for the lawyer are on the [commercial licence foundations](commercial-licensing.md) page (F-08a to F-08c).
+3. Whether to make the open edition pledge binding on a later association or company that holds the rights. The questions for a lawyer are on the [Klisson stays free](free-forever.md#questions-for-a-lawyer) page.
 4. A `LICENSE` file in each software repository as it publishes code.
 
 [Contributor guide](../CONTRIBUTING.md) · [Academy source policy](academy/authoring.md)
