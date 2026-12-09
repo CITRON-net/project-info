@@ -1,0 +1,6 @@
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ eslint --max-warnings=0 .
+$ tsc --build
+ALL-STATIC-OK

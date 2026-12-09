@@ -1,0 +1,11 @@
+[chromium] {"what":"the compiler downloads, starts and compiles","keys":108,"medianKeyMs":5,"slowestKeyMs":16,"longestMainThreadPauseMs":19}
+[chromium] {"what":"a program runs","keys":41,"medianKeyMs":5,"slowestKeyMs":31,"longestMainThreadPauseMs":16}
+[chromium] {"what":"clang compiles a large file","keys":20,"medianKeyMs":5,"slowestKeyMs":26,"longestMainThreadPauseMs":14}
+[firefox] {"what":"the compiler downloads, starts and compiles","keys":110,"medianKeyMs":9,"slowestKeyMs":31,"longestMainThreadPauseMs":13}
+[firefox] {"what":"a program runs","keys":39,"medianKeyMs":8,"slowestKeyMs":14,"longestMainThreadPauseMs":7}
+[firefox] {"what":"clang compiles a large file","keys":18,"medianKeyMs":7,"slowestKeyMs":26,"longestMainThreadPauseMs":10}
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":103,"medianKeyMs":11,"slowestKeyMs":64,"longestMainThreadPauseMs":142}
+[webkit] {"what":"a program runs","keys":41,"medianKeyMs":5,"slowestKeyMs":15,"longestMainThreadPauseMs":6}
+[webkit] {"what":"clang compiles a large file","keys":17,"medianKeyMs":10,"slowestKeyMs":34,"longestMainThreadPauseMs":8}
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.

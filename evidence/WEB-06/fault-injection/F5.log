@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/responsive.e2e.ts:253:1 › Stop during a long build ends the compiler worker, and the next run starts a new one
+[chromium] › e2e/responsive.e2e.ts:253:1 › Stop during a long build ends the compiler worker, and the next run starts a new one
+[chromium] {"what":"clang compiles a large file","keys":21,"medianKeyMs":4,"slowestKeyMs":9,"longestMainThreadPauseMs":16}
+
+  1) [chromium] › e2e/responsive.e2e.ts:253:1 › Stop during a long build ends the compiler worker, and the next run starts a new one 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   true,
+    +   false,
+      ]
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      272 |     contentType: "text/plain",
+      273 |   });
+    > 274 |   await expect.poll(() => workersOf(workers, COMPILER_WORKER).map((w) => w.closed)).toEqual([true]);
+          |                                                                                     ^
+      275 |   // Nothing was built, so no program ran.
+      276 |   expect(workersOf(workers, RUNNER_WORKER)).toHaveLength(1);
+      277 |   await expect(editor(page)).toHaveValue(SLOW_TO_COMPILE + typing.typed);
+        at /home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:274:85
+
+    attachment #2: stop: compiling (text/plain) ────────────────────────────────────────────────────
+    35 ms
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/responsive.e2e.ts-Stop-dur-dafab-e-next-run-starts-a-new-one-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/responsive.e2e.ts:253:1 › Stop during a long build ends the compiler worker, and the next run starts a new one 
