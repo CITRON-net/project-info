@@ -35,6 +35,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 6 | [Personal data: show it, export it, erase it](#6-personal-data-show-it-export-it-erase-it) | Export-everything and erase-everything are hard to make complete once data is spread over stores nobody listed. A public site also needs its legal and privacy notices from its first day. | IDE-25, SITE-07 |
 | 7 | [Licence notices and the source link ship with every build](#7-licence-notices-and-the-source-link-ship-with-every-build) | Collecting notices by hand for each release is error-prone and grows with every dependency. The AGPL source link must be right from the first public deployment, and mirrors inherit it. | F-07a |
 | 8 | [Vulnerability reports and EU product-security rules](#8-vulnerability-reports-and-eu-product-security-rules) | No private channel exists for security reports. EU Cyber Resilience Act duties may apply once commercial licences are sold, and a bill of materials cannot be rebuilt for releases already shipped. | F-17 |
+| 9 | [Errors have codes; problem reports stay on the device](#9-errors-have-codes-problem-reports-stay-on-the-device) | Without telemetry, user reports are the only way to learn about classroom bugs, and they help only if they identify the build and the error. Adding codes after hundreds of messages exist means auditing every one. | F-18 |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -171,6 +172,23 @@ The rank weighs how much a fix would cost later against how soon the first affec
 
 **Task.** F-17 in section 0.
 
+## 9. Errors have codes; problem reports stay on the device
+
+**Why it is costly later.** Klisson promises no telemetry, so reports from learners and teachers are the only way to learn about bugs in classrooms. A report helps only if it says exactly which build, browser, toolchain and error were involved. Stable error codes also let messages be translated and documented, and let the Academy companion's hints refer to them. Adding codes after hundreds of messages are written means auditing every one of them.
+
+**Already in place.** REL-09 plans an issue template without private source code, the security page asks that diagnostics carry no source text or personal data, and the core package already returns coded errors such as `unsupported-version` and `duplicate-path` (website_ide `packages/core/src/manifest.ts`). There is no app-wide rule yet and no way to produce a report.
+
+**Rule for new code.**
+
+- **Every user-facing error has a code.** It carries a stable code (for example `toolchain.download.digest-mismatch`), a translatable message with parameters, a suggested next step and structured details for developers. Code never inspects message text to decide what happened. The core package's codes are the start of this pattern.
+- **Failures are caught at the edges.** Each panel has an error boundary, and workers' `error` events and unhandled promise rejections are caught. A crash keeps the learner's drafts safe and exportable and records the error code locally.
+- **A problem report the user copies, never one that is sent.** An About panel shows the Klisson version and build commit, the browser and operating system, the toolchain bundle ID, the settings that matter and the latest error codes, with a Copy report button. Source code and personal fields stay out unless the user adds them. Nothing is sent anywhere.
+- **Remote crash reporting is a separate decision.** If it is ever wanted, it is opt-in, has its own privacy review and respects the rules for children in section 6.
+
+**Test that could disprove the rule.** Force a toolchain digest failure and a rendering crash: the copied report contains both codes and the build commit, contains no source text, and the network log shows no request.
+
+**Task.** F-18 in section 0. REL-09's issue template then asks for the report.
+
 ## Decisions for the founder
 
 These choices change the product or carry legal weight, so they are the founder's. The recommended option comes first; work can start on it while the choice is open.
@@ -179,5 +197,6 @@ These choices change the product or carry legal weight, so they are the founder'
 - **Who the legal notice names as publisher (section 6).** French law requires a site to identify its publisher. A non-professional individual may name only the host, provided the host has their identity; someone acting professionally, for example by selling commercial licences, must give their own name and contact details. Recommended: ask a lawyer or the host's guidance before launch, since the commercial licence plan probably makes the publisher professional. [Legal notice obligations](https://cms.law/fr/fra/legal-updates/editeurs-de-site-internet-soignez-vos-mentions-legales)
 - **Whether the EU Cyber Resilience Act applies to Klisson (section 8).** It may, once commercial licences are sold or the desktop app is distributed in a commercial setting, with most duties from 11 December 2027. Recommended: get a legal opinion before the first sale or desktop release, and meanwhile build the cheap parts (security policy, private reporting, bills of materials), which help either way.
 - **Turning on private vulnerability reporting (section 8).** This is a repository setting only an owner can change, and it is off on all three repositories. Recommended: turn it on now for project-info, website_ide and desktop-ide.
+- **Remote crash reports, ever (section 9).** Recommended: no, keep copy-and-paste reports only, at least until accounts exist; revisit only with an opt-in design and a privacy review.
 
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)
