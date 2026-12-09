@@ -33,6 +33,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 4 | [Colours and sizes come from design tokens](#4-colours-and-sizes-come-from-design-tokens) | Every colour written directly into a component has to be found again for each new theme, contrast mode or brand change. SITE-03 plans shared tokens only after the IDE is built. | F-15 |
 | 5 | [Accessibility checked on every change](#5-accessibility-checked-on-every-change) | REL-05 audits accessibility just before release. By then the file tree, tabs, floating terminal and map exist, and fixing their keyboard and screen reader behaviour means rewriting them. | F-16, definition of done |
 | 6 | [Personal data: show it, export it, erase it](#6-personal-data-show-it-export-it-erase-it) | Export-everything and erase-everything are hard to make complete once data is spread over stores nobody listed. A public site also needs its legal and privacy notices from its first day. | IDE-25, SITE-07 |
+| 7 | [Licence notices and the source link ship with every build](#7-licence-notices-and-the-source-link-ship-with-every-build) | Collecting notices by hand for each release is error-prone and grows with every dependency. The AGPL source link must be right from the first public deployment, and mirrors inherit it. | F-07a |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -135,6 +136,22 @@ The rank weighs how much a fix would cost later against how soon the first affec
 **Test that could disprove the rule.** After a scripted session that uses every feature, erase everything, then inspect OPFS, IndexedDB, Cache Storage, `localStorage` and service worker caches: no user record may remain. Export, erase and import on a fresh profile must restore the session.
 
 **Tasks.** IDE-25 (the data view) and SITE-07 (legal and privacy pages). This is a design rule, not legal advice; SITE-07 includes a check by someone qualified.
+
+## 7. Licence notices and the source link ship with every build
+
+**Why it is costly later.** Section 13 of the AGPL requires anyone who runs a modified version for users over a network to offer those users the version's source. The browser IDE is used over a network, so every deployed build should link to the exact source it was built from; a school or fork that hosts a modified copy inherits that duty, and the link makes it easy for them. The licences of bundled dependencies (React, Monaco, xterm.js, LLVM, wasi-libc and others) also require their notices to ship with the app. Gathering this by hand for each release is error-prone and gets harder with every dependency, while generating it in the build is cheap now.
+
+**Already in place.** F-07 will inventory dependency licences, and the toolchain bundle already carries its compiler and C library notices (website_ide `packages/toolchain`). The notices for the app's own JavaScript dependencies and the source link are still open.
+
+**Rule for new code.**
+
+- **The build writes what it is.** Each build writes a version file (Klisson version, git commit, toolchain bundle ID) and a generated third-party notice file listing every bundled package with its licence and copyright text. Both are served with the app and reachable from the About panel.
+- **The source of this exact build is one click away.** The About panel and the site footer link to the source at that commit. A fork or school mirror points the link at its own source by setting one build variable.
+- **Unknown licences stop the build.** CI fails when a dependency's licence is unknown or not on a founder-approved list compatible with AGPL-3.0-or-later.
+
+**Test that could disprove the rule.** Build and open About: the commit matches the checkout, and the notice file lists React, Monaco and LLVM. In a test branch, add a dependency with an unapproved licence: CI must fail.
+
+**Task.** F-07a in section 0, a focused part of F-07.
 
 ## Decisions for the founder
 
