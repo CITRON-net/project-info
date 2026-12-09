@@ -1,0 +1,20 @@
+website_ide dc5d101 (checked 2026-12-09)
+react 19.3.1 MIT
+react-dom 19.3.1 MIT
+scheduler 0.28.0 MIT
+@yowasp/clang 21.1.4-3 ISC
+@bjorn3/browser_wasi_shim 0.4.2 MIT OR Apache-2.0
+--- toolchain bundle notices (packages/toolchain/notices/sources.json)
+yowasp-clang-LICENSE.txt: Apache-2.0 per its repository; its package.json says ISC (open question for F-07)
+llvm-LICENSE.txt: Apache-2.0 WITH LLVM-exception
+clang-LICENSE.txt: Apache-2.0 WITH LLVM-exception
+lld-LICENSE.txt: Apache-2.0 WITH LLVM-exception
+compiler-rt-LICENSE.txt: Apache-2.0 WITH LLVM-exception
+wasi-libc-LICENSE.txt: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT, with third-party parts listed below
+wasi-libc-LICENSE-APACHE-LLVM.txt: Apache-2.0 WITH LLVM-exception
+wasi-libc-LICENSE-APACHE.txt: Apache-2.0
+wasi-libc-LICENSE-MIT.txt: MIT
+musl-COPYRIGHT.txt: MIT
+cloudlibc-LICENSE.txt: BSD-2-Clause
+musl-fts-COPYING.txt: BSD-3-Clause
+dlmalloc-NOTICE.txt: CC0-1.0
