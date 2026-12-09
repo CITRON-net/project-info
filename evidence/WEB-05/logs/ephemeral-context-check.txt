@@ -1,0 +1,12 @@
+Does a default Playwright context keep the cached compiler across a reload? (2026-12-08)
+Copied from the terminal of the cloud session. A temporary test (not committed) ran
+the starter program, reloaded the page, counted the entries of the
+"klisson-toolchain" cache and ran again.
+
+[chromium] first visit: 8 bundle requests, 8 cached entries; after reload: 8 cached entries, second visit: 0 bundle requests
+[firefox] first visit: 8 bundle requests, 8 cached entries; after reload: 8 cached entries, second visit: 0 bundle requests
+[webkit] first visit: 8 bundle requests, 8 cached entries; after reload: 0 cached entries, second visit: 8 bundle requests
+
+So in WebKit's ephemeral contexts (like private browsing) the cache is empty after a
+reload. The second-visit tests therefore use a persistent profile; with it, WebKit
+also downloads nothing on the second visit (see e2e-all-engines.log).

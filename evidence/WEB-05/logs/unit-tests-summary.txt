@@ -1,0 +1,14 @@
+pnpm test (Vitest 5.1.2), passed tests per package:
+
+  ✓ @klisson/browser-runtime      33 passed
+  ✓ @klisson/c23-compat           13 passed
+  ✓ @klisson/core                 38 passed
+  ✓ @klisson/ide                  10 passed
+  ✓ @klisson/toolchain            58 passed
+    total                        152 passed
+
+ Test Files  18 passed (18)
+      Tests  152 passed (152)
+   Duration  6.66s (tests 74%, transform 16%, import 9%, worker 1%)
+
+Full list of the 152 tests: logs/unit-tests.log

@@ -1,0 +1,67 @@
+
+Running 4 tests using 2 workers
+
+  ✘  2 [chromium] › e2e/slow-old.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (5.6s)
+  ✓  1 [chromium] › e2e/slow-fixed.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (18.9s)
+  ✘  4 [webkit] › e2e/slow-old.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (5.3s)
+  ✓  3 [webkit] › e2e/slow-fixed.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (17.3s)
+
+
+  1) [chromium] › e2e/slow-old.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#progress')
+    Expected: "sysroot-c.tar"
+    Received: "llvm.core.wasm"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#progress') with timeout 5000ms
+      - waiting for locator('#progress')
+        14 × locator resolved to <progress value="0" id="progress" max="83849827" data-attempt="1" data-source="network" data-file="llvm.core.wasm"></progress>
+           - unexpected value "llvm.core.wasm"
+
+
+      257 |   const { requests } = await openCheck(page);
+      258 |   await writeDraft(page);
+    > 259 |   await expect(page.locator("#progress")).toHaveAttribute("data-file", "sysroot-c.tar");
+          |                                           ^
+      260 |   await expect(page.locator("#status")).toContainText("Downloading sysroot-c.tar");
+      261 |
+      262 |   await page.getByRole("button", { name: "Cancel download" }).click();
+        at /home/user/website_ide/packages/toolchain/e2e/slow-old.tmp.e2e.ts:259:43
+
+    Error Context: test-results/slow-old.tmp.e2e.ts-a-canc-05906-ng-and-resumes-on-Try-again-chromium/error-context.md
+
+  2) [webkit] › e2e/slow-old.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('#progress')
+    Expected: "sysroot-c.tar"
+    Received: "llvm.core.wasm"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('#progress') with timeout 5000ms
+      - waiting for locator('#progress')
+        14 × locator resolved to <progress value="0" id="progress" max="83849827" data-attempt="1" data-source="network" data-file="llvm.core.wasm"></progress>
+           - unexpected value "llvm.core.wasm"
+
+
+      257 |   const { requests } = await openCheck(page);
+      258 |   await writeDraft(page);
+    > 259 |   await expect(page.locator("#progress")).toHaveAttribute("data-file", "sysroot-c.tar");
+          |                                           ^
+      260 |   await expect(page.locator("#status")).toContainText("Downloading sysroot-c.tar");
+      261 |
+      262 |   await page.getByRole("button", { name: "Cancel download" }).click();
+        at /home/user/website_ide/packages/toolchain/e2e/slow-old.tmp.e2e.ts:259:43
+
+    Error Context: test-results/slow-old.tmp.e2e.ts-a-canc-05906-ng-and-resumes-on-Try-again-webkit/error-context.md
+
+  2 failed
+    [chromium] › e2e/slow-old.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again 
+    [webkit] › e2e/slow-old.tmp.e2e.ts:243:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again 
+  2 passed (31.5s)

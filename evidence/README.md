@@ -30,3 +30,4 @@ The records are documentation, licensed under [CC BY-SA 4.0](../LICENSES/CC-BY-S
 
 | Record | Task | Date | Pull request | Summary |
 | --- | --- | --- | --- | --- |
+| [WEB-05](WEB-05/README.md) | C17 single-file build and run in the browser IDE | 2026-12-08 | website_ide [#16](https://github.com/Klisson-net/website_ide/pull/16) | Hello world in Chromium, Firefox and WebKit; 152 unit and 45 browser tests; 5 of 5 faults caught; screenshots per engine |

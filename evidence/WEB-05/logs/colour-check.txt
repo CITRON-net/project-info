@@ -1,0 +1,20 @@
+Standard error colour check (apps/ide/e2e/run.e2e.ts, "later runs" test), 2026-12-08.
+Copied from the terminal of the cloud session.
+
+Found with the screenshots: the built CSS turned light-dark() into a fallback that
+needs `color-scheme` declared in CSS, so standard error had no colour of its own.
+Fix: `color-scheme: light dark;` in apps/ide/src/app.css. The test compares the
+computed colour and font style of stdout and stderr in the light and dark themes.
+
+Without the fix (color-scheme removed from app.css, IDE rebuilt):
+  ✘  1 [chromium] › e2e/run.e2e.ts:203:1 › later runs reuse the compiler and show how each run ended (5.5s)
+  ✘  2 [firefox] › e2e/run.e2e.ts:203:1 › later runs reuse the compiler and show how each run ended (8.0s)
+  ✘  3 [webkit] › e2e/run.e2e.ts:203:1 › later runs reuse the compiler and show how each run ended (5.9s)
+    Error: light   (the light theme's colours were equal)
+  3 failed
+
+With the fix:
+  ✓  1 [chromium] › e2e/run.e2e.ts:203:1 › later runs reuse the compiler and show how each run ended (6.2s)
+  ✓  2 [firefox] › e2e/run.e2e.ts:203:1 › later runs reuse the compiler and show how each run ended (8.2s)
+  ✓  3 [webkit] › e2e/run.e2e.ts:203:1 › later runs reuse the compiler and show how each run ended (6.2s)
+  3 passed (13.9s)
