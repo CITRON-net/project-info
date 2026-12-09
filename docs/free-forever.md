@@ -6,7 +6,7 @@
 2. **No commercial licence.** A commercial licence beside the AGPL is not planned and not offered. It could only return through a new, public owner decision that keeps the pledge.
 3. **Earning only around Klisson.** Any future income comes from offers around the software, such as certificates. Each offer is a separate decision.
 
-This page records those decisions in plain language. It explains what stays free and why, what the contributor agreement still allows, and the rules that keep the software free and reusable. It also lists the questions for a lawyer before anything is ever sold. It is not legal advice and contains no licence text. The adopted licences and the contributor agreement are on the [licences and permissions](source-and-permissions.md) page; this page changes none of them.
+This page records those decisions in plain language. It explains what stays free and why, what the contributor agreement still allows, and the rules that keep the software free and reusable. It also records what selling something around Klisson, such as a certificate, would involve, and lists the questions for a lawyer before anything is ever sold. It is not legal advice and contains no licence text. The adopted licences and the contributor agreement are on the [licences and permissions](source-and-permissions.md) page; this page changes none of them.
 
 ## In short
 
@@ -113,17 +113,71 @@ This table is the "founder-approved list" that F-07a's CI check uses.
 - Have the agreement texts reviewed by a lawyer and update their status line (steps 2 and 4 of [before the agreement takes effect](contributor-agreement.md#before-the-agreement-takes-effect)).
 - Keep third-party material marked "Not a Contribution" in its own pull request, as the agreement page already asks.
 
+## Earning around Klisson
+
+**Owner direction, 2026-12-09.** Income, if any, comes from offers around the software, never from the software itself. Nothing is planned yet, and each offer below is a separate decision. This section records what each would involve, so that none of it is a surprise. It is not legal or tax advice. An accountant and a lawyer confirm each point before the first sale.
+
+### Offers that fit the pledge
+
+| Offer | Fits the pledge when | Notes |
+| --- | --- | --- |
+| Certificates (LATER-04) | The courses, exercises and practice checks they cover stay free; only the assessment and the signed certificate are paid | See [certificates](#certificates) |
+| Workshops and training for schools, teachers or companies | The material used stays CC BY-SA 4.0 and the software stays free | In France, selling training is a regulated activity ([below](#training)) |
+| Donations and sponsorships | Nothing is given in exchange that others lose | Through GitHub Sponsors, Open Collective or Liberapay; see [donations](#donations-and-grants) |
+| Grants for open source and education | Always | Many public programmes require an open source licence, which Klisson has |
+| Merchandise with the logo | Always | Sales of goods, with their own VAT threshold and product-safety rules |
+
+A paid hosted or "pro" version of the IDE, paid exercises or a paid feature would break the pledge and is excluded.
+
+### What any sale involves
+
+These apply to every offer above except donations and grants, from the first euro.
+
+- **A business status.** Selling as an individual needs a registered status, such as micro-entrepreneur, with a SIRET number. A company or an association changes who signs, who is liable and who receives the money. Choose before the first sale. The contributor agreement already lets the rights move to an association or company later.
+- **VAT.** Under the French VAT exemption for small businesses (*franchise en base*), services are invoiced without VAT while yearly turnover stays under a threshold, 37,500 € for services in 2026, with a higher one for goods ([Bpifrance Création](https://bpifrance-creation.fr/encyclopedie/fiscalite-lentreprise/tva/franchise-base-tva)). Online services sold to consumers in other EU countries can take the buyer's country's VAT once those sales pass 10,000 € a year across the EU, declared through the EU One-Stop Shop ([Your Europe](https://europa.eu/youreurope/business/taxation/vat/cross-border-vat/index_en.htm), [One-Stop Shop](https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/declare-and-pay-oss_en)).
+- **Electronic invoices.** Every French business must be able to receive electronic invoices since 1 September 2026. Small businesses, micro-entrepreneurs included, must issue them for sales to French businesses from 1 September 2027 ([calendar](https://www.cegid.com/fr/facture-electronique-obligatoire/calendrier-facture-electronique/)).
+- **Consumer law.** Selling online to individuals needs general terms of sale (*conditions générales de vente*), clear information before purchase, and a 14-day right of withdrawal for distance sales, with narrow exceptions that require the buyer's express consent ([Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_en.htm)). Every French business selling to consumers must also offer a free consumer mediator and show its details on the site and in the terms; failing to do so can cost an individual up to 3,000 € ([LegalPlace guide](https://www.legalplace.fr/guides/mediateur-consommation/)).
+- **Learners under 18.** Many learners are children. A paid offer aimed at them needs a parent to buy or agree, and must never use consent-based personal data processing without a parent's consent for children under 15 ([personal data](long-term-foundations.md#6-personal-data-show-it-export-it-erase-it)).
+- **The website legal notice.** Once anything is sold, the publisher is acting professionally and must give their own name and contact details, not only the host's (SITE-07, [foundations page](long-term-foundations.md#decisions-for-the-founder)).
+- **Personal data.** A paid offer collects at least the buyer's name, address and payment record, which adds a register of processing, a retention period and a privacy notice section. Payments go through a payment provider; Klisson never stores card details.
+
+**EU product rules most likely do not apply.** The Cyber Resilience Act ([Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj)) and the new Product Liability Directive ([Directive (EU) 2024/2853](https://eur-lex.europa.eu/eli/dir/2024/2853/oj), for products placed on the market after 9 December 2026) cover products, including software, supplied in the course of a commercial activity. Both exempt free and open source software supplied outside one. The Commission's CRA guidance of 27 July 2026 treats unconditional donations and services around freely available code as non-commercial, and charging for the software itself as commercial ([summary of C(2026) 5252](https://cvdportal.com/cra-guidance/c-2026-5252), [plain-language reading](https://openresource.dev/articles/cyber-resilience-act-for-maintainers/)). Certificates, training and merchandise are not software products, and the pledge keeps the software free. A lawyer should still confirm this before the first paid offer, especially for a certificate exam taken inside the IDE.
+
+### Certificates
+
+A Klisson certificate is a long-term possibility, after the IDE, the courses and the exercise review are established ([curriculum](academy/curriculum.md#exercises-progress-and-certificates), LATER-04). If it is ever paid:
+
+- **Learning stays free.** The pledge requires that every course, exercise, hint and practice check the certificate covers stays free. Only the assessment, its identity check and the signed, verifiable certificate are paid. A free or reduced-price route for learners who cannot pay is worth considering.
+- **Credibility first.** LATER-04 already asks for a separate assessment, identity, accessibility and verification design. The companion never grades, and practice hints are never assessment evidence.
+- **Words that are regulated.** In France, only certifications registered by France Compétences, in the national register (RNCP) or the specific register (*Répertoire spécifique*), can be funded by a learner's training account (CPF). A provider must also hold the Qualiopi quality certification to use public or employer training funds ([how a course becomes CPF-eligible](https://www.maformation.fr/droits/comment-rendre-formation-eligible-cpf-124207)). A Klisson certificate outside those registers is legal, but must not suggest state recognition.
+- **Remote exams and privacy.** Checking identity and watching for cheating, for example by webcam, is heavy personal data processing, and many candidates are children. Prefer designs that need little data, such as supervised exams in schools. Any remote proctoring needs its own privacy review.
+- **The name matters more.** Anyone may build their own certificate on Klisson's CC BY-SA courses. Only the name tells a genuine Klisson certificate from an imitation, which makes registering the Klisson trademark worth revisiting before the first certificate is sold. A guarantee mark (*marque de garantie*) is the French form designed for certification labels. [Name and trademark](source-and-permissions.md#name-and-trademark)
+
+### Training
+
+Selling professional training in France, for example a workshop for teachers paid by their school or a company, requires a declaration of activity to the regional labour authority (DREETS) within three months of the first training contract. The training number then appears on agreements, invoices and attendance certificates. Access to public or employer training funds also requires Qualiopi ([glossary](https://rncap.org/wp-content/uploads/2026/02/Glossaire-Formation-RNCAP-1.pdf)). A one-off talk or a workshop for the general public may fall outside these rules; the accountant confirms.
+
+### Donations and grants
+
+Donations to an individual are generally taxable income, and donors cannot deduct them from their own taxes. A donor can deduct part of a gift only when the recipient is an eligible organization, such as an association of general interest. This is one more reason to consider an association later. Grants usually require an open source licence and sometimes a legal entity. Donations and grants do not make the software commercial under the CRA guidance.
+
 ## Questions for a lawyer
 
-Prepared so that one consultation can cover them. The lawyer should know French and EU software law.
+Prepared so that one consultation can cover them. The lawyer should know French and EU software and consumer law. Questions 5 to 10 matter only before the first paid offer around Klisson.
 
 1. Review the contributor agreement texts (Harmony 1.0, Option Five, French law). Confirm that they allow a transfer to an association or company bound by the pledge, and the relicensing of a part under MIT-0 (REL-11).
 2. Should the open edition pledge be made legally binding, for example in the statutes of a future association?
 3. Most code so far was written with an AI assistant under the founder's direction. Confirm that the founder holds whatever rights exist in it; the assistant's terms [assign the provider's rights in outputs to the user](https://www.anthropic.com/legal/consumer-terms). Also ask whether parts with little human creative input are protected by copyright at all, which affects the enforcement of the AGPL.
 4. Confirm how to handle a contribution merged without the agreement, if one ever is.
+5. Confirm that certificates, training and merchandise sold around a free AGPL program keep that program outside the Cyber Resilience Act and the Product Liability Directive. Check the case of a certificate exam taken inside the IDE in particular.
+6. Which status suits the founder's first paid offer: micro-entrepreneur, company or association? How is that income taxed, and when should the rights move to an association?
+7. VAT and electronic invoicing for sales to individuals and businesses in France, the EU and elsewhere. An accountant can answer this one.
+8. Terms of sale, the right of withdrawal and its exceptions for an exam or a workshop, the consumer mediator, and selling to minors.
+9. For a paid certificate: the wording that avoids suggesting state recognition, whether registration in the *Répertoire spécifique* is worth it, and the privacy rules for identity checks and remote proctoring of minors.
+10. Whether to register Klisson, as an ordinary mark or as a guarantee mark for certificates, in which classes and countries, after checking CLISSON.
 
 ## What this page does not do
 
-It grants no licence, sets no price and contains no binding text. It does not change the AGPL, CC BY-SA 4.0 or MIT-0 licences, the contributor agreement or the trademark policy. Nobody has been contacted about it.
+It grants no licence, sets no price, sells nothing and contains no binding text. It does not change the AGPL, CC BY-SA 4.0 or MIT-0 licences, the contributor agreement or the trademark policy. Nobody has been contacted about it.
 
 [Licences and permissions](source-and-permissions.md) · [Contributor agreement](contributor-agreement.md) · [Trademark policy](trademark-policy.md) · [Foundations that are costly to add later](long-term-foundations.md) · [Implementation checklist](../TODO.md)
