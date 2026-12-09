@@ -1,0 +1,40 @@
+$ pnpm --recursive build
+apps/ide build$ vite build
+packages/c23-compat build$ node scripts/build.ts
+apps/ide build: vite v8.4.1 building client environment for production...
+apps/ide build: transforming...
+apps/ide build: ✓ 15 modules transformed.
+apps/ide build: rendering chunks...
+apps/ide build: computing gzip size...
+apps/ide build: dist/index.html                  0.50 kB │ gzip:  0.32 kB
+apps/ide build: dist/assets/index-DtzEW4vD.js  219.29 kB │ gzip: 68.62 kB
+apps/ide build: 
+apps/ide build: ✓ built in 155ms
+apps/ide build: Done
+packages/c23-compat build: Wrote 15 files and manifest.json to dist/ (clang version 21.1.4 (https://github.com/YoWASP/llvm-project c37f6c36d202f1454181a98a68fda9fb44b45671)).
+packages/c23-compat build: Done
+packages/toolchain build$ node scripts/bundle.ts && vite build --config check/vite.config.ts
+packages/toolchain build: Bundle c-yowasp-clang-21.1.4-3-69cdecae97ab (manifest SHA-256 18ed3d6c294e2ee0c1f4e4afa846d290045a48e4c0940f4a820ffe703f4b2ea4)
+packages/toolchain build:   llvm.core.wasm     72.7 MB  gzip  22.1 MB
+packages/toolchain build:   llvm.core2.wasm     0.0 MB  gzip   0.0 MB
+packages/toolchain build:   llvm.core3.wasm     0.0 MB  gzip   0.0 MB
+packages/toolchain build:   llvm.core4.wasm     0.0 MB  gzip   0.0 MB
+packages/toolchain build:   sysroot-c.tar      11.0 MB  gzip   1.4 MB
+packages/toolchain build:   c23-compat.tar      0.0 MB  gzip   0.0 MB
+packages/toolchain build:   NOTICES.txt         0.1 MB  gzip   0.0 MB
+packages/toolchain build:   C sysroot: 539 of 2462 upstream entries; 1923 C++-only entries left out
+packages/toolchain build:   Total gzip 23.5 MB (budget 30.0 MB)
+packages/toolchain build: vite v8.4.1 building client environment for production...
+packages/toolchain build: transforming...
+packages/toolchain build: [plugin rolldown:vite-resolve] Module "node:fs/promises" has been externalized for browser compatibility, imported by "/home/user/website_ide/node_modules/.pnpm/@yowasp+clang@21.1.4-3/node_modules/@yowasp/clang/gen/bundle.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+packages/toolchain build: ✓ 4 modules transformed.
+packages/toolchain build: rendering chunks...
+packages/toolchain build: computing gzip size...
+packages/toolchain build: dist/check/assets/__vite-browser-external-yD1Qrnfe.js    0.10 kB
+packages/toolchain build: dist/check/index.html                                    1.49 kB │ gzip: 0.71 kB
+packages/toolchain build: dist/check/assets/worker-WlE1aInD.js                    30.10 kB
+packages/toolchain build: dist/check/assets/bundle-C1ZPyQim.js                   109.67 kB
+packages/toolchain build: dist/check/assets/index-CeRLsz74.js                      2.47 kB │ gzip: 1.18 kB
+packages/toolchain build: 
+packages/toolchain build: ✓ built in 155ms
+packages/toolchain build: Done

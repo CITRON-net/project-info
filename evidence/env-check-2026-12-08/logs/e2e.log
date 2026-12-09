@@ -1,0 +1,198 @@
+$ pnpm --recursive --workspace-concurrency=1 --no-bail test:e2e
+$ playwright test
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (4ms)
+
+
+  1) [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors ────
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/smoke.e2e.ts-the-productio-6f432-the-IDE-page-without-errors-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors ─────
+[ELIFECYCLE] Command failed with exit code 1.
+$ playwright test
+
+Running 10 tests using 1 worker
+
+  ✘   1 [chromium] › e2e/bundle.e2e.ts:118:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (2ms)
+  ✘   2 [chromium] › e2e/bundle.e2e.ts:167:1 › a corrupted file is rejected and the compiler never starts (2ms)
+  ✘   3 [chromium] › e2e/bundle.e2e.ts:189:1 › a truncated file is retried, then rejected (4ms)
+  ✘   4 [chromium] › e2e/bundle.e2e.ts:201:1 › a changed manifest is rejected before any file is downloaded (2ms)
+  ✘   5 [chromium] › e2e/bundle.e2e.ts:212:1 › a missing bundle is reported as a download failure (2ms)
+  ✘   6 [chromium] › e2e/bundle.e2e.ts:223:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (3ms)
+  ✘   7 [chromium] › e2e/bundle.e2e.ts:252:1 › a connection failure is retried automatically (4ms)
+  ✘   8 [chromium] › e2e/bundle.e2e.ts:266:1 › after repeated failures, Try again downloads only the missing file (2ms)
+  ✘   9 [chromium] › e2e/bundle.e2e.ts:290:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (2ms)
+  ✘  10 [chromium] › e2e/bundle.e2e.ts:313:1 › damaged files in the browser cache are rejected and downloaded again (2ms)
+
+
+  1) [chromium] › e2e/bundle.e2e.ts:118:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-clean-brow-21394-undle-then-builds-C-with-it-chromium/error-context.md
+
+  2) [chromium] › e2e/bundle.e2e.ts:167:1 › a corrupted file is rejected and the compiler never starts 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-corrupted--f738d-d-the-compiler-never-starts-chromium/error-context.md
+
+  3) [chromium] › e2e/bundle.e2e.ts:189:1 › a truncated file is retried, then rejected ─────────────
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-truncated-file-is-retried-then-rejected-chromium/error-context.md
+
+  4) [chromium] › e2e/bundle.e2e.ts:201:1 › a changed manifest is rejected before any file is downloaded 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-changed-ma-dbc6a-fore-any-file-is-downloaded-chromium/error-context.md
+
+  5) [chromium] › e2e/bundle.e2e.ts:212:1 › a missing bundle is reported as a download failure ─────
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-missing-bu-36f54-orted-as-a-download-failure-chromium/error-context.md
+
+  6) [chromium] › e2e/bundle.e2e.ts:223:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-cancelled--0f81b-ng-and-resumes-on-Try-again-chromium/error-context.md
+
+  7) [chromium] › e2e/bundle.e2e.ts:252:1 › a connection failure is retried automatically ──────────
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-connection-failure-is-retried-automatically-chromium/error-context.md
+
+  8) [chromium] › e2e/bundle.e2e.ts:266:1 › after repeated failures, Try again downloads only the missing file 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-after-repeat-c5b29-loads-only-the-missing-file-chromium/error-context.md
+
+  9) [chromium] › e2e/bundle.e2e.ts:290:1 › a second visit takes the verified bundle from the browser cache and downloads nothing 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-a-second-vis-5bd88-cache-and-downloads-nothing-chromium/error-context.md
+
+  10) [chromium] › e2e/bundle.e2e.ts:313:1 › damaged files in the browser cache are rejected and downloaded again 
+
+    Error: browserType.launch: Executable doesn't exist at /opt/pw-browsers/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     pnpm exec playwright install                           ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results/bundle.e2e.ts-damaged-file-8ac73-jected-and-downloaded-again-chromium/error-context.md
+
+  10 failed
+    [chromium] › e2e/bundle.e2e.ts:118:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it 
+    [chromium] › e2e/bundle.e2e.ts:167:1 › a corrupted file is rejected and the compiler never starts 
+    [chromium] › e2e/bundle.e2e.ts:189:1 › a truncated file is retried, then rejected ──────────────
+    [chromium] › e2e/bundle.e2e.ts:201:1 › a changed manifest is rejected before any file is downloaded 
+    [chromium] › e2e/bundle.e2e.ts:212:1 › a missing bundle is reported as a download failure ──────
+    [chromium] › e2e/bundle.e2e.ts:223:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again 
+    [chromium] › e2e/bundle.e2e.ts:252:1 › a connection failure is retried automatically ───────────
+    [chromium] › e2e/bundle.e2e.ts:266:1 › after repeated failures, Try again downloads only the missing file 
+    [chromium] › e2e/bundle.e2e.ts:290:1 › a second visit takes the verified bundle from the browser cache and downloads nothing 
+    [chromium] › e2e/bundle.e2e.ts:313:1 › damaged files in the browser cache are rejected and downloaded again 
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_FAIL
+
+  × "pnpm recursive run" failed in 2 packages
+
+[ELIFECYCLE] Command failed with exit code 1.

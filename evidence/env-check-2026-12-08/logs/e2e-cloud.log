@@ -1,0 +1,23 @@
+=== apps/ide
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › e2e/smoke.e2e.ts:3:1 › the production build opens the IDE page without errors (462ms)
+
+  1 passed (2.0s)
+=== packages/toolchain
+
+Running 10 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/bundle.e2e.ts:118:1 › a clean browser downloads and verifies the pinned C bundle, then builds C with it (5.6s)
+  ✓   2 [chromium] › e2e/bundle.e2e.ts:167:1 › a corrupted file is rejected and the compiler never starts (4.0s)
+  ✓   3 [chromium] › e2e/bundle.e2e.ts:189:1 › a truncated file is retried, then rejected (4.0s)
+  ✓   4 [chromium] › e2e/bundle.e2e.ts:201:1 › a changed manifest is rejected before any file is downloaded (202ms)
+  ✓   5 [chromium] › e2e/bundle.e2e.ts:212:1 › a missing bundle is reported as a download failure (182ms)
+  ✓   6 [chromium] › e2e/bundle.e2e.ts:223:1 › a cancelled download keeps the draft, activates nothing, and resumes on Try again (5.9s)
+  ✓   7 [chromium] › e2e/bundle.e2e.ts:252:1 › a connection failure is retried automatically (5.6s)
+  ✓   8 [chromium] › e2e/bundle.e2e.ts:266:1 › after repeated failures, Try again downloads only the missing file (5.9s)
+  ✓   9 [chromium] › e2e/bundle.e2e.ts:290:1 › a second visit takes the verified bundle from the browser cache and downloads nothing (6.8s)
+  ✓  10 [chromium] › e2e/bundle.e2e.ts:313:1 › damaged files in the browser cache are rejected and downloaded again (9.3s)
+
+  10 passed (48.8s)
