@@ -7,7 +7,7 @@
 - Choose one task ID at a time, respecting prerequisites. If it is still too large, split it into smaller tasks with stable suffixes (for example CORE-01a) before implementation.
 - Give the assistant the task ID, repository, relevant handbook page, scope, non-goals and acceptance check. Do not combine independent tasks in one commit.
 - Leave a box unchecked until the actual target is tested, the complete diff reviewed and the founder accepts the result. A prototype may pass an experiment without qualifying as a shipped feature.
-- Record evidence alongside completed items (commit or PR, test/build command, target versions, manual result, known limits). Use a separate linked evidence record for lengthy results; never put credentials or student data in it.
+- Record evidence alongside completed items (commit or PR, test/build command, target versions, manual result, known limits). Keep the full record (logs, screenshots, scripts) in the task's folder under [`evidence/`](evidence/README.md) and link it from the item; never put credentials or student data in it.
 - Re-run relevant regression and release checks when behavior changes. Checklist order is proposed, not a deadline or fixed architecture. Follow the [technology stack decision](docs/technology-stack.md); exact versions, deviations, licences, models and hardware thresholds remain subject to founder review.
 
 ## Definition of done for every brick

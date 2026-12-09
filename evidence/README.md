@@ -1,0 +1,32 @@
+# Task evidence
+
+This folder keeps the proof behind each finished checklist task: what was run, on which target and versions, what it printed and what it did not cover. Pull request descriptions summarize a result, and GitHub deletes Actions logs after 90 days, so the full record of every task is kept here, next to the [implementation checklist](../TODO.md) that links to it.
+
+## What a record contains
+
+Each task gets one folder named after its checklist ID, such as `WEB-05/`. A task split into parts gets one folder per part, such as `REL-01c-part1/`. A check that belongs to no task is named after its subject and date, such as `env-check-2026-12-08/`.
+
+| File | Content |
+| --- | --- |
+| `README.md` (required) | The task, pull request and commits, date, target and tool versions, a table of results, what was injected or changed for the checks, and the limits |
+| Raw logs (`.log`, `.txt`, `.json`) | The output of every check reported in the README, including downloaded CI job logs, kept byte for byte |
+| Screenshots (`.png`) | Browser or terminal views of a manual or visual check, one folder per browser engine where several are tested |
+| Scripts | Any throwaway script that produced a result, such as a fault-injection runner, so the run can be repeated |
+
+The README says which file shows each result, with relative links. A result that is only described, and not backed by a file, says so.
+
+## Rules
+
+- **Add the record with the task.** The record is added in its own commit, `docs(<task ID>): archive the task evidence`, in the pull request that ticks the task in the checklist, or before it. The checklist entry links to the folder.
+- **Keep it lean.** Screenshots are re-encoded as 256-colour PNG, which keeps them readable at about a third of their size. Leave out build outputs, browser bundles, videos, traces and files over 1 MB; name what was left out, and why, in the README.
+- **Use portable names.** File and folder names use letters, digits, `-`, `_` and `.` only, so the repository checks out on Windows, macOS and Linux.
+- **Keep text exact.** Logs are committed as they were produced, so they can be compared with a later run. `.gitattributes` in this folder stops Git from changing their line endings.
+- **No secrets or personal data.** Before committing, search the files for tokens, passwords, keys, e-mail addresses and personal paths. GitHub masks secrets in CI logs as `***`; keep that masking. Paths such as `/home/user` or `/home/runner` belong to the build machines, not to a person. Never record student work or private user data.
+- **Records are history.** A record describes the state on its date and is not updated afterwards, except for an archive note at the top. A rerun or a correction gets a new record, or a dated subfolder, that links to the old one.
+
+The records are documentation, licensed under [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt) like the rest of this handbook. The scripts in them are code examples, under [MIT-0](../LICENSES/MIT-0.txt).
+
+## Records
+
+| Record | Task | Date | Pull request | Summary |
+| --- | --- | --- | --- | --- |
