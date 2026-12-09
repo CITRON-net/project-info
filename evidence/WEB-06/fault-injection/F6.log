@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/responsive.e2e.ts:206:1 › the editor stays usable while a program runs, and Stop ends the program and its worker
+  1) [chromium] › e2e/responsive.e2e.ts:206:1 › the editor stays usable while a program runs, and Stop ends the program and its worker 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Running"
+    Received: "Compiling main.c as C17"
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 30000ms
+      - waiting for getByRole('status')
+        3 × locator resolved to <p role="status" class="status">Compiling main.c as C17</p>
+          - unexpected value "Compiling main.c as C17"
+
+
+      213 |
+      214 |   await run(page, NEVER_ENDS);
+    > 215 |   await expect(status(page)).toHaveText("Running", LATER_RUN);
+          |                              ^
+      216 |   await expect(stopButton(page)).toHaveAttribute("aria-disabled", "false");
+      217 |   await expect(runButton(page)).toHaveAttribute("aria-disabled", "true");
+      218 |   await expect.poll(() => workersOf(workers, RUNNER_WORKER).length).toBe(2);
+        at /home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:215:30
+
+    Error Context: test-results/responsive.e2e.ts-the-edit-c4993--the-program-and-its-worker-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/responsive.e2e.ts:206:1 › the editor stays usable while a program runs, and Stop ends the program and its worker 

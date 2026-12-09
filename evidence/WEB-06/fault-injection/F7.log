@@ -1,0 +1,31 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/responsive.e2e.ts:183:1 › the editor stays usable while the compiler downloads, starts and compiles
+[chromium] › e2e/responsive.e2e.ts:183:1 › the editor stays usable while the compiler downloads, starts and compiles
+[chromium] {"what":"the compiler downloads, starts and compiles","keys":78,"medianKeyMs":4,"slowestKeyMs":8,"longestMainThreadPauseMs":994}
+
+  1) [chromium] › e2e/responsive.e2e.ts:183:1 › the editor stays usable while the compiler downloads, starts and compiles 
+
+    Error: longest main-thread pause while the compiler downloads, starts and compiles
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 250
+    Received:   993.8999999999069
+
+      162 |   expect(medianKey, `median key while ${what}`).toBeLessThan(MAX_MEDIAN_KEY_MS);
+      163 |   expect(slowestKey, `slowest key while ${what}`).toBeLessThan(MAX_KEY_MS);
+    > 164 |   expect(typing.longestPauseMs, `longest main-thread pause while ${what}`).toBeLessThan(
+          |                                                                            ^
+      165 |     MAX_MAIN_THREAD_PAUSE_MS,
+      166 |   );
+      167 | }
+        at expectUsable (/home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:164:76)
+        at /home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:193:3
+
+    Error Context: test-results/responsive.e2e.ts-the-edit-393de-wnloads-starts-and-compiles-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/responsive.e2e.ts:183:1 › the editor stays usable while the compiler downloads, starts and compiles 

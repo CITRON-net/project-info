@@ -1,0 +1,40 @@
+ ❯ test/client.test.ts:281:38
+    279|
+    280|     await expect(outcome).resolves.toEqual({ kind: "stopped", during: …
+    281|     expect(compilers[0]?.terminated).toBe(true);
+       |                                      ^
+    282|     expect(compilers[0]?.onmessage).toBeNull();
+    283|     expect(runtime.busy).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/client.test.ts > BrowserRuntime: stopping a run > stops a build while clang compiles by ending the compiler worker
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/client.test.ts:302:38
+    300|
+    301|     await expect(outcome).resolves.toEqual({ kind: "stopped", during: …
+    302|     expect(compilers[0]?.terminated).toBe(true);
+       |                                      ^
+    303|     expect(runners).toHaveLength(0);
+    304|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 42 passed (44)
+   Start at  04:33:38
+   Duration  4.47s (tests 95%, transform 4%, import 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /home/user/website_ide/packages/browser-runtime
+

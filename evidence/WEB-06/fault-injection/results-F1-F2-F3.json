@@ -1,0 +1,20 @@
+[
+  {
+    "fault": "F1 stop does not terminate the busy worker",
+    "file": "packages/browser-runtime/src/client.ts",
+    "check": "unit",
+    "caught": true
+  },
+  {
+    "fault": "F2 handlers kept after a phase ends",
+    "file": "packages/browser-runtime/src/client.ts",
+    "check": "unit",
+    "caught": true
+  },
+  {
+    "fault": "F3 dispose does not stop the current run",
+    "file": "packages/browser-runtime/src/client.ts",
+    "check": "unit",
+    "caught": true
+  }
+]

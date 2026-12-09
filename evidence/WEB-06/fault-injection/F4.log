@@ -1,0 +1,38 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › e2e/responsive.e2e.ts:206:1 › the editor stays usable while a program runs, and Stop ends the program and its worker
+[chromium] › e2e/responsive.e2e.ts:206:1 › the editor stays usable while a program runs, and Stop ends the program and its worker
+[chromium] {"what":"a program runs","keys":42,"medianKeyMs":4,"slowestKeyMs":22,"longestMainThreadPauseMs":15}
+
+  1) [chromium] › e2e/responsive.e2e.ts:206:1 › the editor stays usable while a program runs, and Stop ends the program and its worker 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Stopped the program before it finished. Press Run to start again."
+    Received: "Running"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+        14 × locator resolved to <p role="status" class="status">Running</p>
+           - unexpected value "Running"
+
+
+      177 |   const started = Date.now();
+      178 |   await stopButton(page).click();
+    > 179 |   await expect(status(page)).toHaveText(expected, { timeout: 5_000 });
+          |                              ^
+      180 |   return Date.now() - started;
+      181 | }
+      182 |
+        at stop (/home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:179:30)
+        at /home/user/website_ide/apps/ide/e2e/responsive.e2e.ts:229:18
+
+    Error Context: test-results/responsive.e2e.ts-the-edit-c4993--the-program-and-its-worker-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › e2e/responsive.e2e.ts:206:1 › the editor stays usable while a program runs, and Stop ends the program and its worker 

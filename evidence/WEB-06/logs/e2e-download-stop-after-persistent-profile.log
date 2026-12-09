@@ -1,0 +1,14 @@
+
+Running 6 tests using 2 workers
+
+[chromium] {"what":"the compiler downloads, starts and compiles","keys":108,"medianKeyMs":7,"slowestKeyMs":33,"longestMainThreadPauseMs":20}
+  ✓  1 [chromium] › e2e/responsive.e2e.ts:183:1 › the editor stays usable while the compiler downloads, starts and compiles (6.4s)
+[firefox] {"what":"the compiler downloads, starts and compiles","keys":107,"medianKeyMs":10,"slowestKeyMs":37,"longestMainThreadPauseMs":13}
+  ✓  2 [firefox] › e2e/responsive.e2e.ts:183:1 › the editor stays usable while the compiler downloads, starts and compiles (9.2s)
+  ✓  3 [chromium] › e2e/responsive.e2e.ts:288:1 › Stop during the compiler download ends the compiler worker, and Run starts again (6.7s)
+[webkit] {"what":"the compiler downloads, starts and compiles","keys":113,"medianKeyMs":11,"slowestKeyMs":60,"longestMainThreadPauseMs":152}
+  ✓  4 [firefox] › e2e/responsive.e2e.ts:288:1 › Stop during the compiler download ends the compiler worker, and Run starts again (12.1s)
+  ✓  5 [webkit] › e2e/responsive.e2e.ts:183:1 › the editor stays usable while the compiler downloads, starts and compiles (7.9s)
+  ✓  6 [webkit] › e2e/responsive.e2e.ts:288:1 › Stop during the compiler download ends the compiler worker, and Run starts again (9.1s)
+
+  6 passed (31.8s)
