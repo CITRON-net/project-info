@@ -28,6 +28,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | Rank | Concern | Why it is costly later | Tasks |
 | --- | --- | --- | --- |
 | 1 | [Stored data and exchanged files carry a version](#1-stored-data-and-exchanged-files-carry-a-version) | Data written by a released version stays on learners' devices for years. Without a version, an ID and a revision on each record, a later release cannot migrate it safely or sync it. | F-13 |
+| 2 | [Project files that survive every operating system](#2-project-files-that-survive-every-operating-system) | A project can hold `Main.c` and `main.c` in the browser, then lose one when unpacked on Windows or macOS. Renaming files later also means rewriting learners' `#include` lines. | CORE-08, IDE-11 (wording) |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -48,5 +49,20 @@ The rank weighs how much a fix would cost later against how soon the first affec
 **Test that could disprove the rule.** Open fixtures written by the previous release and by an invented future release. Any data lost in migration, or any future record that gets rewritten, shows the rule is not enforced.
 
 **Task.** F-13 in [section 0 of the checklist](../TODO.md#0-project-foundations-and-engineering-gates). IDE-11, IDE-17, IDE-21 and AC-10 build on it.
+
+## 2. Project files that survive every operating system
+
+**Why it is costly later.** The browser's virtual file system is case-sensitive and accepts any Unicode name. The file systems that Windows and macOS use by default ignore letter case, and macOS also treats the composed and decomposed spellings of an accented letter such as `é` as the same name. A project with both `Main.c` and `main.c`, or with two spellings of `é`, works in the browser and then silently loses a file when a learner unpacks the export on a school's Windows computer or opens it in the desktop app. Once learners have such projects, fixing them needs a renaming migration that also rewrites their `#include` lines. Line endings and encodings have the same shape of problem: a silent conversion on the first save changes every line of a file a teacher handed out.
+
+**Already in place.** CORE-01 stores each path and each file's bytes exactly as given, and finds duplicate paths by exact comparison. CORE-08 will reject traversal and malformed paths. Neither yet mentions paths that only collide on another operating system.
+
+**Rule for new code.**
+
+- **Store exactly, refuse what will not travel.** Paths stay stored exactly as typed (CORE-01). A new, renamed or imported path is refused when it would collide with another path in the project after case folding and Unicode NFC normalization, or when Windows cannot create it: reserved names such as `CON`, `NUL`, `COM1` or `LPT1` with any extension, the characters `< > : " | ? *` and control characters, and names ending in a dot or a space. An imported project that breaks the rule opens with a clear report and a suggested rename, never a silent one.
+- **File contents stay bytes.** Saving keeps each file's line endings and byte order mark. The Monaco model holds one line-ending style per document, so a file with mixed line endings is reported before the first save changes it. A file that is not valid UTF-8 opens read-only with an explicit "convert to UTF-8" action, never a silent re-encoding.
+
+**Test that could disprove the rule.** Create `Main.c` next to `main.c`, and `é.c` in both Unicode forms: each second file must be refused. Edit one line of a CRLF file with a byte order mark and save it: only that line's bytes may change.
+
+**Task.** The done-when criteria of CORE-08 (paths) and IDE-11 (saving) gain these checks. No new task is needed.
 
 [Security and engineering quality](security-and-quality.md) · [Technical architecture](architecture.md) · [Implementation checklist](../TODO.md)

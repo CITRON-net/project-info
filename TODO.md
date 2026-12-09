@@ -62,7 +62,7 @@ After F-01–F-05; implement before coupling the UI to any compiler.
 - [ ] **CORE-05 — Define bounded stdin, stdout, stderr and exit result.** Done when: Success, build failure, runtime failure, timeout and cancellation are distinguishable.
 - [ ] **CORE-06 — Implement run identity and stale-result handling.** Done when: Late result from an old revision cannot change current output or exercise status.
 - [ ] **CORE-07 — Create portable C17 and C++17 fixtures.** Done when: Expected results and negative cases are independently reviewed and reproducible.
-- [ ] **CORE-08 — Define virtual filesystem and path normalization.** Done when: Traversal, malformed paths and over-limit inputs are rejected.
+- [ ] **CORE-08 — Define virtual filesystem and path normalization.** Done when: Traversal, malformed paths and over-limit inputs are rejected; so are a new or imported path that collides with another after case folding and Unicode NFC normalization, and a name Windows cannot create (reserved names such as `CON` or `COM1`, the characters `< > : " | ? *`, control characters, a trailing dot or space), with a report instead of a silent rename. [Portable project files](docs/long-term-foundations.md#2-project-files-that-survive-every-operating-system)
 
 ## 2. Browser compiler and local sandbox
 
@@ -105,7 +105,7 @@ Build incrementally alongside WEB; use mock run results until pipeline is ready.
 - [ ] **IDE-08 — Add language/profile selector and availability details.** Done when: Choice persists and unsupported profiles are never silently selected.
 - [ ] **IDE-09 — Wire Run to snapshot and run state.** Done when: Run compiles current revision; repeated runs and Stop produce correct status.
 - [ ] **IDE-10 — Add output and diagnostic panel.** Done when: Compiler messages and program streams are visually distinct; errors navigate to source.
-- [ ] **IDE-11 — Add versioned local draft persistence.** Done when: Reload restores files, active profile and edits; save indicator reflects actual write.
+- [ ] **IDE-11 — Add versioned local draft persistence.** Done when: Reload restores files, active profile and edits; save indicator reflects actual write; saving keeps each file's line endings and byte order mark, mixed line endings are reported before a save changes them, and a file that is not valid UTF-8 opens read-only until the user converts it.
 - [ ] **IDE-12 — Add transactional save and recovery copy.** Done when: Simulated interrupted save preserves recoverable edits.
 - [ ] **IDE-13 — Handle concurrent tabs and external edits.** Done when: Both conflicting versions remain accessible; no silent overwrite.
 - [ ] **IDE-14 — Implement project import/export.** Done when: Round-trip on a clean browser retains sources, profile and selected inputs.
