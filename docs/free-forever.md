@@ -13,7 +13,7 @@ This page records those decisions in plain language. It explains what stays free
 - Klisson's code is published under the AGPL. Anyone may use, study, change, share, sell or host it, as long as they share the source of what they distribute or offer over a network. A version once published stays available under the AGPL for good. The pledge keeps every future version free and open too.
 - The project itself never charges for the software, never sells a paid edition and offers no commercial licence. A company that wants to build on Klisson does so under the AGPL, like everyone else.
 - If the founder ever sells something around Klisson, such as a certificate, a business status, VAT, consumer law and a fuller website legal notice come with it. Nothing on this page applies while nothing is sold.
-- Some rules cost little now and a great deal later. Keep every dependency under a licence compatible with the AGPL, and permissive where it ends up in learners' programs. Mark the licence and owner of each file. Keep every outside contribution under the contributor agreement.
+- Some rules cost little now and a great deal later. Use permissive dependencies, which only ask for credit, and accept anything else only as a rare exception that is never part of learners' programs. Mark the licence and owner of each file. Keep every outside contribution under the contributor agreement.
 
 ## The open edition pledge
 
@@ -64,19 +64,19 @@ This table explains what the founder could license differently, for example when
 
 ## Rules that keep Klisson free and reusable
 
-### 1. Dependencies must be compatible with the AGPL, and permissive where learners' programs use them
+### 1. Dependencies are permissive, with rare exceptions
 
-**Why.** Klisson is distributed under the AGPL, so everything shipped with it must be compatible with the AGPL. Some code also ends up inside the programs learners compile, such as the C library and the C23 compatibility runtime. That code must be permissive, otherwise learners' programs would inherit conditions and stop being fully theirs. Packages meant to be reused on their own, such as the C23 module (REL-11), need permissive dependencies too. Replacing a dependency after features rely on it means a rewrite; checking its licence the day it is added costs one look.
+**Why.** Klisson is distributed under the AGPL, so everything shipped with it must be compatible with the AGPL. Some code also ends up inside the programs learners compile, such as the C library and the C23 compatibility runtime. That code must be permissive, otherwise learners' programs would inherit conditions and stop being fully theirs. Packages meant to be reused on their own, such as the C23 module (REL-11), need permissive dependencies too. Permissive licences also keep Klisson simple to reuse and to credit. Replacing a dependency after features rely on it means a rewrite; checking its licence the day it is added costs one look.
 
-**Proposal: licence classes for anything shipped in a Klisson build.** A build here means the app, the toolchain bundle, the desktop installer or the course site. Development tools that are not shipped, such as linters and test runners, need only a licence compatible with their use.
+**Owner decision, 2026-12-09: permissive first.** Klisson's dependencies are permissive whenever possible: licences that only ask for credit. Anything else is a rare exception. When a library under another licence is the obvious choice, the first answer is to find a permissive alternative or to build the part in Klisson. Only if neither is reasonable does the founder review it case by case. The classes below apply to anything shipped in a Klisson build. A build here means the app, the toolchain bundle, the desktop installer or the course site. Development tools that are not shipped, such as linters and test runners, need only a licence compatible with their use.
 
 | Class | Licences | Rule |
 | --- | --- | --- |
-| Allowed | MIT, MIT-0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Zlib, Apache-2.0, Apache-2.0 WITH LLVM-exception, Unicode-3.0, CC0-1.0, these combined with OR; CC BY 4.0 and CC BY-SA 4.0 for content | Add after the usual dependency review (F-07). |
-| Case by case | Copyleft licences compatible with the AGPL: GPL-3.0-or-later, LGPL-3.0, MPL-2.0, EUPL-1.2 and other AGPL-3.0 code; any custom licence | Founder decision recorded in the dependency review. Never inside learners' compiled programs or in a package meant to be MIT-0. |
-| Not allowed | Licences incompatible with the AGPL or not open source: GPL-2.0-only, EPL-1.0, CDDL, SSPL, BUSL, Commons Clause, Elastic License, CC BY-NC or CC BY-ND; unknown or missing licence | Do not ship. Find an alternative before any work depends on it. |
+| Allowed, the default | MIT, MIT-0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Zlib, Apache-2.0, Apache-2.0 WITH LLVM-exception, Unicode-3.0, CC0-1.0, these combined with OR; CC BY 4.0 and CC BY-SA 4.0 for content | Add after the usual dependency review (F-07), with credit in the notices (F-07a). |
+| Case by case, rare exception | Copyleft licences compatible with the AGPL: GPL-3.0-or-later, AGPL-3.0, LGPL-3.0, MPL-2.0, EPL-2.0 with the GPL as secondary licence, EUPL-1.2; any custom licence | Only after no permissive alternative was found and building it was ruled out; founder decision and reason recorded in the dependency review. Never inside learners' compiled programs, such as the C library or the C23 compatibility runtime, nor in a package meant to be MIT-0. |
+| Refused | Licences incompatible with the AGPL or not open source: GPL-2.0-only, EPL-1.0, CDDL, SSPL, BUSL, Commons Clause, Elastic License, CC BY-NC or CC BY-ND; unknown or missing licence | Do not ship. Find a permissive alternative or build the part before any work depends on it. |
 
-This table is the "founder-approved list" that F-07a's CI check uses.
+This table is the "founder-approved list" that F-07a's CI check uses. The check passes the allowed class, fails on the refused class and on any unknown licence, and accepts a case-by-case licence only for a package named in the recorded exceptions.
 
 **State on 2026-12-09.** Every component the browser IDE ships at website_ide `main` (`dc5d101`) is in the allowed class. This comes from each package's `package.json` and the toolchain bundle's notices:
 
