@@ -24,6 +24,7 @@
 | Language intelligence | clangd / LSP | Desktop candidate; browser port, index size and latency require separate validation. |
 | Storage | OPFS; IndexedDB with Dexie candidate; Cache API | File bytes, metadata/progress, replaceable asset caches; versioned adapters and exports. |
 | Academy graphics | PixiJS; Three.js | Top-down pixel-art map and matching isometric chapter scenes from shared world data. |
+| Interface languages | ICU MessageFormat catalogues (library chosen in I18N-02) + browser `Intl` | Every interface text by key, plurals per language, logical CSS for right-to-left; code views always left to right. [Interface languages](languages.md) |
 | Content | Markdown / constrained MDX + JSON schemas | Versioned lessons, translations and exercise definitions independent of UI; never execute arbitrary learner-supplied MDX. |
 | Offline | Service worker / PWA | Cache explicitly versioned routes/assets, show availability and manage updates. |
 | Build & CI | pnpm, GitHub Actions | Lockfile, pinned Node/pnpm, reproducible build and deployment checks. |

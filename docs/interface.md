@@ -42,6 +42,10 @@ Keep the source editor central. A collapsible file tree sits to one side. The ru
 - **The same rules as the banner.** A switch next to the terminal banner setting (IDE-23) turns the art off. Reduced motion shows a still frame, nothing flashes more than three times a second, both themes and a projector stay readable, and assistive technology hears the progress rather than the characters.
 - **Light on classroom hardware.** Art is plain text, not large images. Animation pauses in a hidden tab and stays within the minimum device's performance budget.
 
+## Languages and writing directions
+
+**Direction (2026-12-09).** The interface will be offered in many languages, including Chinese, Japanese, Korean, Russian, Arabic and Hebrew. In a right-to-left language the workspace mirrors: the file tree moves to the other side and pointing icons flip. The source editor, the program terminal and the output panels stay left to right, as in VS Code and CLion. Every screen follows the [rules for every interface](languages.md#rules-for-every-interface) from its first version. [I18N tasks](../TODO.md#3b-interface-languages)
+
 ## The Academy
 
 Use monospace accents, text prompts, thin rules and a restrained terminal palette for the learning path. The learning path is an explorable top-down pixel-art world, with selectable chapter regions that zoom into matching isometric 3D areas and individual exercise locations. A brief glow on a completed challenge can mark progress. Keep the world original and spatially consistent across both views; retain a conventional accessible curriculum list. [World map and chapter exploration](academy/world-map.md) Long lessons, reading text and the code editor need calm, flat backgrounds. Keep core exercises, optional practice and advanced extensions distinguishable by labels and shapes.
@@ -58,6 +62,7 @@ The spatial display face belongs on short headings and navigation. Use a legible
 - Announce run completion and errors to assistive technology without announcing every output byte. Label icon buttons, preserve reading order and pair color with text or shape.
 - With reduced motion enabled, replace movement, parallax, shine and pulsing effects with static states. Core actions should remain available during transitions.
 - At 200% zoom or in a narrow window, reach the active code, run controls and error message. Check both themes for contrast and test on a projector.
+- In the pseudo-locale, no text stays plain English or gets clipped. In the right-to-left pseudo-locale, the layout mirrors and the code stays left to right.
 
 WCAG 2.2 AA is the proposed accessibility target. Claim conformance only for a tested release and documented scope. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
