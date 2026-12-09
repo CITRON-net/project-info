@@ -49,13 +49,13 @@ End-to-end tests find elements by role, label key or test ID rather than by Engl
 
 ## Known limits
 
-- **Monaco and a right-to-left page.** Monaco does not support a right-to-left container ([monaco-editor #4869](https://github.com/microsoft/monaco-editor/issues/4869), [#5291](https://github.com/microsoft/monaco-editor/issues/5291), open on 2026-12-09), so the editor's container must be set to `dir="ltr"` explicitly (rule 8). The display of right-to-left text inside a line of code is also imperfect ([vscode #86667](https://github.com/microsoft/vscode/issues/86667), open on 2026-12-09).
+- **Monaco and a right-to-left page.** Monaco does not support a right-to-left container ([monaco-editor #4869](https://github.com/microsoft/monaco-editor/issues/4869), [#5291](https://github.com/microsoft/monaco-editor/issues/5291), open on 2026-12-09), so the editor's container must be set to `dir="ltr"` explicitly (rule 8). The display of right-to-left text inside a line of code is also imperfect ([vscode #86667](https://github.com/microsoft/vscode/issues/86667), open on 2026-12-09). **Founder decision (2026-12-09):** this is minor; wait for Monaco to fix it upstream and check again in I18N-06 rather than work around it. The explicit left-to-right container stays, since it costs one attribute.
 - **xterm.js and right-to-left output.** xterm.js does not reorder right-to-left text ([xterm.js #701](https://github.com/xtermjs/xterm.js/issues/701), open on 2026-12-09). A program printing Arabic or Hebrew may show its letters in the wrong visual order in the terminal. I18N-06 measures this and proposes a mitigation, for example a plain output view with normal text layout as an option beside the terminal.
 - **Native ICU MessageFormat.** Browsers do not yet offer it: the [`Intl.MessageFormat` proposal](https://github.com/tc39/proposal-intl-messageformat), based on Unicode MessageFormat 2, is at Stage 1 of the TC39 process (checked 2026-12-09). A library is needed until then (I18N-02).
 
 ## Open decisions
 
-- **Next languages.** Which languages follow French and English, in which order, and who translates and reviews them.
+- **Next languages.** Which languages follow French and English, in which order, and who translates and reviews them. **Founder direction (2026-12-09):** no further languages for now. Prepare every interface first; add languages later, once the I18N checks show it all works technically.
 - **Default language** when none of the user's preferred languages is offered. English is proposed.
 - **Translation platform.** For example Weblate (open source) or Crowdin, or files reviewed in pull requests only (I18N-07).
 - **Course material.** Whether, and when, the Academy follows the interface into further languages, and what a learner sees for a chapter that has no translation yet.
