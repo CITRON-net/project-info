@@ -31,6 +31,7 @@ The rank weighs how much a fix would cost later against how soon the first affec
 | 2 | [Project files that survive every operating system](#2-project-files-that-survive-every-operating-system) | A project can hold `Main.c` and `main.c` in the browser, then lose one when unpacked on Windows or macOS. Renaming files later also means rewriting learners' `#include` lines. | CORE-08, IDE-11 (wording) |
 | 3 | [Every action is a named command](#3-every-action-is-a-named-command) | Custom shortcuts, a command palette, desktop menus and extensions all need a list of every action. If buttons call code directly, each of those features has to rewire every button. | F-14 |
 | 4 | [Colours and sizes come from design tokens](#4-colours-and-sizes-come-from-design-tokens) | Every colour written directly into a component has to be found again for each new theme, contrast mode or brand change. SITE-03 plans shared tokens only after the IDE is built. | F-15 |
+| 5 | [Accessibility checked on every change](#5-accessibility-checked-on-every-change) | REL-05 audits accessibility just before release. By then the file tree, tabs, floating terminal and map exist, and fixing their keyboard and screen reader behaviour means rewriting them. | F-16, definition of done |
 
 ## 1. Stored data and exchanged files carry a version
 
@@ -100,6 +101,22 @@ The rank weighs how much a fix would cost later against how soon the first affec
 **Test that could disprove the rule.** In the browser tests, emulate forced colours and dark mode and enlarge the default font: every control keeps a visible boundary, label and focus ring. A raw `#hex` colour added to a component fails lint.
 
 **Task.** F-15 in section 0. SITE-03 then reuses the package instead of creating its own.
+
+## 5. Accessibility checked on every change
+
+**Why it is costly later.** Accessibility is checked by IDE-18 once and audited by REL-05 just before a release. By then the custom widgets (file tree, tabs, floating terminal, notebook cells, world map) already exist, and fixing their keyboard and screen reader behaviour means rewriting them. Schools and public bodies often ask about accessibility before adopting a tool; in France, public services follow the RGAA, which is based on WCAG.
+
+**Already in place.** WCAG 2.2 AA is the proposed target, and the interface checks describe the keyboard loop, announcements, zoom and reduced motion. The current IDE page already keeps Run and Stop focusable with `aria-disabled` and announces its status with `role="status"`. Nothing yet checks accessibility automatically on each change.
+
+**Rule for new code.**
+
+- **Part of every UI task.** The done-when of each task that changes the interface includes: usable with the keyboard alone, visible focus, names and roles for assistive technology, and a passing automated scan. Native HTML elements come before custom widgets; a custom widget follows the matching [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) pattern.
+- **An automated scan in CI.** An accessibility scanner (axe-core is the candidate, under MPL-2.0, subject to dependency review) runs in the browser tests on every page state they reach, in all three engines, and any violation fails CI. Automated scans find only part of the problems, so each UI task also records a short manual keyboard pass, and REL-05 keeps the screen reader audit (NVDA on Windows, VoiceOver on macOS, ChromeVox on ChromeOS).
+- **Not only for a mouse.** No action is available only on hover, click targets are at least 24 by 24 CSS pixels (WCAG 2.2 criterion 2.5.8), and every drag has an alternative. This also keeps a later touch or tablet version cheap, since many school Chromebooks have touch screens.
+
+**Test that could disprove the rule.** In a test branch, add a button without a name and remove a focus outline: CI must fail on both.
+
+**Task.** F-16 in section 0, and a line in the checklist's definition of done.
 
 ## Decisions for the founder
 
