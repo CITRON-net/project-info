@@ -1,0 +1,2 @@
+$ python3 evidence/I18N-01/linkcheck.py <every handbook .md file outside evidence/>  # main at d500929, 2026-12-09T17:58:51Z
+bad 0

@@ -1,0 +1,7 @@
+# checked 2026-12-09T17:58:52Z with the GitHub REST API
+https://github.com/microsoft/monaco-editor/issues/4869 open [Bug] The editor isn't visible when the page direction is RTL
+https://github.com/microsoft/monaco-editor/issues/5291 open [Bug] Support RTL layout in editor container without breaking rendering
+https://github.com/xtermjs/xterm.js/issues/701 open Support RTL languages
+https://github.com/microsoft/vscode/issues/86667 open Support for RTL languages (such as Arabic / Hebrew / Persian etc.)
+# tc39/proposals ecma402/README.md: section containing Intl.MessageFormat
+### Stage 1

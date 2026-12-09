@@ -1,0 +1,8 @@
+$ node --version
+v22.23.5
+en "12.3 MB" one,other
+fr "12,3 Mo" many,one,other
+de "12,3 MB" one,other
+ru "12,3 МБ" few,many,one,other
+ar "12.3 م.ب" few,many,one,two,zero,other
+ja "12.3 MB" other
