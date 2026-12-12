@@ -2,6 +2,8 @@
 
 **Direction.** Klisson should offer an optional AI learning companion in the browser Academy and desktop IDE's Academy tab. It helps learners reason about their own C and C++ programs, rather than writing answers for them. Brilliant's Koji is an interaction reference: a visible, guiding tutor. Klisson's name, character, artwork and animation remain its own decisions. This is a future capability.
 
+[Pilot proposal, sample run and executable hint selection example](companion-pilot.md) · [Workspace screenshots and test evidence](../../evidence/IDE-01-study/README.md)
+
 ## What the learner experiences
 
 The companion stays available in a small corner, can move toward a relevant code region, celebrates progress and reacts with short, sometimes playful comments. It never covers an active editor line, steals keyboard focus, interrupts a run or obscures a compiler error. A learner can request help whenever needed. After a failed attempt, invite the learner to think or accept help before revealing a hint.
