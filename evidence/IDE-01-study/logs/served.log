@@ -1,0 +1,16 @@
+Node v26.14.0 Chromium 158.0.8127.0 served build
+axe first look 0 violations
+C17 starter reproduced, expected 3, actual 2, no automatic hint
+axe third clue 0 violations
+axe fr light 0 violations
+Three clues, learner trace, focus, manual highlights, themes and FR/EN
+axe narrow 0 violations
+Edit invalidation, Ctrl+Enter, changed C program actually passes
+Same output after a code edit has no speculative location
+Real Clang byte column 12 maps to ? after é and rocket in main.c
+Off, real diagnostics and checks retained, edit while running, Stop, re-run
+axe settings 0 violations
+Palette, dismiss settings, exact file export 
+11 layout widths from 320 to 1440, no horizontal panel clipping. Forced colors source visible.
+HTTP(S) requests 19 off-origin requests 0
+PASS
